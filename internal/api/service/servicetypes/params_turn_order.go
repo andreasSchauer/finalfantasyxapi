@@ -32,9 +32,9 @@ func (p TurnOrderParty) GetDuplicateKey() string {
 }
 
 type TurnOrderMon struct {
-	Lookup *TurnOrderMonLookup `json:"lookup,omitempty"`
-	Custom *TurnOrderMonCustom `json:"custom,omitempty"`
-	Overrides *TurnOrderMonOverrides `json:"overrides,omitempty"`
+	Lookup 		*TurnOrderMonLookup 	`json:"lookup,omitempty"`
+	Custom 		*TurnOrderMonCustom 	`json:"custom,omitempty"`
+	Overrides 	*TurnOrderMonOverrides 	`json:"overrides,omitempty"`
 }
 
 func (p TurnOrderMon) GetDuplicateKey() string {

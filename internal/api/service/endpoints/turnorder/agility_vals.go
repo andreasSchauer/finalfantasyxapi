@@ -9,37 +9,35 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
-func getAglValsChar(participant servicetypes.Participant, params *servicetypes.TurnOrderParams) servicetypes.AgilityVals {
+func getAglValsChar(participant *servicetypes.Participant, params *servicetypes.TurnOrderParams) {
 	agilityTier := getTierByAgility(participant.Agility)
-	aglVals := servicetypes.AgilityVals{
+	participant.AgilityVals = servicetypes.AgilityVals{
 		TickSpeed: agilityTier.TickSpeed,
 		MaxICV:    h.CopyPtr(agilityTier.CharacterMaxICV),
 	}
 
 	for _, subtier := range agilityTier.CharacterMinICVs {
 		if participant.Agility >= subtier.MinAgility && participant.Agility <= subtier.MaxAgility {
-			aglVals.MinICV = h.CopyPtr(subtier.CharacterMinICV)
+			participant.AgilityVals.MinICV = h.CopyPtr(subtier.CharacterMinICV)
 			break
 		}
 	}
 
-	calcAgilityVals(&aglVals, participant, params, nil)
-	return aglVals
+	calcAgilityVals(&participant.AgilityVals, participant, params, nil)
 }
 
-func getAglValsMon(participant servicetypes.Participant, params *servicetypes.TurnOrderParams, monFirstTurnTier *seedtypes.AgilityTier) servicetypes.AgilityVals {
+func getAglValsMon(participant *servicetypes.Participant, params *servicetypes.TurnOrderParams, monFirstTurnTier *seedtypes.AgilityTier) {
 	agilityTier := getTierByAgility(participant.Agility)
-	aglVals := servicetypes.AgilityVals{
+	participant.AgilityVals = servicetypes.AgilityVals{
 		TickSpeed: agilityTier.TickSpeed,
 		MinICV:    h.CopyPtr(agilityTier.MonsterMinICV),
 		MaxICV:    h.CopyPtr(agilityTier.MonsterMaxICV),
 	}
 
-	calcAgilityVals(&aglVals, participant, params, monFirstTurnTier)
-	return aglVals
+	calcAgilityVals(&participant.AgilityVals, participant, params, monFirstTurnTier)
 }
 
-func calcAgilityVals(aglVals *servicetypes.AgilityVals, participant servicetypes.Participant, params *servicetypes.TurnOrderParams, monFirstTurnTier *seedtypes.AgilityTier) {
+func calcAgilityVals(aglVals *servicetypes.AgilityVals, participant *servicetypes.Participant, params *servicetypes.TurnOrderParams, monFirstTurnTier *seedtypes.AgilityTier) {
 	aglVals.TickSpeed = calcTickSpeed(aglVals.TickSpeed, participant.Status)
 	calcAglValICVs(aglVals, participant, params, monFirstTurnTier)
 }
@@ -62,7 +60,7 @@ func calcTickSpeed(tickSpeed int32, statusPtr *string) int32 {
 	}
 }
 
-func calcAglValICVs(aglVals *servicetypes.AgilityVals, participant servicetypes.Participant, params *servicetypes.TurnOrderParams, monFirstTurnTier *seedtypes.AgilityTier) {
+func calcAglValICVs(aglVals *servicetypes.AgilityVals, participant *servicetypes.Participant, params *servicetypes.TurnOrderParams, monFirstTurnTier *seedtypes.AgilityTier) {
 	if monFirstTurnTier != nil {
 		aglVals.MinICV = h.CopyPtr(monFirstTurnTier.MonsterMinICV)
 		aglVals.MaxICV = h.CopyPtr(monFirstTurnTier.MonsterMaxICV)

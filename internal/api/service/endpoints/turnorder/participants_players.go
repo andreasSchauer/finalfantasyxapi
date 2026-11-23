@@ -40,7 +40,7 @@ func getPartyParticipant(params *servicetypes.TurnOrderParams, partyMember servi
 		FirstStrike: partyMember.FirstStrike,
 		Status:      partyMember.Status,
 	}
-	participant.AgilityVals = getAglValsChar(participant, params)
+	getAglValsChar(&participant, params)
 
 	if isSpectralKeeperFormation(params) {
 		participant.MinICV, participant.MaxICV = th.GetEqualICVs(0)

@@ -45,7 +45,7 @@ func getMonParticipant(params *servicetypes.TurnOrderParams, mon servicetypes.Tu
 			Status:      mon.Custom.Status,
 			Party:       servicetypes.BattlePartyOpponent,
 		}
-		participant.AgilityVals = getAglValsMon(participant, params, nil)
+		getAglValsMon(&participant, params, nil)
 	}
 
 	if mon.Lookup != nil {
@@ -58,7 +58,7 @@ func getMonParticipant(params *servicetypes.TurnOrderParams, mon servicetypes.Tu
 	}
 
 	if mon.Overrides != nil {
-		participant = applyParticipantOverrides(params, participant, mon.Overrides)
+		applyParticipantOverrides(params, &participant, mon.Overrides)
 	}
 
 	return participant, nil
@@ -86,7 +86,7 @@ func fetchTurnOrderMonster(params *servicetypes.TurnOrderParams, mon servicetype
 	if err != nil {
 		return servicetypes.Participant{}, err
 	}
-	participant.AgilityVals = getAglValsMon(participant, params, firstTurnAglTier)
+	getAglValsMon(&participant, params, firstTurnAglTier)
 
 	if isSpectralKeeperInStoryFight(mon.MonsterID, params.FormationID) {
 		participant.MinICV, participant.MaxICV = th.GetEqualICVs(21)
@@ -101,14 +101,14 @@ func isSpectralKeeperInStoryFight(monID int32, formationPtr *int32) bool {
 	return formationPtr != nil && *formationPtr == idFormationSpectral && monID == idSpectralKeeper
 }
 
-func applyParticipantOverrides(params *servicetypes.TurnOrderParams, participant servicetypes.Participant, o *servicetypes.TurnOrderMonOverrides) servicetypes.Participant {
+func applyParticipantOverrides(params *servicetypes.TurnOrderParams, participant *servicetypes.Participant, o *servicetypes.TurnOrderMonOverrides) {
 	if o == nil {
-		return participant
+		return
 	}
 	
 	if o.Agility != nil {
 		participant.Agility = *o.Agility
-		participant.AgilityVals = getAglValsMon(participant, params, nil)
+		getAglValsMon(participant, params, nil)
 	}
 
 	if o.FirstStrike != nil {
@@ -118,6 +118,4 @@ func applyParticipantOverrides(params *servicetypes.TurnOrderParams, participant
 	if o.Status != nil {
 		participant.Status = sh.OverrideNonePtr(o.Status)
 	}
-
-	return participant
 }
