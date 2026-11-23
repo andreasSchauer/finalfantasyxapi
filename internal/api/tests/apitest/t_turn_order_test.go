@@ -347,9 +347,9 @@ func TestTurnOrder(t *testing.T) {
 						{
 							ts.PfnLookup: map[ts.FieldName]any{
 								ts.PfnMonsterID: 305,
-								ts.PfnOverrides: map[ts.FieldName]any{
-									ts.PfnStatus: string(database.HasteStatusSlow),
-								},
+							},
+							ts.PfnOverrides: map[ts.FieldName]any{
+								ts.PfnStatus: string(database.HasteStatusSlow),
 							},
 						},
 					},
@@ -444,9 +444,9 @@ func TestTurnOrder(t *testing.T) {
 						{
 							ts.PfnLookup: map[ts.FieldName]any{
 								ts.PfnMonsterID: 27,
-								ts.PfnOverrides: map[ts.FieldName]any{
-									ts.PfnStatus: string(database.HasteStatusSlow),
-								},
+							},
+							ts.PfnOverrides: map[ts.FieldName]any{
+								ts.PfnStatus: string(database.HasteStatusSlow),
 							},
 						},
 					},
@@ -541,9 +541,9 @@ func TestTurnOrder(t *testing.T) {
 						{
 							ts.PfnLookup: map[ts.FieldName]any{
 								ts.PfnMonsterID: 261,
-								ts.PfnOverrides: map[ts.FieldName]any{
-									ts.PfnStatus: string(database.HasteStatusSlow),
-								},
+							},
+							ts.PfnOverrides: map[ts.FieldName]any{
+								ts.PfnStatus: string(database.HasteStatusSlow),
 							},
 						},
 					},
@@ -1080,9 +1080,9 @@ func TestTurnOrder(t *testing.T) {
 						{
 							ts.PfnLookup: map[ts.FieldName]any{
 								ts.PfnMonsterID: 19,
-								ts.PfnOverrides: map[ts.FieldName]any{
-									ts.PfnStatus:    string(database.HasteStatusHaste),
-								},
+							},
+							ts.PfnOverrides: map[ts.FieldName]any{
+								ts.PfnStatus:    string(database.HasteStatusHaste),
 							},
 						},
 					},
@@ -1289,10 +1289,10 @@ func TestTurnOrder(t *testing.T) {
 						{
 							ts.PfnLookup: map[ts.FieldName]any{
 								ts.PfnMonsterID: 93,
-								ts.PfnOverrides: map[ts.FieldName]any{
-									ts.PfnAgility: 55,
-									ts.PfnFirstStrike: false,
-								},
+							},
+							ts.PfnOverrides: map[ts.FieldName]any{
+								ts.PfnAgility: 55,
+								ts.PfnFirstStrike: false,
 							},
 						},
 						
@@ -1339,9 +1339,9 @@ func TestTurnOrder(t *testing.T) {
 						{
 							ts.PfnLookup: map[ts.FieldName]any{
 								ts.PfnMonsterID: 306,
-								ts.PfnOverrides: map[ts.FieldName]any{
-									ts.PfnStatus:    string(database.HasteStatusSlow),
-								},
+							},
+							ts.PfnOverrides: map[ts.FieldName]any{
+								ts.PfnStatus:    string(database.HasteStatusSlow),
 							},
 						},
 					},
@@ -1392,9 +1392,9 @@ func TestTurnOrder(t *testing.T) {
 						{
 							ts.PfnLookup: map[ts.FieldName]any{
 								ts.PfnMonsterID: 306,
-								ts.PfnOverrides: map[ts.FieldName]any{
-									ts.PfnStatus:    "none",
-								},
+							},
+							ts.PfnOverrides: map[ts.FieldName]any{
+								ts.PfnStatus:    "none",
 							},
 						},
 					},

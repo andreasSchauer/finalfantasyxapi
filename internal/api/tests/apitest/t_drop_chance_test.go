@@ -32,10 +32,10 @@ func TestDropChance(t *testing.T) {
 				RequestURL:     requestURL,
 				Method:         http.MethodPost,
 				ExpectedStatus: http.StatusBadRequest,
-				ExpectedErr:    "id '10' of field 'character_id' is out of range. allowed range: 1 to 7",
+				ExpectedErr:    "id '10' of field 'char_id' is out of range. allowed range: 1 to 7",
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:     13,
-					ts.PfnCharacterID:   10,
+					ts.PfnCharID:        10,
 					ts.PfnMinEmptySlots: 1,
 				},
 			},
@@ -45,10 +45,10 @@ func TestDropChance(t *testing.T) {
 				RequestURL:     requestURL,
 				Method:         http.MethodPost,
 				ExpectedStatus: http.StatusBadRequest,
-				ExpectedErr:    "id '0' of field 'character_id' is out of range. allowed range: 1 to 7",
+				ExpectedErr:    "id '0' of field 'char_id' is out of range. allowed range: 1 to 7",
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:     13,
-					ts.PfnCharacterID:   0,
+					ts.PfnCharID:        0,
 					ts.PfnMinEmptySlots: 1,
 				},
 			},
@@ -74,7 +74,7 @@ func TestDropChance(t *testing.T) {
 				ExpectedErr:    "character must be in the party to be eligible for receiving equipment",
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:     13,
-					ts.PfnCharacterID:   4,
+					ts.PfnCharID:        4,
 					ts.PfnPartyMembers:  []any{1, 2, 3},
 					ts.PfnMinEmptySlots: 1,
 				},
@@ -88,7 +88,7 @@ func TestDropChance(t *testing.T) {
 				ExpectedErr:    "too many items in array of field 'party_members'. got: 8, maximum allowed: 7",
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:     13,
-					ts.PfnCharacterID:   4,
+					ts.PfnCharID:        4,
 					ts.PfnPartyMembers:  []any{1, 2, 3, 4, 5, 6, 7, 8},
 					ts.PfnMinEmptySlots: 1,
 				},
@@ -397,7 +397,7 @@ func TestDropChance(t *testing.T) {
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:     27,
 					ts.PfnAutoAbilities: []any{2},
-					ts.PfnCharacterID:   5,
+					ts.PfnCharID:        5,
 				},
 			},
 			DropChanceResponse: servicetypes.DropChanceResponse{
@@ -436,7 +436,7 @@ func TestDropChance(t *testing.T) {
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:     50,
 					ts.PfnAutoAbilities: []any{9},
-					ts.PfnCharacterID:   5,
+					ts.PfnCharID:        5,
 					ts.PfnDecimals:      true,
 				},
 			},
@@ -538,7 +538,7 @@ func TestDropChance(t *testing.T) {
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:     50,
 					ts.PfnAutoAbilities: []any{9},
-					ts.PfnCharacterID:   5,
+					ts.PfnCharID:        5,
 				},
 			},
 			DropChanceResponse: servicetypes.DropChanceResponse{
@@ -573,7 +573,7 @@ func TestDropChance(t *testing.T) {
 					ts.PfnMonsterID:         50,
 					ts.PfnAutoAbilities:     []any{9},
 					ts.PfnOptionalAbilities: true,
-					ts.PfnCharacterID:       5,
+					ts.PfnCharID:            5,
 				},
 			},
 			DropChanceResponse: servicetypes.DropChanceResponse{
@@ -607,7 +607,7 @@ func TestDropChance(t *testing.T) {
 					ts.PfnMonsterID:     50,
 					ts.PfnAutoAbilities: []any{9},
 					ts.PfnMinEmptySlots: 1,
-					ts.PfnCharacterID:   5,
+					ts.PfnCharID:        5,
 				},
 			},
 			DropChanceResponse: servicetypes.DropChanceResponse{
@@ -643,7 +643,7 @@ func TestDropChance(t *testing.T) {
 					ts.PfnMonsterID:     50,
 					ts.PfnAutoAbilities: []any{9},
 					ts.PfnTotalSlots:    2,
-					ts.PfnCharacterID:   5,
+					ts.PfnCharID:        5,
 				},
 			},
 			DropChanceResponse: servicetypes.DropChanceResponse{
@@ -669,7 +669,7 @@ func TestDropChance(t *testing.T) {
 					ts.PfnAutoAbilities:     []any{2},
 					ts.PfnOptionalAbilities: true,
 					ts.PfnTotalSlots:        2,
-					ts.PfnCharacterID:       5,
+					ts.PfnCharID:            5,
 				},
 			},
 			DropChanceResponse: servicetypes.DropChanceResponse{
@@ -938,7 +938,7 @@ func TestDropChance(t *testing.T) {
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:         243,
 					ts.PfnAutoAbilities:     []any{30, 19},
-					ts.PfnCharacterID:       5,
+					ts.PfnCharID:            5,
 					ts.PfnOptionalAbilities: false,
 				},
 			},
@@ -973,7 +973,7 @@ func TestDropChance(t *testing.T) {
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:         243,
 					ts.PfnAutoAbilities:     []any{30, 19},
-					ts.PfnCharacterID:       3,
+					ts.PfnCharID:            3,
 					ts.PfnOptionalAbilities: false,
 				},
 			},
@@ -1200,7 +1200,7 @@ func TestDropChance(t *testing.T) {
 				RequestBody: map[ts.FieldName]any{
 					ts.PfnMonsterID:     305,
 					ts.PfnAutoAbilities: []any{51},
-					ts.PfnCharacterID:   1,
+					ts.PfnCharID:        1,
 				},
 			},
 			DropChanceResponse: servicetypes.DropChanceResponse{

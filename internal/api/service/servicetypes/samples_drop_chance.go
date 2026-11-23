@@ -11,7 +11,7 @@ var DropChanceParamsSamples = []SampleParams[DropChanceParams]{
 		Params: DropChanceParams{
 			Monster:       75,
 			AutoAbilities: []int32{97},
-			CharacterID:   h.GetInt32Ptr(5),
+			CharID:        h.GetInt32Ptr(5),
 		},
 	},
 	{
@@ -20,7 +20,7 @@ var DropChanceParamsSamples = []SampleParams[DropChanceParams]{
 			Monster:           75,
 			AutoAbilities:     []int32{97},
 			OptionalAbilities: true,
-			CharacterID:       h.GetInt32Ptr(5),
+			CharID:            h.GetInt32Ptr(5),
 		},
 	},
 	{

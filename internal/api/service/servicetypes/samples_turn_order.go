@@ -54,9 +54,9 @@ var TurnOrderParamsSamples = []SampleParams[TurnOrderParams]{
 				{
 					Lookup: &TurnOrderMonLookup{
 						MonsterID: 140,
-						Overrides: &TurnOrderMonOverrides{
-							Status: h.GetStrPtr(string(database.HasteStatusSlow)),
-						},
+					},
+					Overrides: &TurnOrderMonOverrides{
+						Status: h.GetStrPtr(string(database.HasteStatusSlow)),
 					},
 				},
 				{
@@ -95,9 +95,9 @@ var TurnOrderParamsSamples = []SampleParams[TurnOrderParams]{
 				{
 					Lookup: &TurnOrderMonLookup{
 						MonsterID: 140,
-						Overrides: &TurnOrderMonOverrides{
-							Agility: h.GetInt32Ptr(75),
-						},
+					},
+					Overrides: &TurnOrderMonOverrides{
+						Agility: h.GetInt32Ptr(75),
 					},
 				},
 				{

@@ -90,6 +90,11 @@ func vfTurnOrderMon(v ParamsVerifyer, item servicetypes.TurnOrderMon, _ ts.Field
 		return servicetypes.TurnOrderMon{}, err
 	}
 
+	item.Overrides, err = v.objPtr(item.Overrides, ts.PfnOverrides, vfTurnOrderMonOverrides)
+	if err != nil {
+		return servicetypes.TurnOrderMon{}, err
+	}
+
 	return item, nil
 }
 
@@ -102,11 +107,6 @@ func vfTurnOrderMonLookup(v ParamsVerifyer, item servicetypes.TurnOrderMonLookup
 	}
 
 	item.AltState, err = v.intPtr(item.AltState, ts.PfnAltState)
-	if err != nil {
-		return servicetypes.TurnOrderMonLookup{}, err
-	}
-
-	item.Overrides, err = v.objPtr(item.Overrides, ts.PfnOverrides, vfTurnOrderMonOverrides)
 	if err != nil {
 		return servicetypes.TurnOrderMonLookup{}, err
 	}

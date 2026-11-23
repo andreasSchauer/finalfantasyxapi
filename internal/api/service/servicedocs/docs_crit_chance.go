@@ -44,7 +44,7 @@ func getFieldDocAbilityCritChance() []FieldDoc {
 			Field:       ts.PfnLookup,
 			Type:        "obj (abilityLookupCritChance)",
 			RequiredOr:  []ts.FieldName{ts.PfnCustom},
-			Description: "Define the ability via lookup. You can override calculation-relevant values as well.",
+			Description: "Define the ability via lookup.",
 			ChildProps:  getFieldDocAbilityLookupCritChance(),
 		},
 		{
@@ -53,6 +53,13 @@ func getFieldDocAbilityCritChance() []FieldDoc {
 			RequiredOr:  []ts.FieldName{ts.PfnLookup},
 			Description: "Define a custom ability.",
 			ChildProps:  getFieldDocAbilityCustomCritChance(),
+		},
+		{
+			Field:       ts.PfnOverrides,
+			Type:        "obj (abilityOverridesCritChance)",
+			RequiresOne: []ts.FieldName{ts.PfnLookup, ts.PfnCustom},
+			Description: "Override the ability's calculation-relevant values.",
+			ChildProps:  getFieldDocAbilityOverridesCritChance(),
 		},
 	}
 }
@@ -73,31 +80,6 @@ func getFieldDocAbilityLookupCritChance() []FieldDoc {
 			RequiresAll: []ts.FieldName{ts.PfnAbilityID},
 			Description: "The calculator can only take one battle interaction into account. If an ability has more than one battle interaction, this field lets you specify the battle interaction to perform the calculation on.",
 		},
-		{
-			Field:       ts.PfnOverrides,
-			Type:        "obj (abilityOverridesCritChance)",
-			Description: "Override the looked up ability's calculation-relevant values.",
-			ChildProps:  getFieldDocAbilityOverridesCritChance(),
-		},
-	}
-}
-
-func getFieldDocAbilityOverridesCritChance() []FieldDoc {
-	return []FieldDoc{
-
-		{
-			Field:       ts.PfnCritical,
-			Type:        "string (enum: criticalType)",
-			EnumValues:  enums.T.CriticalType.Strings(),
-			Description: "Override the critical-type of the looked up ability.",
-		},
-		{
-			Field:       ts.PfnCriticalPlusVal,
-			Type:        "int",
-			MinVal:      h.GetInt32Ptr(0),
-			MaxVal:      h.GetInt32Ptr(100),
-			Description: "Override the looked up ability's own critical+ value. This value will be used when an abilitiy's crit-chance relies on it ('crit-ability'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%.",
-		},
 	}
 }
 
@@ -117,7 +99,26 @@ func getFieldDocAbilityCustomCritChance() []FieldDoc {
 			DefaultVal:  int32(0),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(100),
-			Description: "Specify the ability's own critical+ value. This value will be used when an abilitiy's crit-chance relies on it ('crit-ability'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%.",
+			Description: "Specify the ability's own critical+ value. This value will be used when an ability's crit-chance relies on it ('crit-ability'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%.",
+		},
+	}
+}
+
+func getFieldDocAbilityOverridesCritChance() []FieldDoc {
+	return []FieldDoc{
+
+		{
+			Field:       ts.PfnCritical,
+			Type:        "string (enum: criticalType)",
+			EnumValues:  enums.T.CriticalType.Strings(),
+			Description: "Override the critical-type of the ability.",
+		},
+		{
+			Field:       ts.PfnCriticalPlusVal,
+			Type:        "int",
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(100),
+			Description: "Override the ability's own critical+ value. This value will be used when an ability's crit-chance relies on it ('crit-ability'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%.",
 		},
 	}
 }
@@ -125,18 +126,47 @@ func getFieldDocAbilityCustomCritChance() []FieldDoc {
 func getFieldDocUserCritChance() []FieldDoc {
 	return []FieldDoc{
 		{
-			Field:       ts.PfnLookup,
-			Type:        "obj (userLookupCritChance)",
-			RequiredOr:  []ts.FieldName{ts.PfnCustom},
-			Description: "Define the ability's user via monster-lookup. You can override calculation-relevant values as well.",
-			ChildProps:  getFieldDocUserLookupCritChance(),
+			Field:       ts.PfnMonster,
+			Type:        "obj (userMonsterCritChance)",
+			RequiredOr:  []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
+			Description: "Define the ability's user via monster-lookup.",
+			ChildProps:  getFieldDocUserMonsterCritChance(),
+		},
+		{
+			Field:       ts.PfnChar,
+			Type:        "obj (userCharCritChance)",
+			RequiredOr:  []ts.FieldName{ts.PfnMonster, ts.PfnAeon, ts.PfnCustom},
+			Description: "Define the ability's user via character-lookup.",
+			ChildProps:  getFieldDocUserCharCritChance(),
+		},
+		{
+			Field:       ts.PfnAeon,
+			Type:        "obj (userAeonCritChance)",
+			RequiredOr:  []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnCustom},
+			Description: "Define the ability's user via aeon-lookup.",
+			ChildProps:  getFieldDocUserAeonCritChance(),
 		},
 		{
 			Field:       ts.PfnCustom,
 			Type:        "obj (userCustomCritChance)",
-			RequiredOr:  []ts.FieldName{ts.PfnLookup},
+			RequiredOr:  []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnMonster},
 			Description: "Define a custom ability user.",
 			ChildProps:  getFieldDocUserCustomCritChance(),
+		},
+		{
+			Field:       ts.PfnOverrides,
+			Type:        "obj (userOverridesCritChance)",
+			RequiresOne: []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
+			Description: "Override the user's calculation-relevant values.",
+			ChildProps:  getFieldDocUserOverridesCritChance(),
+		},
+		{
+			Field:       ts.PfnCriticalPlusVal,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(100),
+			Description: "Override the user's own critical+ value. This value will be used when an ability's crit-chance relies on the user rather than the ability itself ('crit-equip'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%. For characters, both equipped equipment pieces have a critical+ value. In most cases, this will be 3 for each, so most of the time, a character will have a critical+ value of 6. Some post-game monsters/bosses also drop equipment with +6, celestial weapons also have +6, and Penance drops equipment with +10, so the maximum for a character is +16. Note: I've been unable to find out the innate critical+ values of monsters or aeon's equipment so far, so use this value with caution when calculating crits for monsters and aeons. But in general, there's only a handful of abilities that make use of a monster's critical+ value. Most of the time, enemy abilities rely on the ability's critical+ value.",
 		},
 		{
 			Field:       ts.PfnLuckStacks,
@@ -149,7 +179,7 @@ func getFieldDocUserCritChance() []FieldDoc {
 	}
 }
 
-func getFieldDocUserLookupCritChance() []FieldDoc {
+func getFieldDocUserMonsterCritChance() []FieldDoc {
 	return []FieldDoc{
 		{
 			Field:       ts.PfnMonsterID,
@@ -157,32 +187,49 @@ func getFieldDocUserLookupCritChance() []FieldDoc {
 			Required:    true,
 			MinVal:      h.GetInt32Ptr(1),
 			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Monsters))),
-			Description: "To define a user, you can specify a monster ID and look up the corresponding monster. Its luck stat, as well as its innate critical+ value will be applied automatically. These values can be overridden however, through the use of the 'overrides field. Note: I haven't found out the innate critical+ values of monsters so far, so for now, I'm assuming that it's the same as a monster's equipment drops would have (usually +3). But in general, there's only a handful of abilities that make use of a monster's critical+ value. Most of the time, enemy abilities rely on the ability's own critical+ value.",
-		},
-		{
-			Field:       ts.PfnOverrides,
-			Type:        "obj (userOverridesCritChance)",
-			Description: "Override the monster's calculation-relevant values.",
-			ChildProps:  getFieldDocUserOverridesCritChance(),
+			Description: "To define a user, you can specify a monster ID and look up the corresponding monster. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
 		},
 	}
 }
 
-func getFieldDocUserOverridesCritChance() []FieldDoc {
+func getFieldDocUserCharCritChance() []FieldDoc {
 	return []FieldDoc{
+		{
+			Field:       ts.PfnCharID,
+			Type:        "int (id: character)",
+			Required:    true,
+			MinVal:      h.GetInt32Ptr(1),
+			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Characters))),
+			Description: "To define a user, you can specify a character ID and look up the corresponding character. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
+		},
 		{
 			Field:       ts.PfnLuck,
 			Type:        "int",
+			Required:    true,
 			MinVal:      h.GetInt32Ptr(1),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "Override the luck stat of the looked up monster (user).",
+			Description: "The character's luck stat.",
+		},
+	}
+}
+
+func getFieldDocUserAeonCritChance() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnAeonID,
+			Type:        "int (id: aeon)",
+			Required:    true,
+			MinVal:      h.GetInt32Ptr(1),
+			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Aeons))),
+			Description: "To define a user, you can specify an aeon ID and look up the corresponding aeon. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
 		},
 		{
-			Field:       ts.PfnCriticalPlusVal,
+			Field:       ts.PfnLuck,
 			Type:        "int",
-			MinVal:      h.GetInt32Ptr(0),
-			MaxVal:      h.GetInt32Ptr(100),
-			Description: "Override the looked up monster's own critical+ value. This value will be used when an abilitiy's crit-chance relies on the user rather than the ability itself ('crit-equip'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%. Note: I haven't found out the innate critical+ values of monsters so far, so for now, I'm assuming that it's the same as a monster's equipment drops would have (usually +3). But in general, there's only a handful of abilities that make use of a monster's critical+ value. Most of the time, enemy abilities rely on the ability's critical+ value.",
+			Required:    true,
+			MinVal:      h.GetInt32Ptr(1),
+			MaxVal:      h.GetInt32Ptr(255),
+			Description: "The aeon's luck stat.",
 		},
 	}
 }
@@ -197,13 +244,17 @@ func getFieldDocUserCustomCritChance() []FieldDoc {
 			MaxVal:      h.GetInt32Ptr(255),
 			Description: "The user's luck stat.",
 		},
+	}
+}
+
+func getFieldDocUserOverridesCritChance() []FieldDoc {
+	return []FieldDoc{
 		{
-			Field:       ts.PfnCriticalPlusVal,
+			Field:       ts.PfnLuck,
 			Type:        "int",
-			DefaultVal:  int32(6),
-			MinVal:      h.GetInt32Ptr(0),
-			MaxVal:      h.GetInt32Ptr(100),
-			Description: "Specify the user's own critical+ value. This value will be used when an abilitiy's crit-chance relies on the user rather than the ability itself ('crit-equip'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%. Each piece of equipment (both weapon and armor) has its own critical+ value. Usually this value is 3, so for most of the game, a character will have a critical+ value of 6. Some arena creations and dark aeons can drop equipment with critical+ = 6, celestial weapons also have critical+ = 6, and penance drops equipment with critical+ = 10. So a character's maximum is +16.",
+			MinVal:      h.GetInt32Ptr(1),
+			MaxVal:      h.GetInt32Ptr(255),
+			Description: "Override the user's luck stat.",
 		},
 	}
 }
@@ -211,18 +262,39 @@ func getFieldDocUserCustomCritChance() []FieldDoc {
 func getFieldDocTargetCritChance() []FieldDoc {
 	return []FieldDoc{
 		{
-			Field:       ts.PfnLookup,
-			Type:        "obj (targetLookupCritChance)",
-			RequiredOr:  []ts.FieldName{ts.PfnCustom},
-			Description: "Define the ability's target via monster-lookup. You can override calculation-relevant values as well.",
-			ChildProps:  getFieldDocTargetLookupCritChance(),
+			Field:       ts.PfnMonster,
+			Type:        "obj (targetMonsterCritChance)",
+			RequiredOr:  []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
+			Description: "Define the ability's target via monster-lookup.",
+			ChildProps:  getFieldDocTargetMonsterCritChance(),
+		},
+		{
+			Field:       ts.PfnChar,
+			Type:        "obj (targetCharCritChance)",
+			RequiredOr:  []ts.FieldName{ts.PfnMonster, ts.PfnAeon, ts.PfnCustom},
+			Description: "Define the ability's target via character-lookup.",
+			ChildProps:  getFieldDocTargetCharCritChance(),
+		},
+		{
+			Field:       ts.PfnAeon,
+			Type:        "obj (targetAeonCritChance)",
+			RequiredOr:  []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnCustom},
+			Description: "Define the ability's target via aeon-lookup.",
+			ChildProps:  getFieldDocTargetAeonCritChance(),
 		},
 		{
 			Field:       ts.PfnCustom,
-			Type:        "obj (targetCustomCritChance)",
-			RequiredOr:  []ts.FieldName{ts.PfnLookup},
+			Type:        "obj (targetrCustomCritChance)",
+			RequiredOr:  []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnMonster},
 			Description: "Define a custom target.",
 			ChildProps:  getFieldDocTargetCustomCritChance(),
+		},
+		{
+			Field:       ts.PfnOverrides,
+			Type:        "obj (targetOverridesCritChance)",
+			RequiresOne: []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
+			Description: "Override the target's calculation-relevant values.",
+			ChildProps:  getFieldDocTargetOverridesCritChance(),
 		},
 		{
 			Field:       ts.PfnJinxStacks,
@@ -235,7 +307,7 @@ func getFieldDocTargetCritChance() []FieldDoc {
 	}
 }
 
-func getFieldDocTargetLookupCritChance() []FieldDoc {
+func getFieldDocTargetMonsterCritChance() []FieldDoc {
 	return []FieldDoc{
 		{
 			Field:       ts.PfnMonsterID,
@@ -243,25 +315,49 @@ func getFieldDocTargetLookupCritChance() []FieldDoc {
 			RequiredOr:  []ts.FieldName{ts.PfnLuck},
 			MinVal:      h.GetInt32Ptr(1),
 			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Monsters))),
-			Description: "To define a target, you can specify a monster ID and look up the corresponding monster. Its luck stat will be applied automatically. This value can be overridden however, through the use of the 'luck' field.",
-		},
-		{
-			Field:       ts.PfnOverrides,
-			Type:        "obj (targetOverridesCritChance)",
-			Description: "Override the monster's calculation-relevant values.",
-			ChildProps:  getFieldDocTargetOverridesCritChance(),
+			Description: "To define a target, you can specify a monster ID and look up the corresponding monster. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
 		},
 	}
 }
 
-func getFieldDocTargetOverridesCritChance() []FieldDoc {
+func getFieldDocTargetCharCritChance() []FieldDoc {
 	return []FieldDoc{
+		{
+			Field:       ts.PfnCharID,
+			Type:        "int (id: character)",
+			Required:    true,
+			MinVal:      h.GetInt32Ptr(1),
+			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Characters))),
+			Description: "To define a target, you can specify a character ID and look up the corresponding character. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
+		},
 		{
 			Field:       ts.PfnLuck,
 			Type:        "int",
+			Required:    true,
 			MinVal:      h.GetInt32Ptr(1),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "Override the luck stat of the looked up monster (target).",
+			Description: "The character's luck stat.",
+		},
+	}
+}
+
+func getFieldDocTargetAeonCritChance() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnAeonID,
+			Type:        "int (id: aeon)",
+			Required:    true,
+			MinVal:      h.GetInt32Ptr(1),
+			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Aeons))),
+			Description: "To define a target, you can specify an aeon ID and look up the corresponding aeon. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
+		},
+		{
+			Field:       ts.PfnLuck,
+			Type:        "int",
+			Required:    true,
+			MinVal:      h.GetInt32Ptr(1),
+			MaxVal:      h.GetInt32Ptr(255),
+			Description: "The aeon's luck stat.",
 		},
 	}
 }
@@ -275,6 +371,18 @@ func getFieldDocTargetCustomCritChance() []FieldDoc {
 			MinVal:      h.GetInt32Ptr(1),
 			MaxVal:      h.GetInt32Ptr(255),
 			Description: "The target's luck stat.",
+		},
+	}
+}
+
+func getFieldDocTargetOverridesCritChance() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnLuck,
+			Type:        "int",
+			MinVal:      h.GetInt32Ptr(1),
+			MaxVal:      h.GetInt32Ptr(255),
+			Description: "Override the target's luck stat.",
 		},
 	}
 }

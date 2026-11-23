@@ -18,7 +18,7 @@ func DropChanceParams(v ParamsVerifyer, params servicetypes.DropChanceParams) (s
 		return servicetypes.DropChanceParams{}, err
 	}
 
-	params.CharacterID, err = v.idPtr(params.CharacterID, ts.PfnCharacterID)
+	params.CharID, err = v.idPtr(params.CharID, ts.PfnCharID)
 	if err != nil {
 		return servicetypes.DropChanceParams{}, err
 	}
@@ -91,11 +91,11 @@ func vfRequiredSlotAmount(params servicetypes.DropChanceParams) error {
 }
 
 func vfCharInParty(params servicetypes.DropChanceParams) error {
-	if params.CharacterID == nil {
+	if params.CharID == nil {
 		return nil
 	}
 
-	if !slices.Contains(params.PartyMembers, *params.CharacterID) {
+	if !slices.Contains(params.PartyMembers, *params.CharID) {
 		return errs.NewHTTPError(http.StatusBadRequest, "character must be in the party to be eligible for receiving equipment", nil)
 	}
 

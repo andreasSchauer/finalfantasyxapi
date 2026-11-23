@@ -34,6 +34,7 @@ func (p TurnOrderParty) GetDuplicateKey() string {
 type TurnOrderMon struct {
 	Lookup *TurnOrderMonLookup `json:"lookup,omitempty"`
 	Custom *TurnOrderMonCustom `json:"custom,omitempty"`
+	Overrides *TurnOrderMonOverrides `json:"overrides,omitempty"`
 }
 
 func (p TurnOrderMon) GetDuplicateKey() string {
@@ -41,13 +42,13 @@ func (p TurnOrderMon) GetDuplicateKey() string {
 		fmt.Sprintf("%T", p),
 		safeDuplicateKey(p.Lookup),
 		safeDuplicateKey(p.Custom),
+		safeDuplicateKey(p.Overrides),
 	})
 }
 
 type TurnOrderMonLookup struct {
 	MonsterID int32                  `json:"monster_id"`
 	AltState  *int32                 `json:"alt_state"`
-	Overrides *TurnOrderMonOverrides `json:"overrides,omitempty"`
 }
 
 func (p TurnOrderMonLookup) GetDuplicateKey() string {
@@ -55,7 +56,6 @@ func (p TurnOrderMonLookup) GetDuplicateKey() string {
 		fmt.Sprintf("%T", p),
 		p.MonsterID,
 		h.DerefOrNil(p.AltState),
-		safeDuplicateKey(p.Overrides),
 	})
 }
 

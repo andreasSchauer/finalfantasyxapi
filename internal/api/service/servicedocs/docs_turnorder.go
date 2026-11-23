@@ -130,6 +130,13 @@ func getFieldDocTurnOrderMon() []FieldDoc {
 			Description: "Define a custom monster.",
 			ChildProps:  getFieldDocTurnOrderMonCustom(),
 		},
+		{
+			Field:       ts.PfnOverrides,
+			Type:        "obj (turnOrderMonOverrides)",
+			RequiresOne: []ts.FieldName{ts.PfnLookup, ts.PfnCustom},
+			Description: "Override the looked up monster's calculation-relevant values.",
+			ChildProps:  getFieldDocTurnOrderMonOverrides(),
+		},
 	}
 }
 
@@ -182,12 +189,6 @@ func getFieldDocTurnOrderMonLookup() []FieldDoc {
 			},
 			Description: "If the looked up monster has altered states, an alt state can be applied, but will only have an effect, if it changes the monster's agility stat, or applies 'haste'. If a monster has a different agility stat on only its first turn, this altered state is applied automatically, except when 'ign_first_turn' is true. Specifying that specific altered state won't have any effect, nor will it result in an error. The same is true for Penance's arms who get the 'haste' status only during their own turns. Returns an error, if the monster doesn't have as many altered states as given. The maxVal of this field is always the total amount of the monster's altered states.",
 		},
-		{
-			Field:       ts.PfnOverrides,
-			Type:        "obj (turnOrderMonOverrides)",
-			Description: "Override the looked up monster's calculation-relevant values.",
-			ChildProps:  getFieldDocTurnOrderMonOverrides(),
-		},
 	}
 }
 
@@ -198,12 +199,12 @@ func getFieldDocTurnOrderMonOverrides() []FieldDoc {
 			Type:        "int",
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "Override the looked up monsters's agility stat.",
+			Description: "Override the monsters's agility stat.",
 		},
 		{
 			Field:       ts.PfnFirstStrike,
 			Type:        "bool",
-			Description: "Override the looked up monster's access to the 'first strike' auto-ability or lack thereof.",
+			Description: "Override the monster's access to the 'first strike' auto-ability or lack thereof.",
 		},
 		{
 			Field:       ts.PfnStatus,

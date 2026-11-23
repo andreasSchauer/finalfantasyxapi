@@ -1,6 +1,5 @@
 package servicetypes
 
-
 type CritChanceParams struct {
 	Ability AbilityCritChance `json:"ability"`
 	User    UserCritChance    `json:"user"`
@@ -10,19 +9,14 @@ type CritChanceParams struct {
 // ======== ability ========
 
 type AbilityCritChance struct {
-	Lookup *AbilityLookupCritChance `json:"lookup,omitempty"`
-	Custom *AbilityCustomCritChance `json:"custom,omitempty"`
-}
-
-type AbilityLookupCritChance struct {
-	AbilityID   int32                       `json:"ability_id"`
-	Interaction *int32                      `json:"interaction"`
+	Lookup 		*AbilityLookupCritChance 	`json:"lookup,omitempty"`
+	Custom 		*AbilityCustomCritChance 	`json:"custom,omitempty"`
 	Overrides   *AbilityOverridesCritChance `json:"overrides,omitempty"`
 }
 
-type AbilityOverridesCritChance struct {
-	Critical        *string `json:"critical,omitempty"`
-	CriticalPlusVal *int32  `json:"critical_plus_val,omitempty"`
+type AbilityLookupCritChance struct {
+	AbilityID   	int32	`json:"ability_id"`
+	Interaction 	*int32	`json:"interaction"`
 }
 
 type AbilityCustomCritChance struct {
@@ -30,46 +24,74 @@ type AbilityCustomCritChance struct {
 	CriticalPlusVal int32  `json:"critical_plus_val"`
 }
 
+type AbilityOverridesCritChance struct {
+	Critical        *string `json:"critical,omitempty"`
+	CriticalPlusVal *int32  `json:"critical_plus_val,omitempty"`
+}
+
 // ======== user ========
 
 type UserCritChance struct {
-	Lookup     *UserLookupCritChance `json:"lookup,omitempty"`
-	Custom     *UserCustomCritChance `json:"custom,omitempty"`
-	LuckStacks int32                 `json:"luck_stacks"`
+	Monster    		*UserMonsterCritChance 		`json:"monster,omitempty"`
+	Char     		*UserCharCritChance  		`json:"char,omitempty"`
+	Aeon     		*UserAeonCritChance  		`json:"aeon,omitempty"`
+	Custom     		*UserCustomCritChance  		`json:"custom,omitempty"`
+	Overrides 		*UserOverridesCritChance 	`json:"overrides,omitempty"`
+	CriticalPlusVal int32 						`json:"critical_plus_val,omitempty"`
+	LuckStacks 		int32               		`json:"luck_stacks"`
 }
 
-type UserLookupCritChance struct {
-	MonsterID int32                    `json:"monster_id"`
-	Overrides *UserOverridesCritChance `json:"overrides,omitempty"`
+type UserMonsterCritChance struct {
+	MonsterID int32	`json:"monster_id"`
 }
 
-type UserOverridesCritChance struct {
-	Luck            *int32 `json:"luck,omitempty"`
-	CriticalPlusVal *int32 `json:"critical_plus_val,omitempty"`
+type UserCharCritChance struct {
+	CharID 	int32	`json:"char_id"`
+	Luck	int32	`json:"luck"`
+}
+
+type UserAeonCritChance struct {
+	AeonID 	int32	`json:"aeon_id"`
+	Luck	int32	`json:"luck"`
 }
 
 type UserCustomCritChance struct {
-	Luck            int32 `json:"luck"`
-	CriticalPlusVal int32 `json:"critical_plus_val"`
+	Luck	int32 	`json:"luck"`
+}
+
+type UserOverridesCritChance struct {
+	Luck	*int32 `json:"luck,omitempty"`
 }
 
 // ======== target ========
 
 type TargetCritChance struct {
-	Lookup     *TargetLookupCritChance `json:"lookup,omitempty"`
-	Custom     *TargetCustomCritChance `json:"custom,omitempty"`
-	JinxStacks int32                   `json:"jinx_stacks"`
+	Monster 	*TargetMonsterCritChance 	`json:"monster,omitempty"`
+	Char		*TargetCharCritChance		`json:"char,omitempty"`
+	Aeon		*TargetAeonCritChance		`json:"aeon,omitempty"`
+	Custom     	*TargetCustomCritChance 	`json:"custom,omitempty"`
+	Overrides 	*TargetOverridesCritChance 	`json:"overrides,omitempty"`
+	JinxStacks 	int32                   	`json:"jinx_stacks"`
 }
 
-type TargetLookupCritChance struct {
+type TargetMonsterCritChance struct {
 	MonsterID int32                      `json:"monster_id"`
-	Overrides *TargetOverridesCritChance `json:"overrides,omitempty"`
 }
 
-type TargetOverridesCritChance struct {
-	Luck *int32 `json:"luck,omitempty"`
+type TargetCharCritChance struct {
+	CharID 	int32	`json:"char_id"`
+	Luck 	int32 	`json:"luck"`
+}
+
+type TargetAeonCritChance struct {
+	AeonID 	int32	`json:"aeon_id"`
+	Luck 	int32 	`json:"luck"`
 }
 
 type TargetCustomCritChance struct {
-	Luck int32 `json:"luck"`
+	Luck 	int32 	`json:"luck"`
+}
+
+type TargetOverridesCritChance struct {
+	Luck 	*int32 	`json:"luck,omitempty"`
 }

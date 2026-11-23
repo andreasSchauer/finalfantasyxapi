@@ -59,8 +59,8 @@ func createAbilityWheels(abilities []seedtypes.EquipmentDrop, params servicetype
 	uniqueKeys := getUniqueWheelKeys(abilities, params)
 	var wheels []abilityWheel
 
-	if params.CharacterID != nil {
-		char, _ := lookup.GetResourceByID(*params.CharacterID, lookup.L.CharactersID)
+	if params.CharID != nil {
+		char, _ := lookup.GetResourceByID(*params.CharID, lookup.L.CharactersID)
 		wheel := createAbilityWheel(abilities, char)
 		wheel.Characters = []seedtypes.Character{char}
 		wheels = append(wheels, wheel)

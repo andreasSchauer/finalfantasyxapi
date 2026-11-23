@@ -12,11 +12,18 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
+// despite not being api type, this will be easier to work with
+// I will also need to rewrite applyUser functionality for this case anyway, because that function works with query params
+
 func QuickAssembleAbility(abilityID int32, interactionPtr *int32) (seedtypes.Ability, seedtypes.BattleInteraction, error) {
 	ability, _ := lookup.GetResourceByID(abilityID, lookup.L.AbilitiesID)
 	abilityType := string(ability.Type)
 	abilityString := h.NameToString(ability.Name, ability.Version, &abilityType)
 	interactionsAmt := h.Len32(ability.BattleInteractions)
+
+	if interactionsAmt == 0 {
+		return seedtypes.Ability{}, seedtypes.BattleInteraction{}, errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("ability '%s' doesn't have any battle interactions", abilityString), nil)
+	}
 
 	if interactionPtr == nil {
 		if interactionsAmt > 1 {

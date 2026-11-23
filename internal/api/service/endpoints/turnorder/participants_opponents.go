@@ -10,7 +10,6 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 	h "github.com/andreasSchauer/finalfantasyxapi/internal/general/helpers"
 	ts "github.com/andreasSchauer/finalfantasyxapi/internal/general/typestrings"
-	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
 func getOpponentParty(params *servicetypes.TurnOrderParams, maps *participantMaps) ([]servicetypes.Participant, error) {
@@ -50,20 +49,22 @@ func getMonParticipant(params *servicetypes.TurnOrderParams, mon servicetypes.Tu
 	}
 
 	if mon.Lookup != nil {
-		var firstTurnAglTier *seedtypes.AgilityTier
 		var err error
 
-		participant, firstTurnAglTier, err = fetchTurnOrderMonster(params, *mon.Lookup)
+		participant, err = fetchTurnOrderMonster(params, *mon.Lookup, mon.Overrides)
 		if err != nil {
 			return servicetypes.Participant{}, err
 		}
-		participant = populateParticipantMonLookup(params, participant, *mon.Lookup, firstTurnAglTier)
+	}
+
+	if mon.Overrides != nil {
+		participant = applyParticipantOverrides(params, participant, mon.Overrides)
 	}
 
 	return participant, nil
 }
 
-func fetchTurnOrderMonster(params *servicetypes.TurnOrderParams, mon servicetypes.TurnOrderMonLookup) (servicetypes.Participant, *seedtypes.AgilityTier, error) {
+func fetchTurnOrderMonster(params *servicetypes.TurnOrderParams, mon servicetypes.TurnOrderMonLookup, overrides *servicetypes.TurnOrderMonOverrides) (servicetypes.Participant, error) {
 	var err error
 	var statusPtr *string
 
@@ -74,54 +75,49 @@ func fetchTurnOrderMonster(params *servicetypes.TurnOrderParams, mon servicetype
 		Agility:     getTurnOrderMonAgility(mon.MonsterID, monster),
 		FirstStrike: sh.MonsterHasFirstStrike(monster),
 		AltState:    mon.AltState,
+		Party: 		 servicetypes.BattlePartyOpponent,
 	}
-
-	if mon.Overrides != nil {
-		statusPtr = mon.Overrides.Status
+	
+	if overrides != nil {
+		statusPtr = overrides.Status
 	}
-
+	
 	participant.Status, err = fetchMonsterHasteStatus(monster, statusPtr, params.IgnImmunities)
 	if err != nil {
-		return servicetypes.Participant{}, nil, err
+		return servicetypes.Participant{}, err
 	}
-
-	return participant, firstTurnAglTier, nil
-}
-
-
-func populateParticipantMonLookup(params *servicetypes.TurnOrderParams, participant servicetypes.Participant, mon servicetypes.TurnOrderMonLookup, firstTurnAglTier *seedtypes.AgilityTier) servicetypes.Participant {
-	if mon.Overrides != nil {
-		participant = applyParticipantOverrides(participant, *mon.Overrides)
-	}
-
-	participant.Party = servicetypes.BattlePartyOpponent
 	participant.AgilityVals = getAglValsMon(participant, params, firstTurnAglTier)
 
 	if isSpectralKeeperInStoryFight(mon.MonsterID, params.FormationID) {
 		participant.MinICV, participant.MaxICV = th.GetEqualICVs(21)
 	}
 
-	return participant
-}
-
-func applyParticipantOverrides(participant servicetypes.Participant, mon servicetypes.TurnOrderMonOverrides) servicetypes.Participant {
-	if mon.Agility != nil {
-		participant.Agility = *mon.Agility
-	}
-
-	if mon.FirstStrike != nil {
-		participant.FirstStrike = *mon.FirstStrike
-	}
-
-	if mon.Status != nil {
-		participant.Status = sh.OverrideNonePtr(mon.Status)
-	}
-
-	return participant
+	return participant, nil
 }
 
 func isSpectralKeeperInStoryFight(monID int32, formationPtr *int32) bool {
 	const idSpectralKeeper int32 = 193
 	const idFormationSpectral int32 = 253
 	return formationPtr != nil && *formationPtr == idFormationSpectral && monID == idSpectralKeeper
+}
+
+func applyParticipantOverrides(params *servicetypes.TurnOrderParams, participant servicetypes.Participant, o *servicetypes.TurnOrderMonOverrides) servicetypes.Participant {
+	if o == nil {
+		return participant
+	}
+	
+	if o.Agility != nil {
+		participant.Agility = *o.Agility
+		participant.AgilityVals = getAglValsMon(participant, params, nil)
+	}
+
+	if o.FirstStrike != nil {
+		participant.FirstStrike = *o.FirstStrike
+	}
+
+	if o.Status != nil {
+		participant.Status = sh.OverrideNonePtr(o.Status)
+	}
+
+	return participant
 }

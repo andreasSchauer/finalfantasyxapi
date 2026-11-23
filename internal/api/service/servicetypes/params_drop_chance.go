@@ -7,7 +7,7 @@ import (
 
 type DropChanceParams struct {
 	Monster           int32   `json:"monster_id,omitempty"`
-	CharacterID       *int32  `json:"character_id,omitempty"`
+	CharID            *int32  `json:"char_id,omitempty"`
 	PartyMembers      []int32 `json:"party_members,omitempty"`
 	AutoAbilities     []int32 `json:"auto_abilities,omitempty"`
 	OptionalAbilities bool    `json:"optional_abilities,omitempty"`

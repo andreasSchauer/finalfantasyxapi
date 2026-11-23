@@ -20,9 +20,9 @@ func (p charChanceParams) calcChances(params servicetypes.DropChanceParams) serv
 	baseRandomChance := 0.75 / h.FloatLen(params.PartyMembers)
 	var chances servicetypes.CharacterChances
 
-	if params.CharacterID != nil {
+	if params.CharID != nil {
 		finBlowChance := baseRandomChance + 0.25
-		char, _ := lookup.GetResourceByID(*params.CharacterID, lookup.L.CharactersID)
+		char, _ := lookup.GetResourceByID(*params.CharID, lookup.L.CharactersID)
 
 		specificChar := servicetypes.SpecificCharChances{
 			NoFinBlow:  baseRandomChance,
