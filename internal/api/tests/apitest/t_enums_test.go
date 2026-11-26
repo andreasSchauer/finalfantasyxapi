@@ -47,7 +47,7 @@ func TestGetEnum(t *testing.T) {
 		},
 	}
 
-	testStatusses(t, tests, "GetEnum", testSrv.HandleEnums)
+	testStatuses(t, tests, "GetEnum", testSrv.HandleEnums)
 }
 
 func TestRetrieveEnums(t *testing.T) {

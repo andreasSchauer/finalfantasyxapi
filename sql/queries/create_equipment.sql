@@ -99,7 +99,7 @@ SELECT
 ON CONFLICT(data_hash) DO NOTHING;
 
 
--- name: CreateAutoAbilitiesAddedStatussesJunctionBulk :exec
+-- name: CreateAutoAbilitiesAddedStatusesJunctionBulk :exec
 INSERT INTO j_auto_abilities_added_statusses (data_hash, auto_ability_id, status_condition_id)
 SELECT
     unnest(sqlc.arg('data_hash')::text[]),

@@ -30,7 +30,7 @@ type AutoAbility struct {
 	AddedElemResist     *ElementalResist `json:"added_elem_resist"`
 	OnHitStatus         *InflictedStatus `json:"on_hit_status"`
 	AddedStatusResists  []StatusResist   `json:"added_status_resists"`
-	AddedStatusses      []string         `json:"added_statusses"`
+	AddedStatuses       []string         `json:"added_statusses"`
 	AddedProperty       *string          `json:"added_property"`
 	ConversionFrom      *string          `json:"conversion_from"`
 	ConversionTo        *string          `json:"conversion_to"`

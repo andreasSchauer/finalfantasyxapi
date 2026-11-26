@@ -12,8 +12,8 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
-func Loop4InflictedStatusses(qtx *database.Queries, ctx context.Context) error {
-	statusses, err := extractInflictedStatusses()
+func Loop4InflictedStatuses(qtx *database.Queries, ctx context.Context) error {
+	statusses, err := extractInflictedStatuses()
 	if err != nil {
 		return err
 	}
@@ -46,7 +46,7 @@ func Loop4InflictedStatusses(qtx *database.Queries, ctx context.Context) error {
 	return nil
 }
 
-func extractInflictedStatusses() ([]seedtypes.InflictedStatus, error) {
+func extractInflictedStatuses() ([]seedtypes.InflictedStatus, error) {
 	statusses := []seedtypes.InflictedStatus{}
 
 	for i := range sh.RawJSON.AutoAbilities {
@@ -68,19 +68,19 @@ func extractInflictedStatusses() ([]seedtypes.InflictedStatus, error) {
 		monster := &sh.RawJSON.Monsters[i]
 
 		for j := range monster.AlteredStates {
-			stateStatusses, err := extractAltStateInflictedStatusses(&monster.AlteredStates[j])
+			stateStatuses, err := extractAltStateInflictedStatuses(&monster.AlteredStates[j])
 			if err != nil {
 				return nil, err
 			}
 
-			statusses = append(statusses, stateStatusses...)
+			statusses = append(statusses, stateStatuses...)
 		}
 	}
 
 	for i := range sh.RawJSON.PlayerAbilities {
 		ability := &sh.RawJSON.PlayerAbilities[i]
 
-		statussesNew, err := prepareAbilityInflictedStatusses(ability.BattleInteractions)
+		statussesNew, err := prepareAbilityInflictedStatuses(ability.BattleInteractions)
 		if err != nil {
 			return nil, err
 		}
@@ -91,7 +91,7 @@ func extractInflictedStatusses() ([]seedtypes.InflictedStatus, error) {
 	for i := range sh.RawJSON.OverdriveAbilities {
 		ability := &sh.RawJSON.OverdriveAbilities[i]
 
-		statussesNew, err := prepareAbilityInflictedStatusses(ability.BattleInteractions)
+		statussesNew, err := prepareAbilityInflictedStatuses(ability.BattleInteractions)
 		if err != nil {
 			return nil, err
 		}
@@ -102,7 +102,7 @@ func extractInflictedStatusses() ([]seedtypes.InflictedStatus, error) {
 	for i := range sh.RawJSON.Items {
 		item := &sh.RawJSON.Items[i]
 
-		statussesNew, err := prepareAbilityInflictedStatusses(item.BattleInteractions)
+		statussesNew, err := prepareAbilityInflictedStatuses(item.BattleInteractions)
 		if err != nil {
 			return nil, err
 		}
@@ -113,7 +113,7 @@ func extractInflictedStatusses() ([]seedtypes.InflictedStatus, error) {
 	for i := range sh.RawJSON.TriggerCommands {
 		command := &sh.RawJSON.TriggerCommands[i]
 
-		statussesNew, err := prepareAbilityInflictedStatusses(command.BattleInteractions)
+		statussesNew, err := prepareAbilityInflictedStatuses(command.BattleInteractions)
 		if err != nil {
 			return nil, err
 		}
@@ -124,7 +124,7 @@ func extractInflictedStatusses() ([]seedtypes.InflictedStatus, error) {
 	for i := range sh.RawJSON.MiscAbilities {
 		ability := &sh.RawJSON.MiscAbilities[i]
 
-		statussesNew, err := prepareAbilityInflictedStatusses(ability.BattleInteractions)
+		statussesNew, err := prepareAbilityInflictedStatuses(ability.BattleInteractions)
 		if err != nil {
 			return nil, err
 		}
@@ -135,7 +135,7 @@ func extractInflictedStatusses() ([]seedtypes.InflictedStatus, error) {
 	for i := range sh.RawJSON.EnemyAbilities {
 		ability := &sh.RawJSON.EnemyAbilities[i]
 
-		statussesNew, err := prepareAbilityInflictedStatusses(ability.BattleInteractions)
+		statussesNew, err := prepareAbilityInflictedStatuses(ability.BattleInteractions)
 		if err != nil {
 			return nil, err
 		}
@@ -146,7 +146,7 @@ func extractInflictedStatusses() ([]seedtypes.InflictedStatus, error) {
 	return sh.DedupeRows(statusses, sh.Hashes), nil
 }
 
-func prepareAbilityInflictedStatusses(bis []seedtypes.BattleInteraction) ([]seedtypes.InflictedStatus, error) {
+func prepareAbilityInflictedStatuses(bis []seedtypes.BattleInteraction) ([]seedtypes.InflictedStatus, error) {
 	statusses := []seedtypes.InflictedStatus{}
 
 	for i := range bis {
@@ -172,7 +172,7 @@ func prepareAbilityInflictedStatusses(bis []seedtypes.BattleInteraction) ([]seed
 	return statusses, nil
 }
 
-func extractAltStateInflictedStatusses(state *seedtypes.AlteredState) ([]seedtypes.InflictedStatus, error) {
+func extractAltStateInflictedStatuses(state *seedtypes.AlteredState) ([]seedtypes.InflictedStatus, error) {
 	statusses := []seedtypes.InflictedStatus{}
 
 	for i := range state.Changes {

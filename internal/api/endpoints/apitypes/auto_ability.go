@@ -20,7 +20,7 @@ type AutoAbility struct {
 	OnHitElement           *apiresource.Named                             `json:"on_hit_element"`
 	AddedElemResist        *ElementalResist                               `json:"added_elem_resist"`
 	OnHitStatus            *InflictedStatus                               `json:"on_hit_status"`
-	AddedStatusses         []apiresource.Named                            `json:"added_statusses"`
+	AddedStatuses          []apiresource.Named                            `json:"added_statusses"`
 	AddedStatusResists     []StatusResist                                 `json:"added_status_resists"`
 	AddedProperty          *apiresource.Named                             `json:"added_property"`
 	ConversionTo           *apiresource.Named                             `json:"conversion_to"`

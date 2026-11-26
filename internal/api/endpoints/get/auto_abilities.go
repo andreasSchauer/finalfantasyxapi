@@ -40,7 +40,7 @@ func AutoAbility(r *http.Request, i handlerinput.Main[seedtypes.AutoAbility, api
 		OnHitElement:           handlerinput.NamePtrToNamedAPIResPtr(apilookups.E.Elements, autoAbility.OnHitElement, nil),
 		AddedElemResist:        ah.ConvertObjPtr(autoAbility.AddedElemResist, apiconvert.ElemResist),
 		OnHitStatus:            ah.ConvertObjPtr(autoAbility.OnHitStatus, apiconvert.InflictedStatus),
-		AddedStatusses:         handlerinput.NamesToNamedAPIResources(apilookups.E.StatusConditions, autoAbility.AddedStatusses),
+		AddedStatuses:          handlerinput.NamesToNamedAPIResources(apilookups.E.StatusConditions, autoAbility.AddedStatuses),
 		AddedStatusResists:     ah.ConvertObjSlice(autoAbility.AddedStatusResists, apiconvert.StatusResist),
 		AddedProperty:          handlerinput.NamePtrToNamedAPIResPtr(apilookups.E.Properties, autoAbility.AddedProperty, nil),
 		ConversionTo:           handlerinput.NamePtrToNamedAPIResPtr(apilookups.E.Modifiers, autoAbility.ConversionTo, nil),

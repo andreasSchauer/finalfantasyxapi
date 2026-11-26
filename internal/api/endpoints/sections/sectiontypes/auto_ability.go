@@ -12,7 +12,7 @@ type AutoAbilitySimple struct {
 	OnHitElement        *string  `json:"on_hit_element,omitempty"`
 	AddedElemResist     *string  `json:"added_elem_resist,omitempty"`
 	OnHitStatus         *string  `json:"on_hit_status,omitempty"`
-	AddedStatusses      []string `json:"added_statusses,omitempty"`
+	AddedStatuses       []string `json:"added_statusses,omitempty"`
 	AddedStatusResists  []string `json:"added_status_resists,omitempty"`
 	AddedProperty       *string  `json:"added_property,omitempty"`
 	ConversionTo        *string  `json:"conversion_to,omitempty"`

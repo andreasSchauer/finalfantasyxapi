@@ -1,11 +1,20 @@
 package servicetypes
 
 type ServiceParams interface {
-	AlBhedParams | TurnOrderParams | DropChanceParams | CritChanceParams
+	AlBhedParams |
+	TurnOrderParams |
+	DropChanceParams |
+	CritChanceParams
 }
 
 type ServiceResponse interface {
-	AlBhedResponse | TurnOrderResponse | DropChanceResponse | CritChanceResponse
+	AlBhedResponse |
+	TurnOrderResponse |
+	DropChanceResponse |
+	CritChanceResponse |
+	HitChanceResponse |
+	InflictChanceResponse |
+	DamageResponse
 }
 
 type SampleParams[P ServiceParams] struct {

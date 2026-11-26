@@ -30,7 +30,7 @@ func CreateAutoAbilitySimple(r *http.Request, id int32, _ handlerinput.Subsectio
 		OnHitElement:        autoAbility.OnHitElement,
 		AddedElemResist:     ah.ConvertObjPtr(autoAbility.AddedElemResist, convertElemResistSimple),
 		OnHitStatus:         ah.ConvertObjPtr(autoAbility.OnHitStatus, ConvertInflictedStatusSimple),
-		AddedStatusses:      h.SliceOrNil(autoAbility.AddedStatusses),
+		AddedStatuses:       h.SliceOrNil(autoAbility.AddedStatuses),
 		AddedStatusResists:  ah.ConvertObjSliceOrNil(autoAbility.AddedStatusResists, ConvertStatusResistSimple),
 		AddedProperty:       autoAbility.AddedProperty,
 		ConversionTo:        autoAbility.ConversionTo,

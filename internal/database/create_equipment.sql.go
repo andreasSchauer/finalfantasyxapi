@@ -103,7 +103,7 @@ func (q *Queries) CreateAutoAbilitiesAddedStatusResistsJunctionBulk(ctx context.
 	return err
 }
 
-const createAutoAbilitiesAddedStatussesJunctionBulk = `-- name: CreateAutoAbilitiesAddedStatussesJunctionBulk :exec
+const createAutoAbilitiesAddedStatusesJunctionBulk = `-- name: CreateAutoAbilitiesAddedStatusesJunctionBulk :exec
 INSERT INTO j_auto_abilities_added_statusses (data_hash, auto_ability_id, status_condition_id)
 SELECT
     unnest($1::text[]),
@@ -112,14 +112,14 @@ SELECT
 ON CONFLICT(data_hash) DO NOTHING
 `
 
-type CreateAutoAbilitiesAddedStatussesJunctionBulkParams struct {
+type CreateAutoAbilitiesAddedStatusesJunctionBulkParams struct {
 	DataHash          []string
 	AutoAbilityID     []int32
 	StatusConditionID []int32
 }
 
-func (q *Queries) CreateAutoAbilitiesAddedStatussesJunctionBulk(ctx context.Context, arg CreateAutoAbilitiesAddedStatussesJunctionBulkParams) error {
-	_, err := q.db.ExecContext(ctx, createAutoAbilitiesAddedStatussesJunctionBulk, pq.Array(arg.DataHash), pq.Array(arg.AutoAbilityID), pq.Array(arg.StatusConditionID))
+func (q *Queries) CreateAutoAbilitiesAddedStatusesJunctionBulk(ctx context.Context, arg CreateAutoAbilitiesAddedStatusesJunctionBulkParams) error {
+	_, err := q.db.ExecContext(ctx, createAutoAbilitiesAddedStatusesJunctionBulk, pq.Array(arg.DataHash), pq.Array(arg.AutoAbilityID), pq.Array(arg.StatusConditionID))
 	return err
 }
 

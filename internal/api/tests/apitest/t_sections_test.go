@@ -118,7 +118,7 @@ func TestSubsections(t *testing.T) {
 		},
 	}
 
-	testStatusses(t, tests, "Subsections", nil)
+	testStatuses(t, tests, "Subsections", nil)
 }
 
 func TestSections(t *testing.T) {

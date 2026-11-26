@@ -45,7 +45,7 @@ func testSingleResources[E testCase[G], G any](t *testing.T, tests []E, testFunc
 	}
 }
 
-func testStatusses(t *testing.T, tests []apitesttypes.TestGeneral, testFuncName string, handlerFunc func(http.ResponseWriter, *http.Request)) {
+func testStatuses(t *testing.T, tests []apitesttypes.TestGeneral, testFuncName string, handlerFunc func(http.ResponseWriter, *http.Request)) {
 	t.Helper()
 	for i, tc := range tests {
 		name := tc.GetTestName(testFuncName, i+1)

@@ -27,18 +27,18 @@ func AutoAbilitiesAddedStatusResists(qtx *database.Queries, ctx context.Context)
 	})
 }
 
-func getAutoAbilityAddedStatusses(a seedtypes.AutoAbility) ([]seedtypes.StatusCondition, error) {
-	return lookup.GetResources(a.AddedStatusses, lookup.L.StatusConditions)
+func getAutoAbilityAddedStatuses(a seedtypes.AutoAbility) ([]seedtypes.StatusCondition, error) {
+	return lookup.GetResources(a.AddedStatuses, lookup.L.StatusConditions)
 }
 
-func AutoAbilitiesAddedStatusses(qtx *database.Queries, ctx context.Context) error {
+func AutoAbilitiesAddedStatuses(qtx *database.Queries, ctx context.Context) error {
 	const desc string = "auto-abilities + added statusses"
-	jParams, err := processJunctions(desc, sh.RawJSON.AutoAbilities, getAutoAbilityAddedStatusses)
+	jParams, err := processJunctions(desc, sh.RawJSON.AutoAbilities, getAutoAbilityAddedStatuses)
 	if err != nil {
 		return err
 	}
 
-	return qtx.CreateAutoAbilitiesAddedStatussesJunctionBulk(ctx, database.CreateAutoAbilitiesAddedStatussesJunctionBulkParams{
+	return qtx.CreateAutoAbilitiesAddedStatusesJunctionBulk(ctx, database.CreateAutoAbilitiesAddedStatusesJunctionBulkParams{
 		DataHash:          jParams.DataHashes,
 		AutoAbilityID:     jParams.ParentIDs,
 		StatusConditionID: jParams.ChildIDs,
