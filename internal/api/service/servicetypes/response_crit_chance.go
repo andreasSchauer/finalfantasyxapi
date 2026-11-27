@@ -3,18 +3,18 @@ package servicetypes
 
 type CritChanceResponse struct {
 	CritChance 		float64 				`json:"crit_chance"`
-	Ability			CombatAbilityCritChance	`json:"ability"`
-	User			CombatUserCritChance	`json:"user"`
-	Target			CombatTargetCritChance	`json:"target"`
+	Ability			RespAbilityCritChance	`json:"ability"`
+	User			RespUserCritChance		`json:"user"`
+	Target			RespTargetCritChance	`json:"target"`
 }
 
-type CombatAbilityCritChance struct {
+type RespAbilityCritChance struct {
 	Name 			string 		`json:"name"`
 	Critical        string 		`json:"critical"`
 	CriticalPlusVal int32  		`json:"critical_plus_val"`
 }
 
-type CombatUserCritChance struct {
+type RespUserCritChance struct {
 	Name 			string 		`json:"name"`
 	Party   		BattleParty `json:"party"`
 	Luck 			int32 		`json:"luck"`
@@ -22,7 +22,7 @@ type CombatUserCritChance struct {
 	LuckStacks      int32		`json:"luck_stacks"`
 }
 
-type CombatTargetCritChance struct {
+type RespTargetCritChance struct {
 	Name 			string 		`json:"name"`
 	Party   		BattleParty `json:"party"`
 	Luck 			int32 		`json:"luck"`

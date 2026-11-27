@@ -16,7 +16,7 @@ type AbilityCritChance struct {
 
 type AbilityLookupCritChance struct {
 	AbilityID   int32  `json:"ability_id"`
-	Interaction *int32 `json:"interaction"`
+	Interaction *int32 `json:"interaction,omitempty"`
 }
 
 type AbilityCustomCritChance struct {
@@ -42,7 +42,8 @@ type UserCritChance struct {
 }
 
 type UserMonsterCritChance struct {
-	MonsterID int32 `json:"monster_id"`
+	MonsterID int32 	`json:"monster_id"`
+	AltState  *int32	`json:"alt_state,omitempty"`
 }
 
 type UserCharCritChance struct {
@@ -75,7 +76,8 @@ type TargetCritChance struct {
 }
 
 type TargetMonsterCritChance struct {
-	MonsterID int32 `json:"monster_id"`
+	MonsterID 	int32 	`json:"monster_id"`
+	AltState	*int32	`json:"alt_state,omitempty"`
 }
 
 type TargetCharCritChance struct {

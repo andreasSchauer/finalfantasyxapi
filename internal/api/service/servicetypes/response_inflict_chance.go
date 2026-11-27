@@ -3,9 +3,9 @@ package servicetypes
 
 type InflictChanceResponse struct {
 	InflictChances	[]InflictChance				`json:"inflict_chances"`
-	Ability			CombatAbilityInflictChance	`json:"ability"`
-	User			CombatUserInflictChance		`json:"user"`
-	Target			CombatTargetInflictChance	`json:"target"`
+	Ability			RespAbilityInflictChance	`json:"ability"`
+	User			RespUserInflictChance		`json:"user"`
+	Target			RespTargetInflictChance	`json:"target"`
 }
 
 type InflictChance struct {
@@ -14,18 +14,18 @@ type InflictChance struct {
 	Probability       int32  	`json:"probability"`
 }
 
-type CombatAbilityInflictChance struct {
+type RespAbilityInflictChance struct {
 	Name 				string 				`json:"name"`
 	InflictedStatuses	[]InflictedStatus	`json:"inflicted_statuses"`
 }
 
-type CombatUserInflictChance struct {
+type RespUserInflictChance struct {
 	Name 				string 				`json:"name"`
 	Party   			BattleParty 		`json:"party"`
-	InflictedStatuses	[]InflictedStatus	`json:"inflicted_statuses"`
+	OnHitStatuses		[]InflictedStatus	`json:"on_hit_statuses"`
 }
 
-type CombatTargetInflictChance struct {
+type RespTargetInflictChance struct {
 	Name 				string 				`json:"name"`
 	Party   			BattleParty 		`json:"party"`
 	StatusResists		[]StatusResist		`json:"status_resists"`

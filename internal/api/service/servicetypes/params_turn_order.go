@@ -48,7 +48,7 @@ func (p TurnOrderMon) GetDuplicateKey() string {
 
 type TurnOrderMonLookup struct {
 	MonsterID int32                  `json:"monster_id"`
-	AltState  *int32                 `json:"alt_state"`
+	AltState  *int32                 `json:"alt_state,omitempty"`
 }
 
 func (p TurnOrderMonLookup) GetDuplicateKey() string {
