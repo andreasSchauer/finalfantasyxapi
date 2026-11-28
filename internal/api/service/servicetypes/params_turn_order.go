@@ -59,21 +59,6 @@ func (p TurnOrderMonLookup) GetDuplicateKey() string {
 	})
 }
 
-type TurnOrderMonOverrides struct {
-	Agility     *int32  `json:"agility,omitempty"`
-	FirstStrike *bool   `json:"first_strike,omitempty"`
-	Status      *string `json:"status,omitempty"`
-}
-
-func (p TurnOrderMonOverrides) GetDuplicateKey() string {
-	return h.CombineFields([]any{
-		fmt.Sprintf("%T", p),
-		h.DerefOrNil(p.Agility),
-		h.DerefOrNil(p.FirstStrike),
-		h.DerefOrNil(p.Status),
-	})
-}
-
 type TurnOrderMonCustom struct {
 	Name        string  `json:"name"`
 	Agility     int32   `json:"agility"`
@@ -87,6 +72,21 @@ func (p TurnOrderMonCustom) GetDuplicateKey() string {
 		p.Name,
 		p.Agility,
 		p.FirstStrike,
+		h.DerefOrNil(p.Status),
+	})
+}
+
+type TurnOrderMonOverrides struct {
+	Agility     *int32  `json:"agility,omitempty"`
+	FirstStrike *bool   `json:"first_strike,omitempty"`
+	Status      *string `json:"status,omitempty"`
+}
+
+func (p TurnOrderMonOverrides) GetDuplicateKey() string {
+	return h.CombineFields([]any{
+		fmt.Sprintf("%T", p),
+		h.DerefOrNil(p.Agility),
+		h.DerefOrNil(p.FirstStrike),
 		h.DerefOrNil(p.Status),
 	})
 }

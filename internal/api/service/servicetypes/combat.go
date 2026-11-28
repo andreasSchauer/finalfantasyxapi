@@ -1,13 +1,13 @@
 package servicetypes
 
-// these structs are used by the combat endpoints to pile their parameter data into
-// they format the input into a unified structure
-// each endpoint has their own population functions
-// if all of them are used together, they can fill up the entire struct
-// once assembled, these structs are used for all calculations
-// after that, they are converted into their endpoint's respective response type
-
 /*
+- these structs are used by the combat endpoints to pile their parameter data into
+- they format the input into a unified structure
+- each endpoint has their own population functions
+- if all of them are used together, they can fill up the entire struct
+- once assembled, these structs are used for all calculations
+- after that, they are converted into their endpoint's respective response type
+
 
 - auto-abilities need to be converted into these fields
 - important ones are:
@@ -23,11 +23,23 @@ package servicetypes
 	- status protection (including "-" and ribbon) 	=> Target StatusResists
 	- sos status 									=> User/Target Statuses (if in hp critical)
 	- auto-status (including auto-nulall) 			=> User/Target Statuses
+
+
+override slices (status resists, inflicted statuses, elemental resists):
+- they override per item
+- for example in status resists:
+	- add resistance = 0 to remove an existing status resist
+	- add a resistance > 0 to change an existing status resist or add a non-existing one
+- same goes for the other two
+- need to disallow "varies" as elemental affinity
+- an id-slice like properties simply replaces the old slice
+
+
 */
 
 type CombatAbility struct {
 	Name              string
-	IsItem			  bool
+	IsItem            bool
 	BasedOnUserAtk    bool
 	Range             int32
 	HitChance         *int32
@@ -38,7 +50,7 @@ type CombatAbility struct {
 	HitAmount         int32
 	OverdriveMaxTime  *float64
 	OverdriveTimeLeft *float64
-	InflictedStatuses []InflictedStatus
+	InflictedStatuses []RespInflictedStatus
 }
 
 type AbilityDamageData struct {
@@ -57,6 +69,7 @@ type AbilityDamageData struct {
 type CombatUser struct {
 	Name            string
 	Party           BattleParty
+	Distance        int32
 	MaxHP           int32
 	MaxMP           int32
 	CurrentHP       int32
@@ -73,27 +86,28 @@ type CombatUser struct {
 	MagicPlus       int32
 	BreakDmgLimit   bool
 	Alchemy         bool
-	MagicBooster	bool
+	MagicBooster    bool
 	QuartetOf9      bool
 	CriticalPlusVal int32
-	Attack			*CombatUserAttack
-	Properties      []int32
-	OnHitStatuses   []InflictedStatus
+	Attack          *CombatUserAttack
+	Properties      []string
+	OnHitStatuses   []RespInflictedStatus
 	OnHitElements   []string
-	Statuses        []int32
+	Statuses        []string
 }
 
 type CombatUserAttack struct {
-	Range			int32
-	DamageConstant	int32
-	DamageFormula	string
-	HitChance		*int32
-	AccModifier		*float64
+	Range          int32
+	DamageConstant int32
+	DamageFormula  string
+	HitChance      *int32
+	AccModifier    *float64
 }
 
 type CombatTarget struct {
 	Name             string
 	Party            BattleParty
+	Distance         int32
 	MaxHP            int32
 	MaxMP            int32
 	CurrentHP        int32
@@ -101,7 +115,7 @@ type CombatTarget struct {
 	CurrentTick      int32
 	Defense          int32
 	MagicDefense     int32
-	Agility			 int32
+	Agility          int32
 	Luck             int32
 	Evasion          int32
 	CheerStacks      int32
@@ -110,9 +124,8 @@ type CombatTarget struct {
 	JinxStacks       int32
 	DefensePlus      int32
 	MagDefensePlus   int32
-	Distance		 int32
-	Properties       []int32
-	StatusResists    []StatusResist
-	ElementalResists []ElementalResist
-	Statuses         []int32
+	Properties       []string
+	StatusResists    []RespStatusResist
+	ElementalResists []RespElementalResist
+	Statuses         []string
 }
