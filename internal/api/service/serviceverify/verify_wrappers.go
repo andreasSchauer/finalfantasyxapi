@@ -32,7 +32,7 @@ func (v ParamsVerifyer) fieldPtrWrapper[T any](ptr *T, fieldName ts.FieldName, v
 	return ptr, nil
 }
 
-func (v ParamsVerifyer) objFieldWrapper[T any](val T, fieldName ts.FieldName, verifyFn verifyFn[T]) (T, error) {
+func (v ParamsVerifyer) objFieldWrapper[T any](val T, fieldName ts.FieldName, verifyFn verifyObjFn[T]) (T, error) {
 	var zero T
 
 	err := v.CheckFields()
@@ -40,10 +40,15 @@ func (v ParamsVerifyer) objFieldWrapper[T any](val T, fieldName ts.FieldName, ve
 		return zero, err
 	}
 
-	return v.fieldWrapper(val, fieldName, verifyFn)
+	val, err = v.field(val, fieldName)
+	if err != nil {
+		return zero, err
+	}
+
+	return verifyFn(v, val)
 }
 
-func (v ParamsVerifyer) arrItemWrapper[T any](val T, fieldName ts.FieldName, verifyFn verifyFn[T]) (T, error) {
+func (v ParamsVerifyer) arrItemWrapper[T any](val T, fieldName ts.FieldName, verifyFn verifyObjFn[T]) (T, error) {
 	var zero T
 
 	err := v.CheckFields()
@@ -51,5 +56,5 @@ func (v ParamsVerifyer) arrItemWrapper[T any](val T, fieldName ts.FieldName, ver
 		return zero, err
 	}
 
-	return verifyFn(v, val, fieldName)
+	return verifyFn(v, val)
 }

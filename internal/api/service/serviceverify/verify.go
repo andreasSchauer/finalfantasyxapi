@@ -110,7 +110,7 @@ func (v ParamsVerifyer) obj[T any](obj T, fieldName ts.FieldName, verifyFn verif
 
 	errStart := fmt.Sprintf("object at field '%s'", fieldName)
 
-	cv, err := v.objChildVerifyer(fieldName)
+	cv, err := v.getObjChildVerifyer(fieldName)
 	if err != nil {
 		return zero, errs.CascadeHTTPError(errStart, err)
 	}
@@ -163,7 +163,7 @@ func (v ParamsVerifyer) array[T any](arr []T, fieldName ts.FieldName, verifyFn v
 	for i, item := range arr {
 		errStart := fmt.Sprintf("index %d of array at field '%s'", i, fieldName)
 
-		cv, err := v.arrChildVerifyer(valSlice[i], fieldName)
+		cv, err := v.getArrChildVerifyer(valSlice[i], fieldName)
 		if err != nil {
 			return nil, errs.CascadeHTTPError(errStart, err)
 		}
@@ -206,7 +206,7 @@ func (v ParamsVerifyer) idArray(arr []int32, fieldName ts.FieldName) ([]int32, e
 	return arr, nil
 }
 
-func (v ParamsVerifyer) objChildVerifyer(fieldName ts.FieldName) (ParamsVerifyer, error) {
+func (v ParamsVerifyer) getObjChildVerifyer(fieldName ts.FieldName) (ParamsVerifyer, error) {
 	childUserVals, ok := v.userValues[fieldName].(map[ts.FieldName]any)
 	if !ok {
 		return ParamsVerifyer{}, errs.NewHTTPError(http.StatusInternalServerError, "couldn't find value map", nil)
@@ -217,7 +217,7 @@ func (v ParamsVerifyer) objChildVerifyer(fieldName ts.FieldName) (ParamsVerifyer
 	return cv, nil
 }
 
-func (v ParamsVerifyer) arrChildVerifyer(rawItem any, fieldName ts.FieldName) (ParamsVerifyer, error) {
+func (v ParamsVerifyer) getArrChildVerifyer(rawItem any, fieldName ts.FieldName) (ParamsVerifyer, error) {
 	childUserVals, ok := rawItem.(map[ts.FieldName]any)
 	if !ok {
 		return ParamsVerifyer{}, errs.NewHTTPError(http.StatusInternalServerError, "couldn't find value map", nil)

@@ -11,6 +11,7 @@ import (
 )
 
 type verifyFn[T any] func(ParamsVerifyer, T, ts.FieldName) (T, error)
+type verifyObjFn[T any] func(ParamsVerifyer, T) (T, error)
 
 func vfEnum(v ParamsVerifyer, typedVal string, fieldName ts.FieldName) (string, error) {
 	doc := v.paramsRules[fieldName].Doc
@@ -19,6 +20,7 @@ func vfEnum(v ParamsVerifyer, typedVal string, fieldName ts.FieldName) (string, 
 		return typedVal, nil
 	}
 
+	// why is this commented out?
 	/*
 	if doc.NoneEnum && typedVal == "none" {
 		return typedVal, nil
