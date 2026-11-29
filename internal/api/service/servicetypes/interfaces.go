@@ -4,7 +4,10 @@ type ServiceParams interface {
 	AlBhedParams |
 	TurnOrderParams |
 	DropChanceParams |
-	CritChanceParams
+	CritChanceParams |
+	HitChanceParams |
+	InflictChanceParams |
+	DamageParams
 }
 
 type ServiceResponse interface {

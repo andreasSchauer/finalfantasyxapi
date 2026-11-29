@@ -29,7 +29,7 @@ func CritChanceParams(v ParamsVerifyer, params servicetypes.CritChanceParams) (s
 func vfAbilityCritChance(v ParamsVerifyer, item servicetypes.AbilityCritChance, _ ts.FieldName) (servicetypes.AbilityCritChance, error) {
 	var err error
 
-	item.Lookup, err = v.objPtr(item.Lookup, ts.PfnLookup, vfAbilityLookupCritChance)
+	item.Lookup, err = v.objPtr(item.Lookup, ts.PfnLookup, vfAbilityLookup)
 	if err != nil {
 		return servicetypes.AbilityCritChance{}, err
 	}
@@ -47,21 +47,6 @@ func vfAbilityCritChance(v ParamsVerifyer, item servicetypes.AbilityCritChance, 
 	return item, nil
 }
 
-func vfAbilityLookupCritChance(v ParamsVerifyer, item servicetypes.AbilityLookupCritChance, _ ts.FieldName) (servicetypes.AbilityLookupCritChance, error) {
-	var err error
-
-	item.AbilityID, err = v.id(item.AbilityID, ts.PfnAbilityID)
-	if err != nil {
-		return servicetypes.AbilityLookupCritChance{}, err
-	}
-
-	item.Interaction, err = v.intPtr(item.Interaction, ts.PfnInteraction)
-	if err != nil {
-		return servicetypes.AbilityLookupCritChance{}, err
-	}
-
-	return item, nil
-}
 
 func vfAbilityCustomCritChance(v ParamsVerifyer, item servicetypes.AbilityCustomCritChance, _ ts.FieldName) (servicetypes.AbilityCustomCritChance, error) {
 	var err error
@@ -98,7 +83,7 @@ func vfAbilityOverridesCritChance(v ParamsVerifyer, item servicetypes.AbilityOve
 func vfUserCritChance(v ParamsVerifyer, item servicetypes.UserCritChance, _ ts.FieldName) (servicetypes.UserCritChance, error) {
 	var err error
 
-	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfUserMonsterCritChance)
+	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookup)
 	if err != nil {
 		return servicetypes.UserCritChance{}, err
 	}
@@ -136,16 +121,6 @@ func vfUserCritChance(v ParamsVerifyer, item servicetypes.UserCritChance, _ ts.F
 	return item, nil
 }
 
-func vfUserMonsterCritChance(v ParamsVerifyer, item servicetypes.UserMonsterCritChance, _ ts.FieldName) (servicetypes.UserMonsterCritChance, error) {
-	var err error
-
-	item.MonsterID, err = v.id(item.MonsterID, ts.PfnMonsterID)
-	if err != nil {
-		return servicetypes.UserMonsterCritChance{}, err
-	}
-
-	return item, nil
-}
 
 func vfUserCharCritChance(v ParamsVerifyer, item servicetypes.UserCharCritChance, _ ts.FieldName) (servicetypes.UserCharCritChance, error) {
 	var err error
@@ -204,7 +179,7 @@ func vfUserOverridesCritChance(v ParamsVerifyer, item servicetypes.UserOverrides
 func vfTargetCritChance(v ParamsVerifyer, item servicetypes.TargetCritChance, _ ts.FieldName) (servicetypes.TargetCritChance, error) {
 	var err error
 
-	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfTargetMonsterCritChance)
+	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookup)
 	if err != nil {
 		return servicetypes.TargetCritChance{}, err
 	}
@@ -237,16 +212,6 @@ func vfTargetCritChance(v ParamsVerifyer, item servicetypes.TargetCritChance, _ 
 	return item, nil
 }
 
-func vfTargetMonsterCritChance(v ParamsVerifyer, item servicetypes.TargetMonsterCritChance, _ ts.FieldName) (servicetypes.TargetMonsterCritChance, error) {
-	var err error
-
-	item.MonsterID, err = v.id(item.MonsterID, ts.PfnMonsterID)
-	if err != nil {
-		return servicetypes.TargetMonsterCritChance{}, err
-	}
-
-	return item, nil
-}
 
 func vfTargetCharCritChance(v ParamsVerifyer, item servicetypes.TargetCharCritChance, _ ts.FieldName) (servicetypes.TargetCharCritChance, error) {
 	var err error

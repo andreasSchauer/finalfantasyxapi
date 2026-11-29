@@ -45,7 +45,7 @@ func getFieldDocAbilityCritChance() []FieldDoc {
 			Type:        "obj (abilityLookupCritChance)",
 			RequiredOr:  []ts.FieldName{ts.PfnCustom},
 			Description: "Define the ability via lookup.",
-			ChildProps:  getFieldDocAbilityLookupCritChance(),
+			ChildProps:  getFieldDocAbilityLookup(),
 		},
 		{
 			Field:       ts.PfnCustom,
@@ -60,25 +60,6 @@ func getFieldDocAbilityCritChance() []FieldDoc {
 			RequiresOne: []ts.FieldName{ts.PfnLookup, ts.PfnCustom},
 			Description: "Override the ability's calculation-relevant values.",
 			ChildProps:  getFieldDocAbilityOverridesCritChance(),
-		},
-	}
-}
-
-func getFieldDocAbilityLookupCritChance() []FieldDoc {
-	return []FieldDoc{
-		{
-			Field:       ts.PfnAbilityID,
-			Type:        "int (id: ability)",
-			Required:    true,
-			MinVal:      h.GetInt32Ptr(1),
-			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Abilities))),
-			Description: "To define an ability, you can specify an ability ID and look up the corresponding ability. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
-		},
-		{
-			Field:       ts.PfnInteraction,
-			Type:        "int (idx +1: ability battle interactions)",
-			RequiresAll: []ts.FieldName{ts.PfnAbilityID},
-			Description: "The calculator can only take one battle interaction into account. If an ability has more than one battle interaction, this field lets you specify the battle interaction to perform the calculation on.",
 		},
 	}
 }

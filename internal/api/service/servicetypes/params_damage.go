@@ -29,8 +29,8 @@ type AbilityCustomDamage struct {
 	BreakDmgLimit     bool         `json:"break_dmg_limit"`
 	Element           *int32       `json:"element"`
 	HitAmount         int32        `json:"hit_amount"`
-	OverdriveMaxTime  *float64     `json:"overdrive_max_time,omitempty"`
-	OverdriveTimeLeft *float64     `json:"overdrive_time_left,omitempty"`
+	ODTimeMax  		  *float64     `json:"od_time_max,omitempty"`
+	ODTimeLeft 		  *float64     `json:"od_time_left,omitempty"` // requires od_time_max (maybe move to AbilityDamage)
 }
 
 type ClassDamage struct {
@@ -50,8 +50,8 @@ type AbilityOverridesDamage struct {
 	BreakDmgLimit     *bool        `json:"break_dmg_limit,omitempty"`
 	Element           *int32       `json:"element,omitempty"`
 	HitAmount         *int32       `json:"hit_amount,omitempty"`
-	OverdriveMaxTime  *float64     `json:"overdrive_max_time,omitempty"`
-	OverdriveTimeLeft *float64     `json:"overdrive_time_left,omitempty"`
+	ODTimeMax  		  *float64     `json:"od_time_max,omitempty"`
+	ODTimeLeft 		  *float64     `json:"od_time_left,omitempty"` // requires od_time_max
 }
 
 // ======== user ========
@@ -154,8 +154,8 @@ type TargetAeonDamage struct {
 type TargetCustomDamage struct {
 	TargetFieldsDamage
 	DefensePlus      int32                 `json:"defense_plus"`
-	MagDefensePlus   int32                 `json:"mag_defense_plus"`
-	ElementalResists []ElementalResist `json:"elemental_resists"`
+	MagDefPlus   int32                 	   `json:"mag_def_plus"`
+	ElementalResists []ElementalResist 	   `json:"elemental_resists"`
 	Properties       []int32               `json:"properties"`
 }
 
@@ -174,8 +174,8 @@ type TargetOverridesDamage struct {
 	MagicDefense     *int32                `json:"magic_defense,omitempty"`
 	Agility          *int32                `json:"agility,omitempty"`
 	DefensePlus      *int32                `json:"defense_plus,omitempty"`
-	MagDefensePlus   *int32                `json:"mag_defense_plus,omitempty"`
-	ElementalResists []ElementalResist `json:"elemental_resists,omitempty"`
+	MagDefPlus   *int32                	   `json:"mag_def_plus,omitempty"`
+	ElementalResists []ElementalResist 	   `json:"elemental_resists,omitempty"`
 	Properties       []int32               `json:"properties,omitempty"`
 }
 

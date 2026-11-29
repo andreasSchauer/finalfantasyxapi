@@ -187,7 +187,7 @@ func getFieldDocTurnOrderMonLookup() []FieldDoc {
 					MaxVal: getLenMonAltStates(287),
 				},
 			},
-			Description: "If the looked up monster has altered states, an alt state can be applied, but will only have an effect, if it changes the monster's agility stat, or applies 'haste'. If a monster has a different agility stat on only its first turn, this altered state is applied automatically, except when 'ign_first_turn' is true. Specifying that specific altered state won't have any effect, nor will it result in an error. The same is true for Penance's arms who get the 'haste' status only during their own turns. Returns an error, if the monster doesn't have as many altered states as given. The maxVal of this field is always the total amount of the monster's altered states.",
+			Description: "If the looked up monster has altered states, an alt state can be applied, but will only have an effect, if it changes the monster's agility stat, or applies 'haste'. If a monster has a different agility stat on only its first turn, this altered state is applied automatically, except when 'ign_first_turn' is true. Specifying that specific altered state won't have any effect, nor will it result in an error. The same is true for Penance's arms who get the 'haste' status only during their own turns. Returns an error, if the monster doesn't have as many altered states as given. The minVal of this field is 1, the maxVal of this field is always the total amount of the monster's altered states.",
 		},
 	}
 }

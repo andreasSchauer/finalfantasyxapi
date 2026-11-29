@@ -14,19 +14,19 @@ type AbilityLookup struct {
 
 type MonsterLookup struct {
 	MonsterID 		int32  			`json:"monster_id"`
-	AltState  		*int32 			`json:"alt_state,omitempty"`
-}
-
-type MonsterLookupDynFull struct {
-	MonsterLookupDynStats
-	OmnisElements	*string			`json:"omnis_elements,omitempty"`
+	AltState  		*int32 			`json:"alt_state,omitempty"`		// required for gels
 }
 
 type MonsterLookupDynStats struct {
 	MonsterLookup
-	KimahriStats	*KimahriStats	`json:"kimahri_stats,omitempty"`
-	YunaStats		*YunaStats		`json:"yuna_stats,omitempty"`
-	Battles			*int32			`json:"battles,omitempty"`
+	KimahriStats	*KimahriStats	`json:"kimahri_stats,omitempty"`	// allowed ids: biran/yenke
+	YunaStats		*YunaStats		`json:"yuna_stats,omitempty"`		// allowed ids: possessed aeons
+	Battles			*int32			`json:"battles,omitempty"`			// allowed ids: possessed aeons
+}
+
+type MonsterLookupDynFull struct {
+	MonsterLookupDynStats
+	OmnisElements	*string			`json:"omnis_elements,omitempty"`	// allowed ids: seymour omnis (required for him)
 }
 
 type KimahriStats struct {

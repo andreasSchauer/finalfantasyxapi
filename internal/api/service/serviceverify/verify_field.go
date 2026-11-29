@@ -1,6 +1,7 @@
 package serviceverify
 
 import (
+	"errors"
 	"fmt"
 	"net/http"
 	"reflect"
@@ -73,11 +74,33 @@ func (v fieldVerifyer[T]) requiresOne() error {
 		return nil
 	}
 
-	if slices.ContainsFunc(v.doc.RequiresOne, v.hasVal) {
+	if !slices.ContainsFunc(v.doc.RequiresOne, v.hasVal) {
+		return errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("field '%s' requires one of the following fields to have a value: %s", v.fieldName, ts.FormatPfnSlice(v.doc.RequiresOne)), nil)
+	}
+	
+	return nil
+}
+
+
+func (v fieldVerifyer[T]) requiredForIDs() error {
+	if len(v.doc.RequiredForIDs) == 0 || v.valIsPointer() {
 		return nil
 	}
 
-	return errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("field '%s' requires one of the following fields to have a value: %s", v.fieldName, ts.FormatPfnSlice(v.doc.RequiresOne)), nil)
+	if v.doc.ParentIDField == nil {
+		return errs.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("couldn't find parent id field for field '%s'", v.fieldName), nil)
+	}
+
+	id, err := v.getUserInt32(*v.doc.ParentIDField)
+	if errors.Is(err, errs.ErrNoVal) {
+		return nil
+	}
+
+	if slices.Contains(v.doc.RequiredForIDs, id) && !v.valIsPresent {
+		return errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("field '%s' is required for the following ids in field '%s': %s", v.fieldName, h.FormatIntSlice(v.doc.RequiredForIDs), *v.doc.ParentIDField), nil)
+	}
+
+	return nil
 }
 
 func (v fieldVerifyer[T]) allowedIDs() error {
@@ -85,8 +108,12 @@ func (v fieldVerifyer[T]) allowedIDs() error {
 		return nil
 	}
 
-	id, err := v.extractInt32(ts.PfnUnitID)
-	if err != nil {
+	if v.doc.ParentIDField == nil {
+		return errs.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("couldn't find parent id field for field '%s'", v.fieldName), nil)
+	}
+
+	id, err := v.getUserInt32(*v.doc.ParentIDField)
+	if errors.Is(err, errs.ErrNoVal) {
 		return nil
 	}
 
@@ -106,9 +133,9 @@ func (v fieldVerifyer[T]) allowedIDValPairs() error {
 		return errs.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("couldn't find parent id field for field '%s'", v.fieldName), nil)
 	}
 
-	id, _ := v.extractInt32(*v.doc.ParentIDField)
-	value, err := v.extractInt32(v.fieldName)
-	if err != nil {
+	id, _ := v.getUserInt32(*v.doc.ParentIDField)
+	value, err := v.getUserInt32(v.fieldName)
+	if errors.Is(err, errs.ErrNoVal) {
 		return nil
 	}
 
@@ -152,7 +179,7 @@ func (v fieldVerifyer[T]) valIsPointer() bool {
 	return reflect.ValueOf(v.val).Kind() == reflect.Pointer
 }
 
-func (v fieldVerifyer[T]) extractInt32(fieldName ts.FieldName) (int32, error) {
+func (v fieldVerifyer[T]) getUserInt32(fieldName ts.FieldName) (int32, error) {
 	raw, ok := v.userValues[fieldName]
 	if !ok {
 		return 0, errs.ErrNoVal

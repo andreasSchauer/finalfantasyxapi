@@ -63,6 +63,7 @@ func (v ParamsVerifyer) field[T any](val T, fieldName ts.FieldName) (T, error) {
 		fv.requiredOr,
 		fv.requiresAll,
 		fv.requiresOne,
+		fv.requiredForIDs,
 		fv.allowedIDs,
 		fv.allowedIDValPairs,
 	}

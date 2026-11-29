@@ -55,7 +55,7 @@ type UserAeonHitChance struct {
 }
 
 type UserCustomHitChance struct {
-	UserAttack 	*UserAtkHC 	`json:"user_attack,omitempty"`
+	UserAtk 	*UserAtkHC 	`json:"user_atk,omitempty"`
 	Distance	int32		`json:"distance"`
 	UserFieldsHitChance
 }
@@ -66,7 +66,7 @@ type UserFieldsHitChance struct {
 }
 
 type UserOverridesHitChance struct {
-	UserAttack  *UserAtkHC 	`json:"user_attack,omitempty"`
+	UserAtk  	*UserAtkHC 	`json:"user_atk,omitempty"`
 	Distance	*int32		`json:"distance,omitempty"`
 	Luck        *int32     	`json:"luck,omitempty"`
 	Accuracy    *int32     	`json:"accuracy,omitempty"`
