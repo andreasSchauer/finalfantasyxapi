@@ -10,6 +10,10 @@ func (v ParamsVerifyer) id(val int32, fieldName ts.FieldName) (int32, error) {
 	return v.fieldWrapper(val, fieldName, vfID)
 }
 
+func (v ParamsVerifyer) float(val float64, fieldName ts.FieldName) (float64, error) {
+	return v.fieldWrapper(val, fieldName, vfFloat)
+}
+
 func (v ParamsVerifyer) string(val string, fieldName ts.FieldName) (string, error) {
 	return v.field(val, fieldName)
 }
@@ -28,6 +32,10 @@ func (v ParamsVerifyer) intPtr(val *int32, fieldName ts.FieldName) (*int32, erro
 
 func (v ParamsVerifyer) idPtr(val *int32, fieldName ts.FieldName) (*int32, error) {
 	return v.fieldPtrWrapper(val, fieldName, vfID)
+}
+
+func (v ParamsVerifyer) floatPtr(val *float64, fieldName ts.FieldName) (*float64, error) {
+	return v.fieldPtrWrapper(val, fieldName, vfFloat)
 }
 
 func (v ParamsVerifyer) stringPtr(val *string, fieldName ts.FieldName) (*string, error) {

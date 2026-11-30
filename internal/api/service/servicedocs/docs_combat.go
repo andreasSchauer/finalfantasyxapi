@@ -1,12 +1,78 @@
 package servicedocs
 
 import (
+	"fmt"
 	"slices"
 
 	h "github.com/andreasSchauer/finalfantasyxapi/internal/general/helpers"
 	ts "github.com/andreasSchauer/finalfantasyxapi/internal/general/typestrings"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 )
+
+type combatDocParams struct {
+	ability  func() []FieldDoc
+	user     func() []FieldDoc
+	target   func() []FieldDoc
+	endpoint string
+}
+
+func GetCombatFieldDoc(p combatDocParams) []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnAbility,
+			Type:        fmt.Sprintf("obj (ability%s)", p.endpoint),
+			Required:    true,
+			Description: "Define the ability that is being used for the attack.",
+			ChildProps:  p.ability(),
+		},
+		{
+			Field:       ts.PfnUser,
+			Type:        fmt.Sprintf("obj (user%s)", p.endpoint),
+			Required:    true,
+			Description: "Define the unit that uses the ability.",
+			ChildProps:  p.user(),
+		},
+		{
+			Field:       ts.PfnTarget,
+			Type:        fmt.Sprintf("obj (target%s)", p.endpoint),
+			Required:    true,
+			Description: "Define the unit that gets hit by the ability.",
+			ChildProps:  p.target(),
+		},
+	}
+}
+
+type abilityDocParams struct {
+	custom    func() []FieldDoc
+	overrides func() []FieldDoc
+	endpoint  string
+}
+
+func getFieldDocAbility(p abilityDocParams) []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnLookup,
+			Type:        fmt.Sprintf("obj (abilityLookup%s)", p.endpoint),
+			RequiredOr:  []ts.FieldName{ts.PfnCustom},
+			Description: "Define the ability via lookup.",
+			ChildProps:  getFieldDocAbilityLookup(),
+		},
+		{
+			Field:       ts.PfnCustom,
+			Type:        fmt.Sprintf("obj (abilityCustom%s)", p.endpoint),
+			RequiredOr:  []ts.FieldName{ts.PfnLookup},
+			Description: "Define a custom ability.",
+			ChildProps:  p.custom(),
+		},
+		{
+			Field:       ts.PfnOverrides,
+			Type:        fmt.Sprintf("obj (abilityOverrides%s)", p.endpoint),
+			RequiresOne: []ts.FieldName{ts.PfnLookup, ts.PfnCustom},
+			Description: "Override the ability's calculation-relevant values.",
+			ChildProps:  p.overrides(),
+		},
+	}
+}
 
 func getFieldDocAbilityLookup() []FieldDoc {
 	return []FieldDoc{
@@ -19,179 +85,110 @@ func getFieldDocAbilityLookup() []FieldDoc {
 			Description: "To define an ability, you can specify an ability ID and look up the corresponding ability. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
 		},
 		{
-			Field:       ts.PfnInteraction,
-			Type:        "int (idx +1: ability battle interactions)",
-			RequiresAll: []ts.FieldName{ts.PfnAbilityID},
-			Description: "The calculator can only take one battle interaction into account. If an ability has more than one battle interaction, this field lets you specify the battle interaction to perform the calculation on.",
+			Field:         ts.PfnInteraction,
+			Type:          "int (idx +1: ability battle interactions)",
+			RequiresAll:   []ts.FieldName{ts.PfnAbilityID},
+			MinVal:        h.GetInt32Ptr(1),
+			ParentIDField: ts.PfnPtr(ts.PfnAbilityID),
+			Description:   "The calculator can only take one battle interaction into account. If an ability has more than one battle interaction, this field lets you specify the battle interaction to perform the calculation on, though it also works on abilities with only one interaction. ",
 		},
 	}
 }
 
+func getFieldDocUserChar(fieldsFn func() []FieldDoc) []FieldDoc {
+	docs := []FieldDoc{getFieldDocCharID("user")}
+	if fieldsFn != nil {
+		docs = slices.Concat(docs, fieldsFn())
+	}
 
-func getFieldDocMonsterLookup() []FieldDoc {
+	return docs
+}
+
+func getFieldDocUserAeon(fieldsFn func() []FieldDoc) []FieldDoc {
+	docs := []FieldDoc{getFieldDocAeonID("user")}
+	if fieldsFn != nil {
+		docs = slices.Concat(docs, fieldsFn())
+	}
+
+	return docs
+}
+
+func getFieldDocCharID(participantType string) FieldDoc {
+	return FieldDoc{
+		Field:       ts.PfnCharID,
+		Type:        "int (id: character)",
+		Required:    true,
+		MinVal:      h.GetInt32Ptr(1),
+		MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Characters))),
+		Description: fmt.Sprintf("To define a %s, you can specify a character ID and look up the corresponding character. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.", participantType),
+	}
+}
+
+func getFieldDocAeonID(participantType string) FieldDoc {
+	return FieldDoc{
+		Field:       ts.PfnCharID,
+		Type:        "int (id: character)",
+		Required:    true,
+		MinVal:      h.GetInt32Ptr(1),
+		MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Characters))),
+		Description: fmt.Sprintf("To define a %s, you can specify a character ID and look up the corresponding character. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.", participantType),
+	}
+}
+
+type docObjParams struct {
+	monster   func() []FieldDoc
+	char      func() []FieldDoc
+	aeon      func() []FieldDoc
+	custom    func() []FieldDoc
+	overrides func() []FieldDoc
+	endpoint  string
+	monLookup string
+}
+
+func getFieldDocUserObjects(p docObjParams) []FieldDoc {
+	return getFieldDocCombatObjects(p, "user")
+}
+
+func getFieldDocTargetObjects(p docObjParams) []FieldDoc {
+	return getFieldDocCombatObjects(p, "target")
+}
+
+func getFieldDocCombatObjects(p docObjParams, participantType string) []FieldDoc {
 	return []FieldDoc{
 		{
-			Field:       ts.PfnMonsterID,
-			Type:        "int (id: monster)",
-			Required:    true,
-			MinVal:      h.GetInt32Ptr(1),
-			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Monsters))),
-			Description: "To define a user, you can specify a monster ID and look up the corresponding monster. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.",
+			Field:       ts.PfnMonster,
+			Type:        fmt.Sprintf("obj (%s)", p.monLookup),
+			RequiredOr:  []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
+			Description: fmt.Sprintf("Define the ability's %s via monster-lookup.", participantType),
+			ChildProps:  p.monster(),
 		},
 		{
-			Field:         ts.PfnAltState,
-			Type:          "int (idx +1: monster altered states)",
-			RequiresAll:   []ts.FieldName{ts.PfnMonsterID},
-			ParentIDField: ts.PfnPtr(ts.PfnMonsterID),
-			Description: "If the looked up monster has altered states, an alt state can be applied. Returns an error, if the monster doesn't have as many altered states as given. The minVal of this field is 1, the maxVal of this field is always the total amount of the monster's altered states.",
-		},
-	}
-}
-
-func getFieldDocMonsterLookupDynStats() []FieldDoc {
-	return slices.Concat(getFieldDocMonsterLookup(), []FieldDoc{
-		{
-			Field:       	ts.PfnKimahriStats,
-			Type:        	"obj (kimahriStats)",
-			ParentIDField:  ts.PfnPtr(ts.PfnMonsterID),
-			AllowedIDs: 	[]int32{167, 168},
-			RequiredForIDs: []int32{167, 168},
-			Description: 	"",
-			ChildProps: 	getFieldDocKimahriStats(),
+			Field:       ts.PfnChar,
+			Type:        fmt.Sprintf("obj (%sChar%s)", participantType, p.endpoint),
+			RequiredOr:  []ts.FieldName{ts.PfnMonster, ts.PfnAeon, ts.PfnCustom},
+			Description: fmt.Sprintf("Define the ability's %s via character-lookup.", participantType),
+			ChildProps:  p.char(),
 		},
 		{
-			Field:       	ts.PfnYunaStats,
-			Type:        	"obj (yunaStats)",
-			ParentIDField:  ts.PfnPtr(ts.PfnMonsterID),
-			AllowedIDs: 	[]int32{216, 217, 218, 219, 220, 221, 222, 223, 224, 225},
-			RequiredForIDs: []int32{216, 217, 218, 219, 220, 221, 222, 223, 224, 225},
-			Description: 	"",
-			ChildProps: 	getFieldDocYunaStats(),
+			Field:       ts.PfnAeon,
+			Type:        fmt.Sprintf("obj (%sAeon%s)", participantType, p.endpoint),
+			RequiredOr:  []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnCustom},
+			Description: fmt.Sprintf("Define the ability's %s via aeon-lookup.", participantType),
+			ChildProps:  p.aeon(),
 		},
 		{
-			Field:       	ts.PfnBattles,
-			Type:        	"int",
-			ParentIDField:  ts.PfnPtr(ts.PfnMonsterID),
-			AllowedIDs: 	[]int32{216, 217, 218, 219, 220, 221, 222, 223, 224, 225},
-			RequiredForIDs: []int32{216, 217, 218, 219, 220, 221, 222, 223, 224, 225},
-			Description: 	"",
-		},
-	})
-}
-
-func getFieldDocMonsterLookupDynFull() []FieldDoc {
-	doc := slices.Concat(getFieldDocMonsterLookupDynStats(), []FieldDoc{
-		{
-			Field:       	ts.PfnOmnisElements,
-			Type:        	"string",
-			ParentIDField:  ts.PfnPtr(ts.PfnMonsterID),
-			RequiredForIDs: []int32{211},
-			Description: 	"",
-		},
-	})
-
-	var i int
-
-	for i = range len(doc) {
-		if doc[i].Field == ts.PfnAltState {
-			doc[i].RequiredForIDs = []int32{86, 284}
-			break
-		}
-	}
-
-	return doc
-}
-
-func getFieldDocKimahriStats() []FieldDoc {
-	return []FieldDoc{
-		{
-			Field:       	ts.PfnHP,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(99999),
-			Description: 	"",
+			Field:       ts.PfnCustom,
+			Type:        fmt.Sprintf("obj (%sCustom%s)", participantType, p.endpoint),
+			RequiredOr:  []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnMonster},
+			Description: fmt.Sprintf("Define a custom %s.", participantType),
+			ChildProps:  p.custom(),
 		},
 		{
-			Field:       	ts.PfnStrength,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnMagic,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnAgility,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-	}
-}
-
-func getFieldDocYunaStats() []FieldDoc {
-	return []FieldDoc{
-		{
-			Field:       	ts.PfnHP,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(99999),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnStrength,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnDefense,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnMagic,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnMagicDefense,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnAgility,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnEvasion,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
-		},
-		{
-			Field:       	ts.PfnAccuracy,
-			Type:        	"int",
-			MinVal:      	h.GetInt32Ptr(0),
-			MaxVal:      	h.GetInt32Ptr(255),
-			Description: 	"",
+			Field:       ts.PfnOverrides,
+			Type:        fmt.Sprintf("obj (%sOverrides%s)", participantType, p.endpoint),
+			RequiresOne: []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
+			Description: fmt.Sprintf("Override the %s's calculation-relevant values.", participantType),
+			ChildProps:  p.overrides(),
 		},
 	}
 }

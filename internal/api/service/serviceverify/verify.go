@@ -96,7 +96,7 @@ func (v ParamsVerifyer) fieldPtr[T any](ptr *T, fieldName ts.FieldName) (*T, err
 	return ptr, nil
 }
 
-func (v ParamsVerifyer) obj[T any](obj T, fieldName ts.FieldName, verifyFn verifyFn[T]) (T, error) {
+func (v ParamsVerifyer) obj[T any](obj T, fieldName ts.FieldName, verifyFn verifyObjFn[T]) (T, error) {
 	var zero T
 
 	obj, err := v.field(obj, fieldName)
@@ -123,7 +123,7 @@ func (v ParamsVerifyer) obj[T any](obj T, fieldName ts.FieldName, verifyFn verif
 	return obj, nil
 }
 
-func (v ParamsVerifyer) objPtr[T any](objPtr *T, fieldName ts.FieldName, verifyFn verifyFn[T]) (*T, error) {
+func (v ParamsVerifyer) objPtr[T any](objPtr *T, fieldName ts.FieldName, verifyFn verifyObjFn[T]) (*T, error) {
 	objPtr, err := v.field(objPtr, fieldName)
 	if err != nil {
 		return nil, err
@@ -142,7 +142,7 @@ func (v ParamsVerifyer) objPtr[T any](objPtr *T, fieldName ts.FieldName, verifyF
 }
 
 // array verifies, if an array-field fulfills all its conditions. the basic checks as well as a max length check are performed on the array itself. after that, a type-specific verification function can be performed on each of the array's items.
-func (v ParamsVerifyer) array[T any](arr []T, fieldName ts.FieldName, verifyFn verifyFn[T]) ([]T, error) {
+func (v ParamsVerifyer) array[T any](arr []T, fieldName ts.FieldName, verifyFn verifyObjFn[T]) ([]T, error) {
 	arr, err := v.arrayField(arr, fieldName)
 	if errors.Is(err, errs.ErrNullArray) {
 		return arr, nil
@@ -168,7 +168,7 @@ func (v ParamsVerifyer) array[T any](arr []T, fieldName ts.FieldName, verifyFn v
 			return nil, errs.CascadeHTTPError(errStart, err)
 		}
 
-		arr[i], err = cv.arrItemWrapper(item, fieldName, verifyFn)
+		arr[i], err = cv.arrItemWrapper(item, verifyFn)
 		if err != nil {
 			return nil, errs.CascadeHTTPError(errStart, err)
 		}
@@ -204,26 +204,4 @@ func (v ParamsVerifyer) idArray(arr []int32, fieldName ts.FieldName) ([]int32, e
 	}
 
 	return arr, nil
-}
-
-func (v ParamsVerifyer) getObjChildVerifyer(fieldName ts.FieldName) (ParamsVerifyer, error) {
-	childUserVals, ok := v.userValues[fieldName].(map[ts.FieldName]any)
-	if !ok {
-		return ParamsVerifyer{}, errs.NewHTTPError(http.StatusInternalServerError, "couldn't find value map", nil)
-	}
-
-	cv := NewParamsVerifyer(v.paramsRules[fieldName].Children, childUserVals)
-
-	return cv, nil
-}
-
-func (v ParamsVerifyer) getArrChildVerifyer(rawItem any, fieldName ts.FieldName) (ParamsVerifyer, error) {
-	childUserVals, ok := rawItem.(map[ts.FieldName]any)
-	if !ok {
-		return ParamsVerifyer{}, errs.NewHTTPError(http.StatusInternalServerError, "couldn't find value map", nil)
-	}
-
-	cv := NewParamsVerifyer(v.paramsRules[fieldName].Children, childUserVals)
-
-	return cv, nil
 }

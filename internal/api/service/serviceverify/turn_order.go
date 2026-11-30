@@ -51,7 +51,7 @@ func TurnOrderParams(v ParamsVerifyer, params servicetypes.TurnOrderParams) (ser
 	return params, nil
 }
 
-func vfTurnOrderParty(v ParamsVerifyer, item servicetypes.TurnOrderParty, _ ts.FieldName) (servicetypes.TurnOrderParty, error) {
+func vfTurnOrderParty(v ParamsVerifyer, item servicetypes.TurnOrderParty) (servicetypes.TurnOrderParty, error) {
 	var err error
 
 	item.UnitID, err = v.id(item.UnitID, ts.PfnUnitID)
@@ -77,7 +77,7 @@ func vfTurnOrderParty(v ParamsVerifyer, item servicetypes.TurnOrderParty, _ ts.F
 	return item, nil
 }
 
-func vfTurnOrderMon(v ParamsVerifyer, item servicetypes.TurnOrderMon, _ ts.FieldName) (servicetypes.TurnOrderMon, error) {
+func vfTurnOrderMon(v ParamsVerifyer, item servicetypes.TurnOrderMon) (servicetypes.TurnOrderMon, error) {
 	var err error
 
 	item.Lookup, err = v.objPtr(item.Lookup, ts.PfnLookup, vfTurnOrderMonLookup)
@@ -85,7 +85,7 @@ func vfTurnOrderMon(v ParamsVerifyer, item servicetypes.TurnOrderMon, _ ts.Field
 		return servicetypes.TurnOrderMon{}, err
 	}
 
-	item.Custom, err = v.objPtr(item.Custom, ts.PfnCustom, verifyFn[servicetypes.TurnOrderMonCustom](vfTurnOrderMonCustom))
+	item.Custom, err = v.objPtr(item.Custom, ts.PfnCustom, vfTurnOrderMonCustom)
 	if err != nil {
 		return servicetypes.TurnOrderMon{}, err
 	}
@@ -98,7 +98,7 @@ func vfTurnOrderMon(v ParamsVerifyer, item servicetypes.TurnOrderMon, _ ts.Field
 	return item, nil
 }
 
-func vfTurnOrderMonLookup(v ParamsVerifyer, item servicetypes.TurnOrderMonLookup, _ ts.FieldName) (servicetypes.TurnOrderMonLookup, error) {
+func vfTurnOrderMonLookup(v ParamsVerifyer, item servicetypes.TurnOrderMonLookup) (servicetypes.TurnOrderMonLookup, error) {
 	var err error
 
 	item.MonsterID, err = v.id(item.MonsterID, ts.PfnMonsterID)
@@ -114,7 +114,7 @@ func vfTurnOrderMonLookup(v ParamsVerifyer, item servicetypes.TurnOrderMonLookup
 	return item, nil
 }
 
-func vfTurnOrderMonOverrides(v ParamsVerifyer, item servicetypes.TurnOrderMonOverrides, _ ts.FieldName) (servicetypes.TurnOrderMonOverrides, error) {
+func vfTurnOrderMonOverrides(v ParamsVerifyer, item servicetypes.TurnOrderMonOverrides) (servicetypes.TurnOrderMonOverrides, error) {
 	var err error
 
 	item.Agility, err = v.intPtr(item.Agility, ts.PfnAgility)
@@ -135,7 +135,7 @@ func vfTurnOrderMonOverrides(v ParamsVerifyer, item servicetypes.TurnOrderMonOve
 	return item, nil
 }
 
-func vfTurnOrderMonCustom(v ParamsVerifyer, item servicetypes.TurnOrderMonCustom, _ ts.FieldName) (servicetypes.TurnOrderMonCustom, error) {
+func vfTurnOrderMonCustom(v ParamsVerifyer, item servicetypes.TurnOrderMonCustom) (servicetypes.TurnOrderMonCustom, error) {
 	var err error
 
 	item.Name, err = v.string(item.Name, ts.PfnName)

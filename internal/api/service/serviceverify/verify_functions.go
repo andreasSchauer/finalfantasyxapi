@@ -68,6 +68,12 @@ func vfInt(v ParamsVerifyer, val int32, fieldName ts.FieldName) (int32, error) {
 	return vfIntRange(val, doc.MinVal, doc.MaxVal, fieldName, "value", false)
 }
 
+func vfFloat(v ParamsVerifyer, val float64, fieldName ts.FieldName) (float64, error) {
+	doc := v.paramsRules[fieldName].Doc
+
+	return vfFloatRange(val, doc.MinVal, doc.MaxVal, fieldName, false)
+}
+
 func vfArrayChildID(v ParamsVerifyer, val int32, fieldName ts.FieldName) (int32, error) {
 	doc := v.paramsRules[fieldName].Doc
 
@@ -86,6 +92,25 @@ func vfIntRange(val int32, minVal, maxVal *int32, fieldName ts.FieldName, intTyp
 	}
 
 	if maxVal != nil && val > *maxVal {
+		return 0, errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("%s. highest allowed value: %d", errStart, *maxVal), nil)
+	}
+
+	return val, nil
+}
+
+func vfFloatRange(val float64, minVal, maxVal *int32, fieldName ts.FieldName, isArray bool) (float64, error) {
+	
+	errStart := errs.GetFieldRangeErrStartFloat(val, fieldName, isArray)
+
+	if minVal != nil && maxVal != nil && (val < float64(*minVal) || val > float64(*maxVal)) {
+		return 0, errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("%s. allowed range: %d to %d", errStart, *minVal, *maxVal), nil)
+	}
+
+	if minVal != nil && val < float64(*minVal) {
+		return 0, errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("%s. lowest allowed value: %d", errStart, *minVal), nil)
+	}
+
+	if maxVal != nil && val > float64(*maxVal) {
 		return 0, errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("%s. highest allowed value: %d", errStart, *maxVal), nil)
 	}
 

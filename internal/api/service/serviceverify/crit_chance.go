@@ -26,7 +26,7 @@ func CritChanceParams(v ParamsVerifyer, params servicetypes.CritChanceParams) (s
 	return params, nil
 }
 
-func vfAbilityCritChance(v ParamsVerifyer, item servicetypes.AbilityCritChance, _ ts.FieldName) (servicetypes.AbilityCritChance, error) {
+func vfAbilityCritChance(v ParamsVerifyer, item servicetypes.AbilityCritChance) (servicetypes.AbilityCritChance, error) {
 	var err error
 
 	item.Lookup, err = v.objPtr(item.Lookup, ts.PfnLookup, vfAbilityLookup)
@@ -47,8 +47,7 @@ func vfAbilityCritChance(v ParamsVerifyer, item servicetypes.AbilityCritChance, 
 	return item, nil
 }
 
-
-func vfAbilityCustomCritChance(v ParamsVerifyer, item servicetypes.AbilityCustomCritChance, _ ts.FieldName) (servicetypes.AbilityCustomCritChance, error) {
+func vfAbilityCustomCritChance(v ParamsVerifyer, item servicetypes.AbilityCustomCritChance) (servicetypes.AbilityCustomCritChance, error) {
 	var err error
 
 	item.Critical, err = v.enum(item.Critical, ts.PfnCritical)
@@ -64,7 +63,7 @@ func vfAbilityCustomCritChance(v ParamsVerifyer, item servicetypes.AbilityCustom
 	return item, nil
 }
 
-func vfAbilityOverridesCritChance(v ParamsVerifyer, item servicetypes.AbilityOverridesCritChance, _ ts.FieldName) (servicetypes.AbilityOverridesCritChance, error) {
+func vfAbilityOverridesCritChance(v ParamsVerifyer, item servicetypes.AbilityOverridesCritChance) (servicetypes.AbilityOverridesCritChance, error) {
 	var err error
 
 	item.Critical, err = v.enumPtr(item.Critical, ts.PfnCritical)
@@ -80,7 +79,7 @@ func vfAbilityOverridesCritChance(v ParamsVerifyer, item servicetypes.AbilityOve
 	return item, nil
 }
 
-func vfUserCritChance(v ParamsVerifyer, item servicetypes.UserCritChance, _ ts.FieldName) (servicetypes.UserCritChance, error) {
+func vfUserCritChance(v ParamsVerifyer, item servicetypes.UserCritChance) (servicetypes.UserCritChance, error) {
 	var err error
 
 	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookup)
@@ -121,8 +120,7 @@ func vfUserCritChance(v ParamsVerifyer, item servicetypes.UserCritChance, _ ts.F
 	return item, nil
 }
 
-
-func vfUserCharCritChance(v ParamsVerifyer, item servicetypes.UserCharCritChance, _ ts.FieldName) (servicetypes.UserCharCritChance, error) {
+func vfUserCharCritChance(v ParamsVerifyer, item servicetypes.UserCharCritChance) (servicetypes.UserCharCritChance, error) {
 	var err error
 
 	item.CharID, err = v.id(item.CharID, ts.PfnCharID)
@@ -138,7 +136,7 @@ func vfUserCharCritChance(v ParamsVerifyer, item servicetypes.UserCharCritChance
 	return item, nil
 }
 
-func vfUserAeonCritChance(v ParamsVerifyer, item servicetypes.UserAeonCritChance, _ ts.FieldName) (servicetypes.UserAeonCritChance, error) {
+func vfUserAeonCritChance(v ParamsVerifyer, item servicetypes.UserAeonCritChance) (servicetypes.UserAeonCritChance, error) {
 	var err error
 
 	item.AeonID, err = v.id(item.AeonID, ts.PfnAeonID)
@@ -154,7 +152,7 @@ func vfUserAeonCritChance(v ParamsVerifyer, item servicetypes.UserAeonCritChance
 	return item, nil
 }
 
-func vfUserCustomCritChance(v ParamsVerifyer, item servicetypes.UserCustomCritChance, _ ts.FieldName) (servicetypes.UserCustomCritChance, error) {
+func vfUserCustomCritChance(v ParamsVerifyer, item servicetypes.UserCustomCritChance) (servicetypes.UserCustomCritChance, error) {
 	var err error
 
 	item.Luck, err = v.int(item.Luck, ts.PfnLuck)
@@ -165,7 +163,7 @@ func vfUserCustomCritChance(v ParamsVerifyer, item servicetypes.UserCustomCritCh
 	return item, nil
 }
 
-func vfUserOverridesCritChance(v ParamsVerifyer, item servicetypes.UserOverridesCritChance, _ ts.FieldName) (servicetypes.UserOverridesCritChance, error) {
+func vfUserOverridesCritChance(v ParamsVerifyer, item servicetypes.UserOverridesCritChance) (servicetypes.UserOverridesCritChance, error) {
 	var err error
 
 	item.Luck, err = v.intPtr(item.Luck, ts.PfnLuck)
@@ -176,7 +174,7 @@ func vfUserOverridesCritChance(v ParamsVerifyer, item servicetypes.UserOverrides
 	return item, nil
 }
 
-func vfTargetCritChance(v ParamsVerifyer, item servicetypes.TargetCritChance, _ ts.FieldName) (servicetypes.TargetCritChance, error) {
+func vfTargetCritChance(v ParamsVerifyer, item servicetypes.TargetCritChance) (servicetypes.TargetCritChance, error) {
 	var err error
 
 	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookup)
@@ -212,8 +210,7 @@ func vfTargetCritChance(v ParamsVerifyer, item servicetypes.TargetCritChance, _ 
 	return item, nil
 }
 
-
-func vfTargetCharCritChance(v ParamsVerifyer, item servicetypes.TargetCharCritChance, _ ts.FieldName) (servicetypes.TargetCharCritChance, error) {
+func vfTargetCharCritChance(v ParamsVerifyer, item servicetypes.TargetCharCritChance) (servicetypes.TargetCharCritChance, error) {
 	var err error
 
 	item.CharID, err = v.id(item.CharID, ts.PfnCharID)
@@ -221,10 +218,15 @@ func vfTargetCharCritChance(v ParamsVerifyer, item servicetypes.TargetCharCritCh
 		return servicetypes.TargetCharCritChance{}, err
 	}
 
+	item.TargetFieldsCritChance, err = vfTargetFieldsCritChance(v, item.TargetFieldsCritChance)
+	if err != nil {
+		return servicetypes.TargetCharCritChance{}, err
+	}
+
 	return item, nil
 }
 
-func vfTargetAeonCritChance(v ParamsVerifyer, item servicetypes.TargetAeonCritChance, _ ts.FieldName) (servicetypes.TargetAeonCritChance, error) {
+func vfTargetAeonCritChance(v ParamsVerifyer, item servicetypes.TargetAeonCritChance) (servicetypes.TargetAeonCritChance, error) {
 	var err error
 
 	item.AeonID, err = v.id(item.AeonID, ts.PfnAeonID)
@@ -232,13 +234,18 @@ func vfTargetAeonCritChance(v ParamsVerifyer, item servicetypes.TargetAeonCritCh
 		return servicetypes.TargetAeonCritChance{}, err
 	}
 
+	item.TargetFieldsCritChance, err = vfTargetFieldsCritChance(v, item.TargetFieldsCritChance)
+	if err != nil {
+		return servicetypes.TargetAeonCritChance{}, err
+	}
+
 	return item, nil
 }
 
-func vfTargetCustomCritChance(v ParamsVerifyer, item servicetypes.TargetCustomCritChance, _ ts.FieldName) (servicetypes.TargetCustomCritChance, error) {
+func vfTargetCustomCritChance(v ParamsVerifyer, item servicetypes.TargetCustomCritChance) (servicetypes.TargetCustomCritChance, error) {
 	var err error
 
-	item.Luck, err = v.int(item.Luck, ts.PfnLuck)
+	item.TargetFieldsCritChance, err = vfTargetFieldsCritChance(v, item.TargetFieldsCritChance)
 	if err != nil {
 		return servicetypes.TargetCustomCritChance{}, err
 	}
@@ -246,7 +253,18 @@ func vfTargetCustomCritChance(v ParamsVerifyer, item servicetypes.TargetCustomCr
 	return item, nil
 }
 
-func vfTargetOverridesCritChance(v ParamsVerifyer, item servicetypes.TargetOverridesCritChance, _ ts.FieldName) (servicetypes.TargetOverridesCritChance, error) {
+func vfTargetFieldsCritChance(v ParamsVerifyer, item servicetypes.TargetFieldsCritChance) (servicetypes.TargetFieldsCritChance, error) {
+	var err error
+
+	item.Luck, err = v.int(item.Luck, ts.PfnLuck)
+	if err != nil {
+		return servicetypes.TargetFieldsCritChance{}, err
+	}
+
+	return item, nil
+}
+
+func vfTargetOverridesCritChance(v ParamsVerifyer, item servicetypes.TargetOverridesCritChance) (servicetypes.TargetOverridesCritChance, error) {
 	var err error
 
 	item.Luck, err = v.intPtr(item.Luck, ts.PfnLuck)

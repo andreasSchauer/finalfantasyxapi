@@ -15,11 +15,11 @@ type AbilityInflictChance struct {
 }
 
 type AbilityCustomInflictChance struct {
-	InflictedStatuses []RespInflictedStatus `json:"inflicted_statuses"`
+	InflictedStatuses []InflictedStatus `json:"inflicted_statuses"`
 }
 
 type AbilityOverridesInflictChance struct {
-	InflictedStatuses []RespInflictedStatus `json:"inflicted_statuses,omitempty"`
+	InflictedStatuses []InflictedStatus `json:"inflicted_statuses,omitempty"`
 }
 
 // ======== user ========
@@ -57,6 +57,7 @@ type TargetInflictChance struct {
 	Aeon      *TargetAeonInflictChance      `json:"aeon,omitempty"`
 	Custom    *TargetCustomInflictChance    `json:"custom,omitempty"`
 	Overrides *TargetOverridesInflictChance `json:"overrides,omitempty"`
+	Threaten  bool							`json:"threaten"` 
 }
 
 type TargetCharInflictChance struct {
@@ -78,11 +79,11 @@ type TargetOverridesInflictChance struct {
 
 
 type InflictedStatus struct {
-	StatusCondition string `json:"name"`
-	Probability     int32  `json:"probability"`
+	StatusConditionID 	int32  `json:"status_condition_id"`
+	Probability     	int32  `json:"probability"`
 }
 
 type StatusResist struct {
-	StatusCondition string `json:"name"`
-	Resistance      int32  `json:"resistance"`
+	StatusConditionID 	int32  `json:"status_condition_id"`
+	Resistance      	int32  `json:"resistance"`
 }

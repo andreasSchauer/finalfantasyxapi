@@ -1394,7 +1394,7 @@ func TestTurnOrder(t *testing.T) {
 								ts.PfnMonsterID: 306,
 							},
 							ts.PfnOverrides: map[ts.FieldName]any{
-								ts.PfnStatus:    "none",
+								ts.PfnStatus: "none",
 							},
 						},
 					},

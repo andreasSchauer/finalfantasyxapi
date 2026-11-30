@@ -34,7 +34,7 @@ type FieldDoc struct {
 	AllowedIDs        []int32             `json:"allowed_ids,omitempty"`
 	RequiredForIDs    []int32             `json:"required_for_ids,omitempty"`
 	ParentIDField     *ts.FieldName       `json:"parent_id_field,omitempty"`
-	AllowedIDValPairs []AllowedIDValPairs `json:"allowed_id_val_pairs"`
+	AllowedIDValPairs []AllowedIDValPairs `json:"allowed_id_val_pairs,omitempty"`
 	EnumValues        []string            `json:"enum_values,omitempty"`
 	NoneEnum		  bool				  `json:"none_enum,omitempty"`
 	Description       string              `json:"description"`

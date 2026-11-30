@@ -15,10 +15,13 @@ type AbilityHitChance struct {
 }
 
 type AbilityCustomHitChance struct {
-	BasedOnUserAtk bool `json:"based_on_user_atk"`
-	UserAtkHC
-	Darkable    bool `json:"darkable"`
-	Reflectable bool `json:"reflectable"`
+	BasedOnUserAtk 	bool 	`json:"based_on_user_atk"`
+	Range       	int32   `json:"range"`
+	AccSource   	string  `json:"acc_source"`
+	HitChance   	int32   `json:"hit_chance"`
+	AccModifier 	float64 `json:"acc_modifier"`
+	Darkable    	bool 	`json:"darkable"`
+	Reflectable 	bool 	`json:"reflectable"`
 }
 
 type AbilityOverridesHitChance struct {

@@ -5,7 +5,7 @@ import (
 	ts "github.com/andreasSchauer/finalfantasyxapi/internal/general/typestrings"
 )
 
-func vfAbilityLookup(v ParamsVerifyer, item servicetypes.AbilityLookup, _ ts.FieldName) (servicetypes.AbilityLookup, error) {
+func vfAbilityLookup(v ParamsVerifyer, item servicetypes.AbilityLookup) (servicetypes.AbilityLookup, error) {
 	var err error
 
 	item.AbilityID, err = v.id(item.AbilityID, ts.PfnAbilityID)
@@ -21,7 +21,7 @@ func vfAbilityLookup(v ParamsVerifyer, item servicetypes.AbilityLookup, _ ts.Fie
 	return item, nil
 }
 
-func vfMonsterLookup(v ParamsVerifyer, item servicetypes.MonsterLookup, _ ts.FieldName) (servicetypes.MonsterLookup, error) {
+func vfMonsterLookup(v ParamsVerifyer, item servicetypes.MonsterLookup) (servicetypes.MonsterLookup, error) {
 	var err error
 
 	item.MonsterID, err = v.id(item.MonsterID, ts.PfnMonsterID)
@@ -37,10 +37,10 @@ func vfMonsterLookup(v ParamsVerifyer, item servicetypes.MonsterLookup, _ ts.Fie
 	return item, nil
 }
 
-func vfMonsterLookupDynStats(v ParamsVerifyer, item servicetypes.MonsterLookupDynStats, _ ts.FieldName) (servicetypes.MonsterLookupDynStats, error) {
+func vfMonsterLookupDynStats(v ParamsVerifyer, item servicetypes.MonsterLookupDynStats) (servicetypes.MonsterLookupDynStats, error) {
 	var err error
 
-	item.MonsterLookup, err = vfMonsterLookup(v, item.MonsterLookup, "")
+	item.MonsterLookup, err = vfMonsterLookup(v, item.MonsterLookup)
 	if err != nil {
 		return servicetypes.MonsterLookupDynStats{}, err
 	}
@@ -63,10 +63,10 @@ func vfMonsterLookupDynStats(v ParamsVerifyer, item servicetypes.MonsterLookupDy
 	return item, nil
 }
 
-func vfMonsterLookupDynFull(v ParamsVerifyer, item servicetypes.MonsterLookupDynFull, _ ts.FieldName) (servicetypes.MonsterLookupDynFull, error) {
+func vfMonsterLookupDynFull(v ParamsVerifyer, item servicetypes.MonsterLookupDynFull) (servicetypes.MonsterLookupDynFull, error) {
 	var err error
 
-	item.MonsterLookupDynStats, err = vfMonsterLookupDynStats(v, item.MonsterLookupDynStats, "")
+	item.MonsterLookupDynStats, err = vfMonsterLookupDynStats(v, item.MonsterLookupDynStats)
 	if err != nil {
 		return servicetypes.MonsterLookupDynFull{}, err
 	}
@@ -79,7 +79,7 @@ func vfMonsterLookupDynFull(v ParamsVerifyer, item servicetypes.MonsterLookupDyn
 	return item, nil
 }
 
-func vfKimahriStats(v ParamsVerifyer, item servicetypes.KimahriStats, _ ts.FieldName) (servicetypes.KimahriStats, error) {
+func vfKimahriStats(v ParamsVerifyer, item servicetypes.KimahriStats) (servicetypes.KimahriStats, error) {
 	var err error
 
 	item.HP, err = v.intPtr(item.HP, ts.PfnHP)
@@ -105,7 +105,7 @@ func vfKimahriStats(v ParamsVerifyer, item servicetypes.KimahriStats, _ ts.Field
 	return item, nil
 }
 
-func vfYunaStats(v ParamsVerifyer, item servicetypes.YunaStats, _ ts.FieldName) (servicetypes.YunaStats, error) {
+func vfYunaStats(v ParamsVerifyer, item servicetypes.YunaStats) (servicetypes.YunaStats, error) {
 	var err error
 
 	item.HP, err = v.intPtr(item.HP, ts.PfnHP)

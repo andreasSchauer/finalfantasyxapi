@@ -1,36 +1,51 @@
 package servicetypes
 
 type DamageParams struct {
-	RmvDmgCap			bool			`json:"rmv_dmg_cap"`
-	IgnRestrictions		bool			`json:"ign_restrictions"`
-	IgnImmunities		bool			`json:"ign_immunities"`
-	Ability 			AbilityDamage 	`json:"ability"`
-	User    			UserDamage    	`json:"user"`
-	Target  			TargetDamage  	`json:"target"`
+	RmvDmgCap       bool          `json:"rmv_dmg_cap"`
+	IgnRestrictions bool          `json:"ign_restrictions"`
+	IgnImmunities   bool          `json:"ign_immunities"`
+	Ability         AbilityDamage `json:"ability"`
+	User            UserDamage    `json:"user"`
+	Target          TargetDamage  `json:"target"`
 }
 
 // ======== ability ========
 
 type AbilityDamage struct {
-	Lookup    *AbilityLookup          `json:"lookup,omitempty"`
-	Custom    *AbilityCustomDamage    `json:"custom,omitempty"`
-	Overrides *AbilityOverridesDamage `json:"overrides,omitempty"`
+	Lookup    	*AbilityLookup          `json:"lookup,omitempty"`
+	Custom    	*AbilityCustomDamage    `json:"custom,omitempty"`
+	Overrides 	*AbilityOverridesDamage `json:"overrides,omitempty"`
+	ODTimeLeft	float64     			`json:"od_time_left"`
 }
 
 type AbilityCustomDamage struct {
-	BasedOnUserAtk    bool         `json:"based_on_user_atk"`
-	AttackType        string       `json:"attack_type"`
-	DamageType        string       `json:"damage_type"`
-	HPDamage          *ClassDamage `json:"hp_damage,omitempty"`
-	MPDamage          *ClassDamage `json:"mp_damage,omitempty"`
-	CTBDamage         *ClassDamage `json:"ctb_damage,omitempty"`
-	CanCrit           bool         `json:"can_crit"`
-	IsPiercing        bool         `json:"is_piercing"`
-	BreakDmgLimit     bool         `json:"break_dmg_limit"`
-	Element           *int32       `json:"element"`
-	HitAmount         int32        `json:"hit_amount"`
-	ODTimeMax  		  *float64     `json:"od_time_max,omitempty"`
-	ODTimeLeft 		  *float64     `json:"od_time_left,omitempty"` // requires od_time_max (maybe move to AbilityDamage)
+	BasedOnUserAtk 	bool         `json:"based_on_user_atk"`
+	AttackType     	string       `json:"attack_type"`
+	DamageType     	string       `json:"damage_type"`
+	HPDamage       	*ClassDamage `json:"hp_damage,omitempty"`
+	MPDamage       	*ClassDamage `json:"mp_damage,omitempty"`
+	CTBDamage      	*ClassDamage `json:"ctb_damage,omitempty"`
+	CanCrit        	bool         `json:"can_crit"`
+	IsPiercing     	bool         `json:"is_piercing"`
+	BreakDmgLimit  	bool         `json:"break_dmg_limit"`
+	OnHitElementID 	*int32       `json:"on_hit_element_id"`
+	HitAmount      	int32        `json:"hit_amount"`
+	ODTimeMax      	*float64     `json:"od_time_max,omitempty"`
+}
+
+type AbilityOverridesDamage struct {
+	BasedOnUserAtk 	*bool        `json:"based_on_user_atk,omitempty"`
+	AttackType     	*string      `json:"attack_type,omitempty"`
+	DamageType     	*string      `json:"damage_type,omitempty"`
+	HPDamage       	*ClassDamage `json:"hp_damage,omitempty"`
+	MPDamage       	*ClassDamage `json:"mp_damage,omitempty"`
+	CTBDamage      	*ClassDamage `json:"ctb_damage,omitempty"`
+	CanCrit        	*bool        `json:"can_crit,omitempty"`
+	IsPiercing     	*bool        `json:"is_piercing,omitempty"`
+	BreakDmgLimit  	*bool        `json:"break_dmg_limit,omitempty"`
+	OnHitElementID 	*int32       `json:"on_hit_element_id"`
+	HitAmount      	*int32       `json:"hit_amount,omitempty"`
+	ODTimeMax      	*float64     `json:"od_time_max,omitempty"`
 }
 
 type ClassDamage struct {
@@ -38,39 +53,23 @@ type ClassDamage struct {
 	DamageConstant int32  `json:"damage_constant"`
 }
 
-type AbilityOverridesDamage struct {
-	BasedOnUserAtk    *bool        `json:"based_on_user_atk,omitempty"`
-	AttackType        *string      `json:"attack_type,omitempty"`
-	DamageType        *string      `json:"damage_type,omitempty"`
-	HPDamage          *ClassDamage `json:"hp_damage,omitempty"`
-	MPDamage          *ClassDamage `json:"mp_damage,omitempty"`
-	CTBDamage         *ClassDamage `json:"ctb_damage,omitempty"`
-	CanCrit           *bool        `json:"can_crit,omitempty"`
-	IsPiercing        *bool        `json:"is_piercing,omitempty"`
-	BreakDmgLimit     *bool        `json:"break_dmg_limit,omitempty"`
-	Element           *int32       `json:"element,omitempty"`
-	HitAmount         *int32       `json:"hit_amount,omitempty"`
-	ODTimeMax  		  *float64     `json:"od_time_max,omitempty"`
-	ODTimeLeft 		  *float64     `json:"od_time_left,omitempty"` // requires od_time_max
-}
-
 // ======== user ========
 
 type UserDamage struct {
-	Monster     *MonsterLookupDynStats  `json:"monster,omitempty"`
-	Char        *UserCharDamage      	`json:"char,omitempty"`
-	Aeon        *UserAeonDamage      	`json:"aeon,omitempty"`
-	Custom      *UserCustomDamage    	`json:"custom,omitempty"`
-	Overrides   *UserOverridesDamage 	`json:"overrides,omitempty"`
-	CurrentHP   int32                	`json:"current_hp"`
-	CurrentMP   int32                	`json:"current_mp"`
-	CheerStacks int32                	`json:"cheer_stacks"`
-	FocusStacks int32                	`json:"focus_stacks"`
-	Statuses    []int32              	`json:"statuses"`
+	Monster     *MonsterLookupDynStats `json:"monster,omitempty"`
+	Char        *UserCharDamage        `json:"char,omitempty"`
+	Aeon        *UserAeonDamage        `json:"aeon,omitempty"`
+	Custom      *UserCustomDamage      `json:"custom,omitempty"`
+	Overrides   *UserOverridesDamage   `json:"overrides,omitempty"`
+	CurrentHP   int32                  `json:"current_hp"`
+	CurrentMP   int32                  `json:"current_mp"`
+	CheerStacks int32                  `json:"cheer_stacks"`
+	FocusStacks int32                  `json:"focus_stacks"`
+	Statuses    []int32                `json:"statuses"`
 }
 
 type UserCharDamage struct {
-	CharID 		  int32   `json:"char_id"`
+	CharID int32 `json:"char_id"`
 	UserFieldsDamage
 	QuartetOf9    bool    `json:"quartet_of_9"`
 	ClstlWpn      bool    `json:"clstl_wpn"`
@@ -120,8 +119,8 @@ type UserOverridesDamage struct {
 }
 
 type UserAtkDmg struct {
-	UserAtkDmgConst   int32  `json:"user_atk_dmg_const"`
-	UserAtkDmgFormula string `json:"user_atk_dmg_formula"`
+	DamageConstant int32  `json:"damage_constant"`
+	DamageFormula  string `json:"damage_formula"`
 }
 
 // ======== target ========
@@ -153,10 +152,10 @@ type TargetAeonDamage struct {
 
 type TargetCustomDamage struct {
 	TargetFieldsDamage
-	DefensePlus      int32                 `json:"defense_plus"`
-	MagDefPlus   int32                 	   `json:"mag_def_plus"`
-	ElementalResists []ElementalResist 	   `json:"elemental_resists"`
-	Properties       []int32               `json:"properties"`
+	DefensePlus      int32             `json:"defense_plus"`
+	MagDefPlus       int32             `json:"mag_def_plus"`
+	ElementalResists []ElementalResist `json:"elemental_resists"`
+	Properties       []int32           `json:"properties"`
 }
 
 type TargetFieldsDamage struct {
@@ -168,25 +167,23 @@ type TargetFieldsDamage struct {
 }
 
 type TargetOverridesDamage struct {
-	MaxHP            *int32                `json:"max_hp,omitempty"`
-	MaxMP            *int32                `json:"max_mp,omitempty"`
-	Defense          *int32                `json:"defense,omitempty"`
-	MagicDefense     *int32                `json:"magic_defense,omitempty"`
-	Agility          *int32                `json:"agility,omitempty"`
-	DefensePlus      *int32                `json:"defense_plus,omitempty"`
-	MagDefPlus   *int32                	   `json:"mag_def_plus,omitempty"`
-	ElementalResists []ElementalResist 	   `json:"elemental_resists,omitempty"`
-	Properties       []int32               `json:"properties,omitempty"`
+	MaxHP            *int32            `json:"max_hp,omitempty"`
+	MaxMP            *int32            `json:"max_mp,omitempty"`
+	Defense          *int32            `json:"defense,omitempty"`
+	MagicDefense     *int32            `json:"magic_defense,omitempty"`
+	Agility          *int32            `json:"agility,omitempty"`
+	DefensePlus      *int32            `json:"defense_plus,omitempty"`
+	MagDefPlus       *int32            `json:"mag_def_plus,omitempty"`
+	ElementalResists []ElementalResist `json:"elemental_resists,omitempty"`
+	Properties       []int32           `json:"properties,omitempty"`
 }
 
 // ======== other ========
 
-
 type ElementalResist struct {
-	Element  int32  `json:"element"`
-	Affinity string `json:"affinity"`
+	ElementID int32  `json:"element_id"`
+	Affinity  string `json:"affinity"`
 }
-
 
 type StatTable struct {
 	HP           int32

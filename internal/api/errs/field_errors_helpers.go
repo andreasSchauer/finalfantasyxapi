@@ -21,3 +21,15 @@ func GetFieldRangeErrStart(val int32, fieldName ts.FieldName, intType string, is
 
 	return errStart
 }
+
+func GetFieldRangeErrStartFloat(val float64, fieldName ts.FieldName, isArray bool) string {
+	errStart := fmt.Sprintf("value '%f'", val)
+
+	if !isArray {
+		errStart += fmt.Sprintf(" of field '%s'", fieldName)
+	}
+
+	errStart += " is out of range"
+
+	return errStart
+}
