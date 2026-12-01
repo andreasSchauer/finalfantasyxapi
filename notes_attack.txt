@@ -1,0 +1,29 @@
+Attack 1
+Chars + Magus Sisters
+Power=16, Not Piercing, Hit%=ACC, Range=1, Darkable, Copycattable, Uses Weapon Properties
+
+
+Attack 2
+
+Valefor
+Power=14, Piercing, Hit%=ACC*2.5, Range=4, Not Darkable, Not Copycattable, Doesn't Use Weapon Properties
+
+
+Shiva
+Power=14, Piercing, Hit%=ACC*2.5, Range=1, Not Darkable, Not Copycattable, Doesn't Use Weapon Properties
+
+
+Ifrit, Ixion, Bahamut, Anima
+Power=16, Piercing, Hit%=ACC*1.5, Range=1, Not Darkable, Not Copycattable, Doesn't Use Weapon Properties
+
+
+
+- all these values are not inherent to the aeon but inherent to the ability
+- so I can remove them from aeons
+- I will keep acc_modifier in battle interactions, but convert the values
+- I will create 2 more attack abilities for valefor and shiva
+- I will change 'based_on_phys_atk' to 'use_wpn_props'
+- In characters and aeons, I will change 'phys_atk_range' to 'wpn_range'
+
+
+what about this: if every monster has its distance, that implies that actually every unit has its distance, right? so let's keep a distance value for both the target and the user. every monster gets its own distance, every character and aeon get distance 1 auto-applied. custom users/targets can have a custom distance and the distance can be overridden. I will then compare both distances and pick the higher value as you suggested and store it in a hidden global field in params, the api user doesn't have access to.

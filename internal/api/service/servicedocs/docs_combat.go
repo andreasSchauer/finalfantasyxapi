@@ -39,6 +39,11 @@ func GetCombatFieldDoc(p combatDocParams) []FieldDoc {
 			Description: "Define the unit that gets hit by the ability.",
 			ChildProps:  p.target(),
 		},
+		{
+			Field:       ts.PfnIgnRestrictions,
+			Type:        "bool",
+			Description: "Normally, the calculator enforces every looked up unit to only use abilities they can use in the game plus custom abilities. If this field is set to true, every unit can use any ability without an error being thrown.",
+		},
 	}
 }
 
@@ -106,6 +111,24 @@ func getFieldDocUserChar(fieldsFn func() []FieldDoc) []FieldDoc {
 
 func getFieldDocUserAeon(fieldsFn func() []FieldDoc) []FieldDoc {
 	docs := []FieldDoc{getFieldDocAeonID("user")}
+	if fieldsFn != nil {
+		docs = slices.Concat(docs, fieldsFn())
+	}
+
+	return docs
+}
+
+func getFieldDocTargetChar(fieldsFn func() []FieldDoc) []FieldDoc {
+	docs := []FieldDoc{getFieldDocCharID("target")}
+	if fieldsFn != nil {
+		docs = slices.Concat(docs, fieldsFn())
+	}
+
+	return docs
+}
+
+func getFieldDocTargetAeon(fieldsFn func() []FieldDoc) []FieldDoc {
+	docs := []FieldDoc{getFieldDocAeonID("target")}
 	if fieldsFn != nil {
 		docs = slices.Concat(docs, fieldsFn())
 	}

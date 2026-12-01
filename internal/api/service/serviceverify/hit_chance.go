@@ -23,6 +23,16 @@ func HitChanceParams(v ParamsVerifyer, params servicetypes.HitChanceParams) (ser
 		return servicetypes.HitChanceParams{}, err
 	}
 
+	params.IgnRestrictions, err = v.bool(params.IgnRestrictions, ts.PfnIgnRestrictions)
+	if err != nil {
+		return servicetypes.HitChanceParams{}, err
+	}
+
+	params.IgnImmunities, err = v.bool(params.IgnImmunities, ts.PfnIgnImmunities)
+	if err != nil {
+		return servicetypes.HitChanceParams{}, err
+	}
+
 	return params, nil
 }
 
@@ -50,7 +60,7 @@ func vfAbilityHitChance(v ParamsVerifyer, item servicetypes.AbilityHitChance) (s
 func vfAbilityCustomHitChance(v ParamsVerifyer, item servicetypes.AbilityCustomHitChance) (servicetypes.AbilityCustomHitChance, error) {
 	var err error
 
-	item.BasedOnUserAtk, err = v.bool(item.BasedOnUserAtk, ts.PfnBasedOnUserAtk)
+	item.UseWpnProps, err = v.bool(item.UseWpnProps, ts.PfnUseWpnProps)
 	if err != nil {
 		return servicetypes.AbilityCustomHitChance{}, err
 	}
@@ -65,7 +75,7 @@ func vfAbilityCustomHitChance(v ParamsVerifyer, item servicetypes.AbilityCustomH
 		return servicetypes.AbilityCustomHitChance{}, err
 	}
 
-	item.HitChance, err = v.int(item.HitChance, ts.PfnHitChance)
+	item.HitRate, err = v.int(item.HitRate, ts.PfnHitRate)
 	if err != nil {
 		return servicetypes.AbilityCustomHitChance{}, err
 	}
@@ -91,7 +101,7 @@ func vfAbilityCustomHitChance(v ParamsVerifyer, item servicetypes.AbilityCustomH
 func vfAbilityOverridesHitChance(v ParamsVerifyer, item servicetypes.AbilityOverridesHitChance) (servicetypes.AbilityOverridesHitChance, error) {
 	var err error
 
-	item.BasedOnUserAtk, err = v.boolPtr(item.BasedOnUserAtk, ts.PfnBasedOnUserAtk)
+	item.UseWpnProps, err = v.boolPtr(item.UseWpnProps, ts.PfnUseWpnProps)
 	if err != nil {
 		return servicetypes.AbilityOverridesHitChance{}, err
 	}
@@ -106,7 +116,7 @@ func vfAbilityOverridesHitChance(v ParamsVerifyer, item servicetypes.AbilityOver
 		return servicetypes.AbilityOverridesHitChance{}, err
 	}
 
-	item.HitChance, err = v.intPtr(item.HitChance, ts.PfnHitChance)
+	item.HitRate, err = v.intPtr(item.HitRate, ts.PfnHitRate)
 	if err != nil {
 		return servicetypes.AbilityOverridesHitChance{}, err
 	}
@@ -136,7 +146,7 @@ func vfUserHitChance(v ParamsVerifyer, item servicetypes.UserHitChance) (service
 	if err != nil {
 		return servicetypes.UserHitChance{}, err
 	}
-	
+
 	item.Char, err = v.objPtr(item.Char, ts.PfnChar, vfUserCharHitChance)
 	if err != nil {
 		return servicetypes.UserHitChance{}, err
@@ -172,7 +182,7 @@ func vfUserHitChance(v ParamsVerifyer, item servicetypes.UserHitChance) (service
 		return servicetypes.UserHitChance{}, err
 	}
 
-	return item, nil	
+	return item, nil
 }
 
 func vfUserCharHitChance(v ParamsVerifyer, item servicetypes.UserCharHitChance) (servicetypes.UserCharHitChance, error) {
@@ -210,7 +220,7 @@ func vfUserAeonHitChance(v ParamsVerifyer, item servicetypes.UserAeonHitChance) 
 func vfUserCustomHitChance(v ParamsVerifyer, item servicetypes.UserCustomHitChance) (servicetypes.UserCustomHitChance, error) {
 	var err error
 
-	item.UserAtk, err = v.objPtr(item.UserAtk, ts.PfnUserAtk, vfUserAtkHC)
+	item.WpnRange, err = v.int(item.WpnRange, ts.PfnWpnRange)
 	if err != nil {
 		return servicetypes.UserCustomHitChance{}, err
 	}
@@ -247,11 +257,11 @@ func vfUserFieldsHitChance(v ParamsVerifyer, item servicetypes.UserFieldsHitChan
 func vfUserOverridesHitChance(v ParamsVerifyer, item servicetypes.UserOverridesHitChance) (servicetypes.UserOverridesHitChance, error) {
 	var err error
 
-	item.UserAtk, err = v.objPtr(item.UserAtk, ts.PfnUserAtk, vfUserAtkHC)
+	item.WpnRange, err = v.intPtr(item.WpnRange, ts.PfnWpnRange)
 	if err != nil {
 		return servicetypes.UserOverridesHitChance{}, err
 	}
-	
+
 	item.Distance, err = v.intPtr(item.Distance, ts.PfnDistance)
 	if err != nil {
 		return servicetypes.UserOverridesHitChance{}, err
@@ -270,33 +280,6 @@ func vfUserOverridesHitChance(v ParamsVerifyer, item servicetypes.UserOverridesH
 	return item, nil
 }
 
-func vfUserAtkHC(v ParamsVerifyer, item servicetypes.UserAtkHC) (servicetypes.UserAtkHC, error) {
-	var err error
-
-	item.Range, err = v.int(item.Range, ts.PfnRange)
-	if err != nil {
-		return servicetypes.UserAtkHC{}, err
-	}
-	
-	item.AccSource, err = v.enum(item.AccSource, ts.PfnAccSource)
-	if err != nil {
-		return servicetypes.UserAtkHC{}, err
-	}
-
-	item.HitChance, err = v.int(item.HitChance, ts.PfnHitChance)
-	if err != nil {
-		return servicetypes.UserAtkHC{}, err
-	}
-
-	item.AccModifier, err = v.float(item.AccModifier, ts.PfnAccModifier)
-	if err != nil {
-		return servicetypes.UserAtkHC{}, err
-	}
-
-	return item, nil
-}
-
-
 func vfTargetHitChance(v ParamsVerifyer, item servicetypes.TargetHitChance) (servicetypes.TargetHitChance, error) {
 	var err error
 
@@ -304,7 +287,7 @@ func vfTargetHitChance(v ParamsVerifyer, item servicetypes.TargetHitChance) (ser
 	if err != nil {
 		return servicetypes.TargetHitChance{}, err
 	}
-	
+
 	item.Char, err = v.objPtr(item.Char, ts.PfnChar, vfTargetCharHitChance)
 	if err != nil {
 		return servicetypes.TargetHitChance{}, err
@@ -345,12 +328,7 @@ func vfTargetHitChance(v ParamsVerifyer, item servicetypes.TargetHitChance) (ser
 		return servicetypes.TargetHitChance{}, err
 	}
 
-	item.EvadeAndCounter, err = v.bool(item.EvadeAndCounter, ts.PfnEvadeAndCounter)
-	if err != nil {
-		return servicetypes.TargetHitChance{}, err
-	}
-
-	return item, nil	
+	return item, nil
 }
 
 func vfTargetCharHitChance(v ParamsVerifyer, item servicetypes.TargetCharHitChance) (servicetypes.TargetCharHitChance, error) {
@@ -393,6 +371,11 @@ func vfTargetCustomHitChance(v ParamsVerifyer, item servicetypes.TargetCustomHit
 		return servicetypes.TargetCustomHitChance{}, err
 	}
 
+	item.EvadeAndCounter, err = v.bool(item.EvadeAndCounter, ts.PfnEvadeAndCounter)
+	if err != nil {
+		return servicetypes.TargetCustomHitChance{}, err
+	}
+
 	item.TargetFieldsHitChance, err = vfTargetFieldsHitChance(v, item.TargetFieldsHitChance)
 	if err != nil {
 		return servicetypes.TargetCustomHitChance{}, err
@@ -421,6 +404,11 @@ func vfTargetOverridesHitChance(v ParamsVerifyer, item servicetypes.TargetOverri
 	var err error
 
 	item.Distance, err = v.intPtr(item.Distance, ts.PfnDistance)
+	if err != nil {
+		return servicetypes.TargetOverridesHitChance{}, err
+	}
+
+	item.EvadeAndCounter, err = v.boolPtr(item.EvadeAndCounter, ts.PfnEvadeAndCounter)
 	if err != nil {
 		return servicetypes.TargetOverridesHitChance{}, err
 	}

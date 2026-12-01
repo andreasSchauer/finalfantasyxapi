@@ -37,7 +37,7 @@ func getFieldDocMonsterLookupDynStats() []FieldDoc {
 			ParentIDField:  ts.PfnPtr(ts.PfnMonsterID),
 			AllowedIDs:     []int32{167, 168},
 			RequiredForIDs: []int32{167, 168},
-			Description:    "",
+			Description:    "To accurately depict the stats of Biran and Yenke Ronso, you need to state Kimahri's calculation relevant stats.",
 			ChildProps:     getFieldDocKimahriStats(),
 		},
 		{
@@ -46,16 +46,19 @@ func getFieldDocMonsterLookupDynStats() []FieldDoc {
 			ParentIDField:  ts.PfnPtr(ts.PfnMonsterID),
 			AllowedIDs:     []int32{216, 217, 218, 219, 220, 221, 222, 223, 224, 225},
 			RequiredForIDs: []int32{216, 217, 218, 219, 220, 221, 222, 223, 224, 225},
-			Description:    "",
+			Description:    "To accurately depict the stats of the possessed aeons, you need to state Yuna's calculation relevant stats.",
 			ChildProps:     getFieldDocYunaStats(),
 		},
 		{
 			Field:          ts.PfnBattles,
 			Type:           "int",
+			DefaultVal: 	int32(0),
+			MinVal: 		h.GetInt32Ptr(0),
+			MaxVal: 		h.GetInt32Ptr(600),
 			ParentIDField:  ts.PfnPtr(ts.PfnMonsterID),
 			AllowedIDs:     []int32{216, 217, 218, 219, 220, 221, 222, 223, 224, 225},
 			RequiredForIDs: []int32{216, 217, 218, 219, 220, 221, 222, 223, 224, 225},
-			Description:    "",
+			Description:    "To accurately depict the stats of the possessed aeons, you need to state the amount of battles you took part in.",
 		},
 	})
 }
@@ -67,18 +70,12 @@ func getFieldDocMonsterLookupDynFull() []FieldDoc {
 			Type:           "string",
 			ParentIDField:  ts.PfnPtr(ts.PfnMonsterID),
 			RequiredForIDs: []int32{211},
-			Description:    "",
+			Description:    "To accurately depict Seymour Omnis' elemental resistances, you need to state the positions of his mortiphasms. This works the same as the 'omnis_elements' query parameter from the /monsters endpoint. Use a four-letter code with the letters 'f' (fire), 'l' (lightning), 'w' (water), or 'i' (ice), like 'ffff', or 'flif'." ,
 		},
 	})
 
-	var i int
-
-	for i = range len(doc) {
-		if doc[i].Field == ts.PfnAltState {
-			doc[i].RequiredForIDs = []int32{86, 284}
-			break
-		}
-	}
+	i := findFieldIdx(doc, ts.PfnAltState)
+	doc[i].RequiredForIDs = []int32{86, 284}
 
 	return doc
 }
@@ -88,30 +85,34 @@ func getFieldDocKimahriStats() []FieldDoc {
 		{
 			Field:       ts.PfnHP,
 			Type:        "int",
+			DefaultVal:  int32(644),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(99999),
-			Description: "",
+			Description: "Kimahri's HP stat.",
 		},
 		{
 			Field:       ts.PfnStrength,
 			Type:        "int",
+			DefaultVal:  int32(16),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Kimahri's strength stat.",
 		},
 		{
 			Field:       ts.PfnMagic,
 			Type:        "int",
+			DefaultVal:  int32(17),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Kimahri's magic stat.",
 		},
 		{
 			Field:       ts.PfnAgility,
 			Type:        "int",
+			DefaultVal:  int32(6),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Kimahri's agility stat.",
 		},
 	}
 }
@@ -121,58 +122,66 @@ func getFieldDocYunaStats() []FieldDoc {
 		{
 			Field:       ts.PfnHP,
 			Type:        "int",
+			DefaultVal:  int32(475),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(99999),
-			Description: "",
+			Description: "Yuna's HP stat.",
 		},
 		{
 			Field:       ts.PfnStrength,
 			Type:        "int",
+			DefaultVal:  int32(5),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Yuna's strength stat.",
 		},
 		{
 			Field:       ts.PfnDefense,
 			Type:        "int",
+			DefaultVal:  int32(5),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Yuna's defense stat.",
 		},
 		{
 			Field:       ts.PfnMagic,
 			Type:        "int",
+			DefaultVal:  int32(20),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Yuna's magic stat.",
 		},
 		{
 			Field:       ts.PfnMagicDefense,
 			Type:        "int",
+			DefaultVal:  int32(20),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Yuna's magic defense stat.",
 		},
 		{
 			Field:       ts.PfnAgility,
 			Type:        "int",
+			DefaultVal:  int32(10),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Yuna's agility stat.",
 		},
 		{
 			Field:       ts.PfnEvasion,
 			Type:        "int",
+			DefaultVal:  int32(30),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Yuna's evasion stat.",
 		},
 		{
 			Field:       ts.PfnAccuracy,
 			Type:        "int",
+			DefaultVal:  int32(3),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
-			Description: "",
+			Description: "Yuna's accuracy stat.",
 		},
 	}
 }

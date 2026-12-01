@@ -1,9 +1,10 @@
 package servicetypes
 
 type CritChanceParams struct {
-	Ability AbilityCritChance `json:"ability"`
-	User    UserCritChance    `json:"user"`
-	Target  TargetCritChance  `json:"target"`
+	Ability 		AbilityCritChance 	`json:"ability"`
+	User    		UserCritChance    	`json:"user"`
+	Target  		TargetCritChance  	`json:"target"`
+	IgnRestrictions bool          		`json:"ign_restrictions"`
 }
 
 // ======== ability ========

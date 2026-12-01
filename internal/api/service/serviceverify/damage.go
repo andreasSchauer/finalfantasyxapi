@@ -8,21 +8,6 @@ import (
 func DamageParams(v ParamsVerifyer, params servicetypes.DamageParams) (servicetypes.DamageParams, error) {
 	var err error
 
-	params.RmvDmgCap, err = v.bool(params.RmvDmgCap, ts.PfnRmvDmgCap)
-	if err != nil {
-		return servicetypes.DamageParams{}, err
-	}
-
-	params.IgnRestrictions, err = v.bool(params.IgnRestrictions, ts.PfnIgnRestrictions)
-	if err != nil {
-		return servicetypes.DamageParams{}, err
-	}
-
-	params.IgnImmunities, err = v.bool(params.IgnImmunities, ts.PfnIgnImmunities)
-	if err != nil {
-		return servicetypes.DamageParams{}, err
-	}
-
 	params.Ability, err = v.obj(params.Ability, ts.PfnAbility, vfAbilityDamage)
 	if err != nil {
 		return servicetypes.DamageParams{}, err
@@ -34,6 +19,21 @@ func DamageParams(v ParamsVerifyer, params servicetypes.DamageParams) (servicety
 	}
 
 	params.Target, err = v.obj(params.Target, ts.PfnTarget, vfTargetDamage)
+	if err != nil {
+		return servicetypes.DamageParams{}, err
+	}
+
+	params.RmvDmgCap, err = v.bool(params.RmvDmgCap, ts.PfnRmvDmgCap)
+	if err != nil {
+		return servicetypes.DamageParams{}, err
+	}
+
+	params.IgnRestrictions, err = v.bool(params.IgnRestrictions, ts.PfnIgnRestrictions)
+	if err != nil {
+		return servicetypes.DamageParams{}, err
+	}
+
+	params.IgnImmunities, err = v.bool(params.IgnImmunities, ts.PfnIgnImmunities)
 	if err != nil {
 		return servicetypes.DamageParams{}, err
 	}
@@ -70,7 +70,7 @@ func vfAbilityDamage(v ParamsVerifyer, item servicetypes.AbilityDamage) (service
 func vfAbilityCustomDamage(v ParamsVerifyer, item servicetypes.AbilityCustomDamage) (servicetypes.AbilityCustomDamage, error) {
 	var err error
 
-	item.BasedOnUserAtk, err = v.bool(item.BasedOnUserAtk, ts.PfnBasedOnUserAtk)
+	item.UseWpnProps, err = v.bool(item.UseWpnProps, ts.PfnUseWpnProps)
 	if err != nil {
 		return servicetypes.AbilityCustomDamage{}, err
 	}
@@ -110,12 +110,12 @@ func vfAbilityCustomDamage(v ParamsVerifyer, item servicetypes.AbilityCustomDama
 		return servicetypes.AbilityCustomDamage{}, err
 	}
 
-	item.BreakDmgLimit, err = v.bool(item.BreakDmgLimit, ts.PfnBreakDmgLimit)
+	item.BreakDmgLimit, err = v.enumPtr(item.BreakDmgLimit, ts.PfnBreakDmgLimit)
 	if err != nil {
 		return servicetypes.AbilityCustomDamage{}, err
 	}
 
-	item.OnHitElementID, err = v.idPtr(item.OnHitElementID, ts.PfnOnHitElementID)
+	item.ElementID, err = v.idPtr(item.ElementID, ts.PfnElementID)
 	if err != nil {
 		return servicetypes.AbilityCustomDamage{}, err
 	}
@@ -136,7 +136,7 @@ func vfAbilityCustomDamage(v ParamsVerifyer, item servicetypes.AbilityCustomDama
 func vfAbilityOverridesDamage(v ParamsVerifyer, item servicetypes.AbilityOverridesDamage) (servicetypes.AbilityOverridesDamage, error) {
 	var err error
 
-	item.BasedOnUserAtk, err = v.boolPtr(item.BasedOnUserAtk, ts.PfnBasedOnUserAtk)
+	item.UseWpnProps, err = v.boolPtr(item.UseWpnProps, ts.PfnUseWpnProps)
 	if err != nil {
 		return servicetypes.AbilityOverridesDamage{}, err
 	}
@@ -176,12 +176,12 @@ func vfAbilityOverridesDamage(v ParamsVerifyer, item servicetypes.AbilityOverrid
 		return servicetypes.AbilityOverridesDamage{}, err
 	}
 
-	item.BreakDmgLimit, err = v.boolPtr(item.BreakDmgLimit, ts.PfnBreakDmgLimit)
+	item.BreakDmgLimit, err = v.enumPtr(item.BreakDmgLimit, ts.PfnBreakDmgLimit)
 	if err != nil {
 		return servicetypes.AbilityOverridesDamage{}, err
 	}
 
-	item.OnHitElementID, err = v.idPtr(item.OnHitElementID, ts.PfnOnHitElementID)
+	item.ElementID, err = v.idPtr(item.ElementID, ts.PfnElementID)
 	if err != nil {
 		return servicetypes.AbilityOverridesDamage{}, err
 	}
@@ -218,7 +218,7 @@ func vfClassDamage(v ParamsVerifyer, item servicetypes.ClassDamage) (servicetype
 func vfUserDamage(v ParamsVerifyer, item servicetypes.UserDamage) (servicetypes.UserDamage, error) {
 	var err error
 
-	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynStats)
+	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynFull)
 	if err != nil {
 		return servicetypes.UserDamage{}, err
 	}
@@ -361,7 +361,12 @@ func vfUserCustomDamage(v ParamsVerifyer, item servicetypes.UserCustomDamage) (s
 		return servicetypes.UserCustomDamage{}, err
 	}
 
-	item.UserAtk, err = v.objPtr(item.UserAtk, ts.PfnUserAtk, vfUserAtkDmg)
+	item.WpnDmgConst, err = v.int(item.WpnDmgConst, ts.PfnWpnDmgConst)
+	if err != nil {
+		return servicetypes.UserCustomDamage{}, err
+	}
+
+	item.WpnFormula, err = v.enum(item.WpnFormula, ts.PfnWpnFormula)
 	if err != nil {
 		return servicetypes.UserCustomDamage{}, err
 	}
@@ -458,7 +463,12 @@ func vfUserOverridesDamage(v ParamsVerifyer, item servicetypes.UserOverridesDama
 		return servicetypes.UserOverridesDamage{}, err
 	}
 
-	item.UserAtk, err = v.objPtr(item.UserAtk, ts.PfnUserAtk, vfUserAtkDmg)
+	item.WpnDmgConst, err = v.intPtr(item.WpnDmgConst, ts.PfnWpnDmgConst)
+	if err != nil {
+		return servicetypes.UserOverridesDamage{}, err
+	}
+
+	item.WpnFormula, err = v.enumPtr(item.WpnFormula, ts.PfnWpnFormula)
 	if err != nil {
 		return servicetypes.UserOverridesDamage{}, err
 	}
@@ -471,22 +481,6 @@ func vfUserOverridesDamage(v ParamsVerifyer, item servicetypes.UserOverridesDama
 	item.OnHitElements, err = v.idArray(item.OnHitElements, ts.PfnOnHitElements)
 	if err != nil {
 		return servicetypes.UserOverridesDamage{}, err
-	}
-
-	return item, nil
-}
-
-func vfUserAtkDmg(v ParamsVerifyer, item servicetypes.UserAtkDmg) (servicetypes.UserAtkDmg, error) {
-	var err error
-
-	item.DamageConstant, err = v.int(item.DamageConstant, ts.PfnDamageConstant)
-	if err != nil {
-		return servicetypes.UserAtkDmg{}, err
-	}
-
-	item.DamageFormula, err = v.enum(item.DamageFormula, ts.PfnDamageFormula)
-	if err != nil {
-		return servicetypes.UserAtkDmg{}, err
 	}
 
 	return item, nil
@@ -530,7 +524,7 @@ func vfTargetDamage(v ParamsVerifyer, item servicetypes.TargetDamage) (servicety
 		return servicetypes.TargetDamage{}, err
 	}
 
-	item.CurrentTick, err = v.int(item.CurrentTick, ts.PfnCurrentTick)
+	item.CurrentTick, err = v.intPtr(item.CurrentTick, ts.PfnCurrentTick)
 	if err != nil {
 		return servicetypes.TargetDamage{}, err
 	}

@@ -24,6 +24,11 @@ func InflictChanceParams(v ParamsVerifyer, params servicetypes.InflictChancePara
 		return servicetypes.InflictChanceParams{}, err
 	}
 
+	params.IgnRestrictions, err = v.bool(params.IgnRestrictions, ts.PfnIgnRestrictions)
+	if err != nil {
+		return servicetypes.InflictChanceParams{}, err
+	}
+
 	return params, nil
 }
 

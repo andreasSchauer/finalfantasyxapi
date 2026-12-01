@@ -22,6 +22,11 @@ func CritChanceParams(v ParamsVerifyer, params servicetypes.CritChanceParams) (s
 	if err != nil {
 		return servicetypes.CritChanceParams{}, err
 	}
+	
+	params.IgnRestrictions, err = v.bool(params.IgnRestrictions, ts.PfnIgnRestrictions)
+	if err != nil {
+		return servicetypes.CritChanceParams{}, err
+	}
 
 	return params, nil
 }

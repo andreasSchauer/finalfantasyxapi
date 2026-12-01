@@ -62,7 +62,7 @@ type AbilityDamageData struct {
 	Critical        *string
 	CriticalPlusVal *int32
 	IsPiercing      bool
-	BreakDmgLimit   bool
+	BreakDmgLimit   string
 	Element         *string
 }
 

@@ -1954,7 +1954,7 @@ func (T *Enums) initAccSourceType() {
 		},
 		{
 			Name:        string(database.AccSourceTypeRate),
-			Description: "The ability has its own accuracy.",
+			Description: "The accuracy of the ability is calculated via its own hit-chance.",
 		},
 	}
 

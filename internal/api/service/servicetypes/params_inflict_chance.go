@@ -1,9 +1,10 @@
 package servicetypes
 
 type InflictChanceParams struct {
-	Ability AbilityInflictChance `json:"ability"`
-	User    UserInflictChance    `json:"user"`
-	Target  TargetInflictChance  `json:"target"`
+	Ability 		AbilityInflictChance `json:"ability"`
+	User    		UserInflictChance    `json:"user"`
+	Target  		TargetInflictChance  `json:"target"`
+	IgnRestrictions bool          		 `json:"ign_restrictions"`
 }
 
 // ======== ability ========
@@ -15,10 +16,12 @@ type AbilityInflictChance struct {
 }
 
 type AbilityCustomInflictChance struct {
+	BasedOnUserAtk 	  bool 				`json:"based_on_user_atk"`
 	InflictedStatuses []InflictedStatus `json:"inflicted_statuses"`
 }
 
 type AbilityOverridesInflictChance struct {
+	BasedOnUserAtk 	  *bool 			`json:"based_on_user_atk,omitempty"`
 	InflictedStatuses []InflictedStatus `json:"inflicted_statuses,omitempty"`
 }
 
@@ -76,7 +79,6 @@ type TargetCustomInflictChance struct {
 type TargetOverridesInflictChance struct {
 	StatusResists []StatusResist `json:"status_resists,omitempty"`
 }
-
 
 type InflictedStatus struct {
 	StatusConditionID 	int32  `json:"status_condition_id"`

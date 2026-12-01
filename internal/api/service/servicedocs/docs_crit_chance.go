@@ -49,7 +49,7 @@ func getFieldDocAbilityCustomCritChance() []FieldDoc {
 			DefaultVal:  int32(0),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(100),
-			Description: "Specify the ability's own critical+ value. This value will be used when an ability's crit-chance relies on it ('crit-ability'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%.",
+			Description: "Specify the ability's own critical+ value. This value will be used when an ability's crit-chance relies on it ('crit-ability'). The critical+ value will be added to the crit-chance, so a critical+ value of 10 will increase the chance by 10%.",
 		},
 	}
 }
@@ -67,7 +67,7 @@ func getFieldDocAbilityOverridesCritChance() []FieldDoc {
 			Type:        "int",
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(100),
-			Description: "Override the ability's own critical+ value. This value will be used when an ability's crit-chance relies on it ('crit-ability'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%.",
+			Description: "Override the ability's own critical+ value.",
 		},
 	}
 }
@@ -166,18 +166,11 @@ func getFieldDocTargetCritChance() []FieldDoc {
 }
 
 func getFieldDocTargetCharCritChance() []FieldDoc {
-	return slices.Concat([]FieldDoc{
-		getFieldDocCharID("target"),
-	},
-		getFieldDocTargetFieldsCritChance())
+	return getFieldDocTargetChar(getFieldDocTargetFieldsCritChance)
 }
 
 func getFieldDocTargetAeonCritChance() []FieldDoc {
-	return slices.Concat([]FieldDoc{
-		getFieldDocAeonID("target"),
-	},
-		getFieldDocTargetFieldsCritChance(),
-	)
+	return getFieldDocTargetAeon(getFieldDocTargetFieldsCritChance)
 }
 
 func getFieldDocTargetCustomCritChance() []FieldDoc {

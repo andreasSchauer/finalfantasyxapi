@@ -1,9 +1,11 @@
 package servicetypes
 
 type HitChanceParams struct {
-	Ability AbilityHitChance `json:"ability"`
-	User    UserHitChance    `json:"user"`
-	Target  TargetHitChance  `json:"target"`
+	Ability 		AbilityHitChance 	`json:"ability"`
+	User    		UserHitChance    	`json:"user"`
+	Target  		TargetHitChance  	`json:"target"`
+	IgnRestrictions bool          		`json:"ign_restrictions"`
+	IgnImmunities   bool          		`json:"ign_immunities"`
 }
 
 // ======== ability ========
@@ -15,23 +17,23 @@ type AbilityHitChance struct {
 }
 
 type AbilityCustomHitChance struct {
-	BasedOnUserAtk 	bool 	`json:"based_on_user_atk"`
-	Range       	int32   `json:"range"`
-	AccSource   	string  `json:"acc_source"`
-	HitChance   	int32   `json:"hit_chance"`
-	AccModifier 	float64 `json:"acc_modifier"`
-	Darkable    	bool 	`json:"darkable"`
-	Reflectable 	bool 	`json:"reflectable"`
+	UseWpnProps bool    `json:"use_wpn_props"`
+	Range       int32   `json:"range"`
+	AccSource   string  `json:"acc_source"`
+	HitRate     int32   `json:"hit_rate"`
+	AccModifier float64 `json:"acc_modifier"`
+	Darkable    bool    `json:"darkable"`
+	Reflectable bool    `json:"reflectable"`
 }
 
 type AbilityOverridesHitChance struct {
-	BasedOnUserAtk *bool    `json:"based_on_user_atk,omitempty"`
-	Range          *int32   `json:"range,omitempty"`
-	AccSource      *string  `json:"acc_source,omitempty"`
-	HitChance      *int32   `json:"hit_chance,omitempty"`
-	AccModifier    *float64 `json:"acc_modifier,omitempty"`
-	Darkable       *bool    `json:"darkable,omitempty"`
-	Reflectable    *bool    `json:"reflectable,omitempty"`
+	UseWpnProps *bool    `json:"use_wpn_props,omitempty"`
+	Range       *int32   `json:"range,omitempty"`
+	AccSource   *string  `json:"acc_source,omitempty"`
+	HitRate     *int32   `json:"hit_rate,omitempty"`
+	AccModifier *float64 `json:"acc_modifier,omitempty"`
+	Darkable    *bool    `json:"darkable,omitempty"`
+	Reflectable *bool    `json:"reflectable,omitempty"`
 }
 
 // ======== user ========
@@ -48,46 +50,37 @@ type UserHitChance struct {
 }
 
 type UserCharHitChance struct {
-	CharID   int32 `json:"char_id"`
+	CharID int32 `json:"char_id"`
 	UserFieldsHitChance
 }
 
 type UserAeonHitChance struct {
-	AeonID   int32 `json:"aeon_id"`
+	AeonID int32 `json:"aeon_id"`
 	UserFieldsHitChance
 }
 
 type UserCustomHitChance struct {
-	UserAtk 	*UserAtkHC 	`json:"user_atk,omitempty"`
-	Distance	int32		`json:"distance"`
+	WpnRange int32 `json:"wpn_range"`
+	Distance int32 `json:"distance"`
 	UserFieldsHitChance
 }
 
 type UserFieldsHitChance struct {
-	Luck       int32      `json:"luck"`
-	Accuracy   int32      `json:"accuracy"`
+	Luck     int32 `json:"luck"`
+	Accuracy int32 `json:"accuracy"`
 }
 
 type UserOverridesHitChance struct {
-	UserAtk  	*UserAtkHC 	`json:"user_atk,omitempty"`
-	Distance	*int32		`json:"distance,omitempty"`
-	Luck        *int32     	`json:"luck,omitempty"`
-	Accuracy    *int32     	`json:"accuracy,omitempty"`
-}
-
-// give default to hitchance and accmodifier and make accsource required
-
-type UserAtkHC struct {
-	Range       int32   `json:"range"`
-	AccSource   string  `json:"acc_source"`
-	HitChance   int32   `json:"hit_chance"`
-	AccModifier float64 `json:"acc_modifier"`
+	WpnRange *int32 `json:"wpn_range,omitempty"`
+	Distance *int32 `json:"distance,omitempty"`
+	Luck     *int32 `json:"luck,omitempty"`
+	Accuracy *int32 `json:"accuracy,omitempty"`
 }
 
 // ======== target ========
 
 type TargetHitChance struct {
-	Monster         *MonsterLookupDynStats	  `json:"monster,omitempty"`
+	Monster         *MonsterLookupDynStats    `json:"monster,omitempty"`
 	Char            *TargetCharHitChance      `json:"char,omitempty"`
 	Aeon            *TargetAeonHitChance      `json:"aeon,omitempty"`
 	Custom          *TargetCustomHitChance    `json:"custom,omitempty"`
@@ -96,31 +89,32 @@ type TargetHitChance struct {
 	JinxStacks      int32                     `json:"jinx_stacks"`
 	Reflect         bool                      `json:"reflect"`
 	Sleep           bool                      `json:"sleep"`
-	EvadeAndCounter bool                      `json:"evade_and_counter"`
 }
 
 type TargetCharHitChance struct {
-	CharID  	int32 `json:"char_id"`
+	CharID int32 `json:"char_id"`
 	TargetFieldsHitChance
 }
 
 type TargetAeonHitChance struct {
-	AeonID  int32 `json:"aeon_id"`
+	AeonID int32 `json:"aeon_id"`
 	TargetFieldsHitChance
 }
 
 type TargetCustomHitChance struct {
-	Distance	int32		`json:"distance"`
+	Distance 		int32 	`json:"distance"`
+	EvadeAndCounter bool	`json:"evade_and_counter"`
 	TargetFieldsHitChance
 }
 
 type TargetFieldsHitChance struct {
-	Luck     int32 `json:"luck"`
-	Evasion  int32 `json:"evasion"`
+	Luck    int32 `json:"luck"`
+	Evasion int32 `json:"evasion"`
 }
 
 type TargetOverridesHitChance struct {
-	Distance *int32 `json:"distance,omitempty"`
-	Luck     *int32 `json:"luck,omitempty"`
-	Evasion  *int32 `json:"evasion,omitempty"`
+	Distance 		*int32 	`json:"distance,omitempty"`
+	EvadeAndCounter *bool	`json:"evade_and_counter"`
+	Luck     		*int32 	`json:"luck,omitempty"`
+	Evasion  		*int32 	`json:"evasion,omitempty"`
 }
