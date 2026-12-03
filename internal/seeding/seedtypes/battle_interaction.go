@@ -9,7 +9,7 @@ import (
 type BattleInteraction struct {
 	ID                        int32             `json:"id,omitempty"`
 	Target                    string            `json:"target"`
-	BasedOnUserAttack         bool              `json:"based_on_user_attack"`
+	UseWpnProps               bool              `json:"use_wpn_props"`
 	Range                     *int32            `json:"range"`
 	Damage                    *Damage           `json:"damage"`
 	ShatterRate               int32             `json:"shatter_rate"`
@@ -29,7 +29,7 @@ func (bi BattleInteraction) ToHashFields() []any {
 	return []any{
 		fmt.Sprintf("%T", bi),
 		bi.Target,
-		bi.BasedOnUserAttack,
+		bi.UseWpnProps,
 		h.DerefOrNil(bi.Range),
 		bi.ShatterRate,
 		bi.Accuracy.ID,
@@ -48,5 +48,5 @@ func (bi *BattleInteraction) SetID(id int32) {
 }
 
 func (bi BattleInteraction) String() string {
-	return fmt.Sprintf("battle interaction with target: %s, phys attack: %t, range: %v, damage id: %v, shatter rate: %v, accuracy id: %d, hit amount: %d, special action: %v", bi.Target, bi.BasedOnUserAttack, h.PtrToString(bi.Range), h.ObjPtrToID(bi.Damage), bi.ShatterRate, bi.Accuracy.ID, bi.HitAmount, h.PtrToString(bi.SpecialAction))
+	return fmt.Sprintf("battle interaction with target: %s, phys attack: %t, range: %v, damage id: %v, shatter rate: %v, accuracy id: %d, hit amount: %d, special action: %v", bi.Target, bi.UseWpnProps, h.PtrToString(bi.Range), h.ObjPtrToID(bi.Damage), bi.ShatterRate, bi.Accuracy.ID, bi.HitAmount, h.PtrToString(bi.SpecialAction))
 }

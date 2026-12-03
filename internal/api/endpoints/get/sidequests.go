@@ -19,7 +19,7 @@ func Sidequest(r *http.Request, i handlerinput.Main[seedtypes.Sidequest, apitype
 	if err != nil {
 		return apitypes.Sidequest{}, err
 	}
-	
+
 	response := apitypes.Sidequest{
 		ID:           sidequest.ID,
 		Name:         sidequest.Name,

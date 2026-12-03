@@ -83,7 +83,7 @@ func TestConvertAccuracySimple(t *testing.T) {
 		{
 			input: seedtypes.Accuracy{
 				AccSource:   string(database.AccSourceTypeRate),
-				HitChance:   h.GetInt32Ptr(80),
+				HitRate:     h.GetInt32Ptr(80),
 				AccModifier: nil,
 			},
 			exp: "80% base chance of hitting",
@@ -91,7 +91,7 @@ func TestConvertAccuracySimple(t *testing.T) {
 		{
 			input: seedtypes.Accuracy{
 				AccSource:   string(database.AccSourceTypeRate),
-				HitChance:   h.GetInt32Ptr(255),
+				HitRate:     h.GetInt32Ptr(255),
 				AccModifier: nil,
 			},
 			exp: "always hits",
@@ -99,7 +99,7 @@ func TestConvertAccuracySimple(t *testing.T) {
 		{
 			input: seedtypes.Accuracy{
 				AccSource:   string(database.AccSourceTypeAccuracy),
-				HitChance:   nil,
+				HitRate:     nil,
 				AccModifier: h.GetFloat32Ptr(2.5),
 			},
 			exp: "based on accuracy with 2.5 modifier",

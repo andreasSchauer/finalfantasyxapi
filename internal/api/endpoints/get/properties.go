@@ -20,7 +20,7 @@ func Property(r *http.Request, i handlerinput.Main[seedtypes.Property, apitypes.
 	if err != nil {
 		return apitypes.Property{}, err
 	}
-	
+
 	response := apitypes.Property{
 		ID:             property.ID,
 		Name:           property.Name,

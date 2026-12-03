@@ -3128,7 +3128,7 @@ type AbilityAccuracy struct {
 	ID          int32
 	DataHash    string
 	AccSource   AccSourceType
-	HitChance   interface{}
+	HitRate     interface{}
 	AccModifier sql.NullFloat64
 }
 
@@ -3149,17 +3149,14 @@ type AbilityPool struct {
 }
 
 type Aeon struct {
-	ID                    int32
-	DataHash              string
-	UnitID                int32
-	UnlockCondition       string
-	IsOptional            bool
-	BattlesToRegenerate   int32
-	PhysAtkDamageConstant sql.NullInt32
-	PhysAtkRange          interface{}
-	PhysAtkShatterRate    interface{}
-	AreaID                sql.NullInt32
-	AccuracyID            sql.NullInt32
+	ID                  int32
+	DataHash            string
+	UnitID              int32
+	UnlockCondition     string
+	IsOptional          bool
+	BattlesToRegenerate int32
+	WpnRange            interface{}
+	AreaID              sql.NullInt32
 }
 
 type AeonCommand struct {
@@ -3277,17 +3274,17 @@ type BaseStat struct {
 }
 
 type BattleInteraction struct {
-	ID                int32
-	DataHash          string
-	Target            TargetType
-	BasedOnUserAttack bool
-	Range             interface{}
-	ShatterRate       interface{}
-	AccuracyID        int32
-	InflictedDelayID  sql.NullInt32
-	HitAmount         int32
-	SpecialAction     NullSpecialActionType
-	DamageID          sql.NullInt32
+	ID               int32
+	DataHash         string
+	Target           TargetType
+	UseWpnProps      bool
+	Range            interface{}
+	ShatterRate      interface{}
+	AccuracyID       int32
+	InflictedDelayID sql.NullInt32
+	HitAmount        int32
+	SpecialAction    NullSpecialActionType
+	DamageID         sql.NullInt32
 }
 
 type BlitzballItem struct {
@@ -3315,17 +3312,17 @@ type CelestialWeapon struct {
 }
 
 type Character struct {
-	ID                  int32
-	DataHash            string
-	UnitID              int32
-	IsStoryBased        bool
-	WeaponType          WeaponType
-	ArmorType           ArmorType
-	PhysicalAttackRange interface{}
-	CanFightUnderwater  bool
-	StdSphereGridID     sql.NullInt32
-	ExpSphereGridID     sql.NullInt32
-	AreaID              sql.NullInt32
+	ID                 int32
+	DataHash           string
+	UnitID             int32
+	IsStoryBased       bool
+	WeaponType         WeaponType
+	ArmorType          ArmorType
+	WpnRange           interface{}
+	CanFightUnderwater bool
+	StdSphereGridID    sql.NullInt32
+	ExpSphereGridID    sql.NullInt32
+	AreaID             sql.NullInt32
 }
 
 type CharacterClass struct {
@@ -4222,7 +4219,7 @@ type MvAbility struct {
 	AppearsInHelpBar  bool
 	BattleIntID       sql.NullInt32
 	Target            NullTargetType
-	BasedOnUserAttack sql.NullBool
+	UseWpnProps       sql.NullBool
 	Range             interface{}
 	InflictedDelayID  sql.NullInt32
 	Critical          NullCriticalType

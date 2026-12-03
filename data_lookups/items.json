@@ -16,7 +16,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 128,
@@ -40,7 +40,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -86,7 +86,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 129,
@@ -110,7 +110,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -156,7 +156,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 130,
@@ -180,7 +180,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -226,7 +226,7 @@
             {
                 "id": 78,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 131,
@@ -250,7 +250,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -296,7 +296,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 132,
@@ -320,7 +320,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -366,7 +366,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 133,
@@ -390,7 +390,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -436,7 +436,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 115,
@@ -465,7 +465,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -511,7 +511,7 @@
             {
                 "id": 78,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 115,
@@ -540,7 +540,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -586,7 +586,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 134,
@@ -610,7 +610,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -665,7 +665,7 @@
             {
                 "id": 78,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 114,
@@ -689,7 +689,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -744,14 +744,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -799,14 +799,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -854,14 +854,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -909,14 +909,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -964,14 +964,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1020,14 +1020,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1083,14 +1083,14 @@
             {
                 "id": 79,
                 "target": "single-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1145,14 +1145,14 @@
             {
                 "id": 79,
                 "target": "single-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1207,14 +1207,14 @@
             {
                 "id": 79,
                 "target": "single-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1269,14 +1269,14 @@
             {
                 "id": 79,
                 "target": "single-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1331,7 +1331,7 @@
             {
                 "id": 78,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 129,
@@ -1355,7 +1355,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1405,7 +1405,7 @@
             {
                 "id": 78,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 130,
@@ -1429,7 +1429,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1475,7 +1475,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 130,
@@ -1499,7 +1499,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1578,7 +1578,7 @@
             {
                 "id": 80,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 135,
@@ -1603,7 +1603,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1649,7 +1649,7 @@
             {
                 "id": 81,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 136,
@@ -1674,7 +1674,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1720,7 +1720,7 @@
             {
                 "id": 82,
                 "target": "random-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 135,
@@ -1745,7 +1745,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1791,7 +1791,7 @@
             {
                 "id": 80,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 137,
@@ -1816,7 +1816,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1862,7 +1862,7 @@
             {
                 "id": 81,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 138,
@@ -1887,7 +1887,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -1933,7 +1933,7 @@
             {
                 "id": 82,
                 "target": "random-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 137,
@@ -1958,7 +1958,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2004,7 +2004,7 @@
             {
                 "id": 80,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 139,
@@ -2029,7 +2029,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2075,7 +2075,7 @@
             {
                 "id": 81,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 140,
@@ -2100,7 +2100,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2146,7 +2146,7 @@
             {
                 "id": 82,
                 "target": "random-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 139,
@@ -2171,7 +2171,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2217,7 +2217,7 @@
             {
                 "id": 80,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 141,
@@ -2242,7 +2242,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2288,7 +2288,7 @@
             {
                 "id": 81,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 142,
@@ -2313,7 +2313,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2359,7 +2359,7 @@
             {
                 "id": 82,
                 "target": "random-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 141,
@@ -2384,7 +2384,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2430,7 +2430,7 @@
             {
                 "id": 83,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 87,
@@ -2454,7 +2454,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2500,7 +2500,7 @@
             {
                 "id": 83,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 88,
@@ -2524,7 +2524,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2579,7 +2579,7 @@
             {
                 "id": 84,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 143,
@@ -2603,7 +2603,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2658,7 +2658,7 @@
             {
                 "id": 84,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 144,
@@ -2682,7 +2682,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2737,7 +2737,7 @@
             {
                 "id": 84,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 143,
@@ -2761,7 +2761,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2816,7 +2816,7 @@
             {
                 "id": 84,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 143,
@@ -2840,7 +2840,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2895,7 +2895,7 @@
             {
                 "id": 83,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 145,
@@ -2919,7 +2919,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -2965,7 +2965,7 @@
             {
                 "id": 85,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 146,
@@ -2989,7 +2989,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3035,7 +3035,7 @@
             {
                 "id": 85,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 147,
@@ -3060,7 +3060,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3106,7 +3106,7 @@
             {
                 "id": 85,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 148,
@@ -3130,7 +3130,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3176,7 +3176,7 @@
             {
                 "id": 86,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 149,
@@ -3200,7 +3200,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3255,7 +3255,7 @@
             {
                 "id": 78,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 150,
@@ -3279,7 +3279,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3334,7 +3334,7 @@
             {
                 "id": 87,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 144,
@@ -3358,7 +3358,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3417,14 +3417,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3479,14 +3479,14 @@
             {
                 "id": 72,
                 "target": "all-enemies",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3541,14 +3541,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3603,14 +3603,14 @@
             {
                 "id": 72,
                 "target": "all-enemies",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3665,7 +3665,7 @@
             {
                 "id": 88,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 151,
@@ -3689,7 +3689,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3735,7 +3735,7 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 118,
@@ -3759,7 +3759,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3814,7 +3814,7 @@
             {
                 "id": 78,
                 "target": "target-party",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 118,
@@ -3838,7 +3838,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3893,14 +3893,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -3955,14 +3955,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4017,14 +4017,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4079,14 +4079,14 @@
             {
                 "id": 77,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4141,7 +4141,7 @@
             {
                 "id": 89,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 152,
@@ -4165,7 +4165,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4211,7 +4211,7 @@
             {
                 "id": 89,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 153,
@@ -4235,7 +4235,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4281,7 +4281,7 @@
             {
                 "id": 89,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 154,
@@ -4310,7 +4310,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4356,7 +4356,7 @@
             {
                 "id": 89,
                 "target": "single-target",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 155,
@@ -4380,7 +4380,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4442,14 +4442,14 @@
             {
                 "id": 90,
                 "target": "single-ally",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4505,14 +4505,14 @@
             {
                 "id": 90,
                 "target": "single-ally",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4568,14 +4568,14 @@
             {
                 "id": 8,
                 "target": "all-allies",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4631,14 +4631,14 @@
             {
                 "id": 8,
                 "target": "all-allies",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4694,14 +4694,14 @@
             {
                 "id": 90,
                 "target": "single-ally",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -4757,14 +4757,14 @@
             {
                 "id": 8,
                 "target": "all-allies",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],

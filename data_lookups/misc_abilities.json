@@ -14,7 +14,7 @@
             {
                 "id": 1,
                 "target": "single-target",
-                "based_on_user_attack": true,
+                "use_wpn_props": true,
                 "range": 1,
                 "damage": {
                     "damage_id": 1,
@@ -38,8 +38,8 @@
                 "accuracy": {
                     "accuracy_id": 20,
                     "acc_source": "accuracy",
-                    "hit_chance": null,
-                    "acc_modifier": 1
+                    "hit_rate": null,
+                    "acc_modifier": 0.4
                 },
                 "affected_by": [
                     "darkness"
@@ -63,7 +63,8 @@
         "open_submenu": null,
         "learned_by": [
             "characters",
-            "seymour"
+            "seymour",
+            "magus-sisters"
         ],
         "cursor": "single-target"
     },
@@ -72,7 +73,7 @@
         "ability_id": 375,
         "name": "attack",
         "version": 2,
-        "specification": "aeons",
+        "specification": "ifrit, ixion, bahamut, anima",
         "type": "misc-ability",
         "attributes_id": 2,
         "rank": 3,
@@ -82,7 +83,7 @@
             {
                 "id": 93,
                 "target": "single-target",
-                "based_on_user_attack": true,
+                "use_wpn_props": false,
                 "range": 1,
                 "damage": {
                     "damage_id": 33,
@@ -106,12 +107,10 @@
                 "accuracy": {
                     "accuracy_id": 21,
                     "acc_source": "accuracy",
-                    "hit_chance": null,
-                    "acc_modifier": 1.5
+                    "hit_rate": null,
+                    "acc_modifier": 0.6
                 },
-                "affected_by": [
-                    "darkness"
-                ],
+                "affected_by": [],
                 "hit_amount": 1,
                 "special_action": null,
                 "inflicted_delay": null,
@@ -130,14 +129,146 @@
         "submenu": null,
         "open_submenu": null,
         "learned_by": [
-            "standard-aeons",
-            "magus-sisters"
+            "ifrit",
+            "ixion",
+            "bahamut",
+            "anima"
         ],
         "cursor": "single-target"
     },
     {
         "id": 3,
         "ability_id": 376,
+        "name": "attack",
+        "version": 3,
+        "specification": "valefor",
+        "type": "misc-ability",
+        "attributes_id": 2,
+        "rank": 3,
+        "appears_in_help_bar": false,
+        "can_copycat": false,
+        "battle_interactions": [
+            {
+                "id": 94,
+                "target": "single-target",
+                "use_wpn_props": false,
+                "range": 4,
+                "damage": {
+                    "damage_id": 159,
+                    "attack_type": "attack",
+                    "damage_type": "physical",
+                    "hp": {
+                        "class_damage_id": 96,
+                        "condition": null,
+                        "damage_formula": "str-vs-def",
+                        "damage_constant": 14
+                    },
+                    "mp": null,
+                    "ctb": null,
+                    "critical": "crit-equip",
+                    "critical_plus_val": null,
+                    "is_piercing": true,
+                    "break_dmg_lmt": "auto-ability",
+                    "element": null
+                },
+                "shatter_rate": 30,
+                "accuracy": {
+                    "accuracy_id": 22,
+                    "acc_source": "accuracy",
+                    "hit_rate": null,
+                    "acc_modifier": 1
+                },
+                "affected_by": [],
+                "hit_amount": 1,
+                "special_action": null,
+                "inflicted_delay": null,
+                "inflicted_status_conditions": [],
+                "removed_status_conditions": [],
+                "copied_status_conditions": [],
+                "stat_changes": [],
+                "modifier_changes": []
+            }
+        ],
+        "topmenu_id": 1,
+        "description": "Attack an enemy.",
+        "effect": "Attacks one target with a physical attack.",
+        "related_stats": null,
+        "topmenu": "main",
+        "submenu": null,
+        "open_submenu": null,
+        "learned_by": [
+            "valefor"
+        ],
+        "cursor": "single-target"
+    },
+    {
+        "id": 4,
+        "ability_id": 377,
+        "name": "attack",
+        "version": 4,
+        "specification": "shiva",
+        "type": "misc-ability",
+        "attributes_id": 2,
+        "rank": 3,
+        "appears_in_help_bar": false,
+        "can_copycat": false,
+        "battle_interactions": [
+            {
+                "id": 95,
+                "target": "single-target",
+                "use_wpn_props": false,
+                "range": 1,
+                "damage": {
+                    "damage_id": 159,
+                    "attack_type": "attack",
+                    "damage_type": "physical",
+                    "hp": {
+                        "class_damage_id": 96,
+                        "condition": null,
+                        "damage_formula": "str-vs-def",
+                        "damage_constant": 14
+                    },
+                    "mp": null,
+                    "ctb": null,
+                    "critical": "crit-equip",
+                    "critical_plus_val": null,
+                    "is_piercing": true,
+                    "break_dmg_lmt": "auto-ability",
+                    "element": null
+                },
+                "shatter_rate": 30,
+                "accuracy": {
+                    "accuracy_id": 22,
+                    "acc_source": "accuracy",
+                    "hit_rate": null,
+                    "acc_modifier": 1
+                },
+                "affected_by": [],
+                "hit_amount": 1,
+                "special_action": null,
+                "inflicted_delay": null,
+                "inflicted_status_conditions": [],
+                "removed_status_conditions": [],
+                "copied_status_conditions": [],
+                "stat_changes": [],
+                "modifier_changes": []
+            }
+        ],
+        "topmenu_id": 1,
+        "description": "Attack an enemy.",
+        "effect": "Attacks one target with a physical attack.",
+        "related_stats": null,
+        "topmenu": "main",
+        "submenu": null,
+        "open_submenu": null,
+        "learned_by": [
+            "shiva"
+        ],
+        "cursor": "single-target"
+    },
+    {
+        "id": 5,
+        "ability_id": 378,
         "name": "defend",
         "version": null,
         "specification": null,
@@ -150,14 +281,14 @@
             {
                 "id": 11,
                 "target": "self",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -193,8 +324,8 @@
         "cursor": null
     },
     {
-        "id": 4,
-        "ability_id": 377,
+        "id": 6,
+        "ability_id": 379,
         "name": "weapon",
         "version": null,
         "specification": null,
@@ -217,8 +348,8 @@
         "cursor": null
     },
     {
-        "id": 5,
-        "ability_id": 378,
+        "id": 7,
+        "ability_id": 380,
         "name": "armor",
         "version": null,
         "specification": null,
@@ -241,8 +372,8 @@
         "cursor": null
     },
     {
-        "id": 6,
-        "ability_id": 379,
+        "id": 8,
+        "ability_id": 381,
         "name": "escape",
         "version": null,
         "specification": null,
@@ -255,14 +386,14 @@
             {
                 "id": 11,
                 "target": "self",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -298,8 +429,8 @@
         "cursor": "self"
     },
     {
-        "id": 7,
-        "ability_id": 380,
+        "id": 9,
+        "ability_id": 382,
         "name": "shield",
         "version": null,
         "specification": null,
@@ -312,14 +443,14 @@
             {
                 "id": 11,
                 "target": "self",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -355,8 +486,8 @@
         "cursor": "self"
     },
     {
-        "id": 8,
-        "ability_id": 381,
+        "id": 10,
+        "ability_id": 383,
         "name": "boost",
         "version": null,
         "specification": null,
@@ -369,14 +500,14 @@
             {
                 "id": 11,
                 "target": "self",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -412,8 +543,8 @@
         "cursor": "self"
     },
     {
-        "id": 9,
-        "ability_id": 382,
+        "id": 11,
+        "ability_id": 384,
         "name": "dismiss",
         "version": null,
         "specification": null,
@@ -435,8 +566,8 @@
         "cursor": "self"
     },
     {
-        "id": 10,
-        "ability_id": 383,
+        "id": 12,
+        "ability_id": 385,
         "name": "switch",
         "version": 1,
         "specification": "tidus",
@@ -463,8 +594,8 @@
         "cursor": null
     },
     {
-        "id": 11,
-        "ability_id": 384,
+        "id": 13,
+        "ability_id": 386,
         "name": "switch",
         "version": 2,
         "specification": "yuna",
@@ -491,8 +622,8 @@
         "cursor": null
     },
     {
-        "id": 12,
-        "ability_id": 385,
+        "id": 14,
+        "ability_id": 387,
         "name": "switch",
         "version": 3,
         "specification": "wakka",
@@ -519,8 +650,8 @@
         "cursor": null
     },
     {
-        "id": 13,
-        "ability_id": 386,
+        "id": 15,
+        "ability_id": 388,
         "name": "switch",
         "version": 4,
         "specification": "lulu",
@@ -547,8 +678,8 @@
         "cursor": null
     },
     {
-        "id": 14,
-        "ability_id": 387,
+        "id": 16,
+        "ability_id": 389,
         "name": "switch",
         "version": 5,
         "specification": "kimahri",
@@ -575,8 +706,8 @@
         "cursor": null
     },
     {
-        "id": 15,
-        "ability_id": 388,
+        "id": 17,
+        "ability_id": 390,
         "name": "switch",
         "version": 6,
         "specification": "auron",
@@ -603,8 +734,8 @@
         "cursor": null
     },
     {
-        "id": 16,
-        "ability_id": 389,
+        "id": 18,
+        "ability_id": 391,
         "name": "switch",
         "version": 7,
         "specification": "rikku",
@@ -631,8 +762,8 @@
         "cursor": null
     },
     {
-        "id": 17,
-        "ability_id": 390,
+        "id": 19,
+        "ability_id": 392,
         "name": "summon",
         "version": 1,
         "specification": "valefor",
@@ -654,8 +785,8 @@
         "cursor": null
     },
     {
-        "id": 18,
-        "ability_id": 391,
+        "id": 20,
+        "ability_id": 393,
         "name": "summon",
         "version": 2,
         "specification": "ifrit",
@@ -677,8 +808,8 @@
         "cursor": null
     },
     {
-        "id": 19,
-        "ability_id": 392,
+        "id": 21,
+        "ability_id": 394,
         "name": "summon",
         "version": 3,
         "specification": "ixion",
@@ -700,8 +831,8 @@
         "cursor": null
     },
     {
-        "id": 20,
-        "ability_id": 393,
+        "id": 22,
+        "ability_id": 395,
         "name": "summon",
         "version": 4,
         "specification": "shiva",
@@ -723,8 +854,8 @@
         "cursor": null
     },
     {
-        "id": 21,
-        "ability_id": 394,
+        "id": 23,
+        "ability_id": 396,
         "name": "summon",
         "version": 5,
         "specification": "bahamut",
@@ -746,8 +877,8 @@
         "cursor": null
     },
     {
-        "id": 22,
-        "ability_id": 395,
+        "id": 24,
+        "ability_id": 397,
         "name": "summon",
         "version": 6,
         "specification": "anima",
@@ -769,8 +900,8 @@
         "cursor": null
     },
     {
-        "id": 23,
-        "ability_id": 396,
+        "id": 25,
+        "ability_id": 398,
         "name": "summon",
         "version": 7,
         "specification": "yojimbo",
@@ -792,8 +923,8 @@
         "cursor": null
     },
     {
-        "id": 24,
-        "ability_id": 397,
+        "id": 26,
+        "ability_id": 399,
         "name": "summon",
         "version": 8,
         "specification": "magus sisters",

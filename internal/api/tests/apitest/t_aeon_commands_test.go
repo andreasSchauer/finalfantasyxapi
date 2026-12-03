@@ -36,7 +36,7 @@ func TestGetAeonCommand(t *testing.T) {
 			PossibleAbilities: []apitesttypes.PossibleAbilityList{
 				{
 					User:      19,
-					Abilities: []int32{94, 95, 96, 97, 98, 382},
+					Abilities: []int32{94, 95, 96, 97, 98, 384},
 				},
 			},
 		},

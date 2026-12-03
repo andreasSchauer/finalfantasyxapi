@@ -11,7 +11,7 @@ import (
 func BattleInteraction(bi seedtypes.BattleInteraction) apitypes.BattleInteraction {
 	battleInteraction := apitypes.BattleInteraction{
 		Target:                    bi.Target,
-		BasedOnUserAttack:         bi.BasedOnUserAttack,
+		UseWpnProps:               bi.UseWpnProps,
 		Range:                     bi.Range,
 		Damage:                    ah.ConvertObjPtr(bi.Damage, convertDamage),
 		ShatterRate:               bi.ShatterRate,
@@ -68,7 +68,7 @@ func convertClassDamage(ad seedtypes.ClassDamage) apitypes.ClassDamage {
 func Accuracy(a seedtypes.Accuracy) apitypes.Accuracy {
 	return apitypes.Accuracy{
 		AccSource:   a.AccSource,
-		HitChance:   a.HitChance,
+		HitRate:     a.HitRate,
 		AccModifier: a.AccModifier,
 	}
 }

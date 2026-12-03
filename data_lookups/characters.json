@@ -14,7 +14,7 @@
         "is_story_based": false,
         "weapon_type": "sword",
         "armor_type": "shield",
-        "physical_attack_range": 1,
+        "wpn_range": 1,
         "can_fight_underwater": true,
         "base_stats": [
             {
@@ -132,7 +132,7 @@
         "is_story_based": false,
         "weapon_type": "staff",
         "armor_type": "ring",
-        "physical_attack_range": 1,
+        "wpn_range": 1,
         "can_fight_underwater": false,
         "base_stats": [
             {
@@ -250,7 +250,7 @@
         "is_story_based": false,
         "weapon_type": "blitzball",
         "armor_type": "armguard",
-        "physical_attack_range": 4,
+        "wpn_range": 4,
         "can_fight_underwater": true,
         "base_stats": [
             {
@@ -368,7 +368,7 @@
         "is_story_based": false,
         "weapon_type": "doll",
         "armor_type": "bangle",
-        "physical_attack_range": 1,
+        "wpn_range": 1,
         "can_fight_underwater": false,
         "base_stats": [
             {
@@ -486,7 +486,7 @@
         "is_story_based": false,
         "weapon_type": "spear",
         "armor_type": "armlet",
-        "physical_attack_range": 1,
+        "wpn_range": 1,
         "can_fight_underwater": false,
         "base_stats": [
             {
@@ -604,7 +604,7 @@
         "is_story_based": false,
         "weapon_type": "blade",
         "armor_type": "bracer",
-        "physical_attack_range": 1,
+        "wpn_range": 1,
         "can_fight_underwater": false,
         "base_stats": [
             {
@@ -722,7 +722,7 @@
         "is_story_based": false,
         "weapon_type": "claw",
         "armor_type": "targe",
-        "physical_attack_range": 1,
+        "wpn_range": 1,
         "can_fight_underwater": true,
         "base_stats": [
             {
@@ -840,7 +840,7 @@
         "is_story_based": true,
         "weapon_type": "seymour-staff",
         "armor_type": "seymour-armor",
-        "physical_attack_range": 1,
+        "wpn_range": 1,
         "can_fight_underwater": false,
         "base_stats": [
             {

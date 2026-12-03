@@ -16,9 +16,9 @@ func TestGetMiscAbility(t *testing.T) {
 	tests := []apitesttypes.MiscAbility{
 		{
 			TestGeneral: apitesttypes.TestGeneral{
-				RequestURL:     "/api/misc-abilities/25",
+				RequestURL:     "/api/misc-abilities/27",
 				ExpectedStatus: http.StatusNotFound,
-				ExpectedErr:    "misc ability with provided id '25' doesn't exist. max id: 24",
+				ExpectedErr:    "misc ability with provided id '27' doesn't exist. max id: 26",
 			},
 		},
 		{
@@ -75,18 +75,18 @@ func TestGetMiscAbility(t *testing.T) {
 			OpenSubmenu:      nil,
 			BattleInteractions: []apitesttypes.BattleInteraction{
 				{
-					Target:         "single-target",
-					AbilityRange:   h.GetInt32Ptr(4),
-					HitAmount:      1,
-					ShatterRate:    30,
-					BasedOnUserAtk: true,
-					Darkable:       true,
-					Silenceable:    false,
-					Reflectable:    false,
+					Target:       "single-target",
+					AbilityRange: h.GetInt32Ptr(4),
+					HitAmount:    1,
+					ShatterRate:  30,
+					UseWpnProps:  true,
+					Darkable:     true,
+					Silenceable:  false,
+					Reflectable:  false,
 					Accuracy: apitesttypes.Accuracy{
 						AccSource:   "accuracy",
-						HitChance:   nil,
-						AccModifier: h.GetFloat32Ptr(1),
+						HitRate:     nil,
+						AccModifier: h.GetFloat32Ptr(0.4),
 					},
 					Damage: &apitesttypes.Damage{
 						AttackType: database.AttackTypeAttack,
@@ -129,18 +129,18 @@ func TestGetMiscAbility(t *testing.T) {
 			OpenSubmenu:      nil,
 			BattleInteractions: []apitesttypes.BattleInteraction{
 				{
-					Target:         "single-target",
-					AbilityRange:   h.GetInt32Ptr(4),
-					HitAmount:      1,
-					ShatterRate:    30,
-					BasedOnUserAtk: true,
-					Darkable:       true,
-					Silenceable:    false,
-					Reflectable:    false,
+					Target:       "single-target",
+					AbilityRange: h.GetInt32Ptr(4),
+					HitAmount:    1,
+					ShatterRate:  30,
+					UseWpnProps:  true,
+					Darkable:     true,
+					Silenceable:  false,
+					Reflectable:  false,
 					Accuracy: apitesttypes.Accuracy{
 						AccSource:   "accuracy",
-						HitChance:   nil,
-						AccModifier: h.GetFloat32Ptr(1),
+						HitRate:     nil,
+						AccModifier: h.GetFloat32Ptr(0.4),
 					},
 					Damage: &apitesttypes.Damage{
 						AttackType: database.AttackTypeAttack,
@@ -166,7 +166,7 @@ func TestGetMiscAbility(t *testing.T) {
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
-				RequestURL:     "/api/misc-abilities/2?ability_user=16&bomb_wpn=true",
+				RequestURL:     "/api/misc-abilities/2?ability_user=14&bomb_wpn=true",
 				ExpectedStatus: http.StatusOK,
 				DontCheck:      map[string]bool{},
 				ExpLengths: map[string]int{
@@ -183,25 +183,25 @@ func TestGetMiscAbility(t *testing.T) {
 			OpenSubmenu:      nil,
 			BattleInteractions: []apitesttypes.BattleInteraction{
 				{
-					Target:         "single-target",
-					AbilityRange:   h.GetInt32Ptr(1),
-					HitAmount:      1,
-					ShatterRate:    20,
-					BasedOnUserAtk: true,
-					Darkable:       true,
-					Silenceable:    false,
-					Reflectable:    false,
+					Target:       "single-target",
+					AbilityRange: h.GetInt32Ptr(1),
+					HitAmount:    1,
+					ShatterRate:  30,
+					UseWpnProps:  false,
+					Darkable:     false,
+					Silenceable:  false,
+					Reflectable:  false,
 					Accuracy: apitesttypes.Accuracy{
-						AccSource:   "rate",
-						HitChance:   h.GetInt32Ptr(255),
-						AccModifier: nil,
+						AccSource:   "accuracy",
+						HitRate:     nil,
+						AccModifier: h.GetFloat32Ptr(0.6),
 					},
 					Damage: &apitesttypes.Damage{
 						AttackType: database.AttackTypeAttack,
 						DamageType: database.DamageTypePhysical,
 						Hp: &apitesttypes.ClassDamage{
 							DamageFormula:  database.DamageFormulaStrVsDef,
-							DamageConstant: 14,
+							DamageConstant: 16,
 						},
 						Critical:        h.GetStrPtr("crit-equip"),
 						CriticalPlusVal: nil,
@@ -220,18 +220,18 @@ func TestGetMiscAbility(t *testing.T) {
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
-				RequestURL:     "/api/misc-abilities/10",
+				RequestURL:     "/api/misc-abilities/12",
 				ExpectedStatus: http.StatusOK,
 				DontCheck:      map[string]bool{},
 				ExpLengths: map[string]int{
 					"battle interactions": 0,
 				},
 			},
-			NameVer:            apitesttypes.NewExpNameVer(10, "switch", 1),
+			NameVer:            apitesttypes.NewExpNameVer(12, "switch", 1),
 			Rank:               h.GetInt32Ptr(0),
 			AppearsInHelpBar:   false,
 			CanCopyCat:         false,
-			UntypedAbility:     383,
+			UntypedAbility:     385,
 			Topmenu:            nil,
 			Submenu:            h.GetInt32Ptr(13),
 			OpenSubmenu:        nil,
@@ -239,18 +239,18 @@ func TestGetMiscAbility(t *testing.T) {
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
-				RequestURL:     "/api/misc-abilities/4",
+				RequestURL:     "/api/misc-abilities/6",
 				ExpectedStatus: http.StatusOK,
 				DontCheck:      map[string]bool{},
 				ExpLengths: map[string]int{
 					"battle interactions": 0,
 				},
 			},
-			NameVer:            apitesttypes.NewExpNameVer(4, "weapon", 0),
+			NameVer:            apitesttypes.NewExpNameVer(6, "weapon", 0),
 			Rank:               h.GetInt32Ptr(1),
 			AppearsInHelpBar:   false,
 			CanCopyCat:         false,
-			UntypedAbility:     377,
+			UntypedAbility:     379,
 			Topmenu:            h.GetInt32Ptr(2),
 			Submenu:            nil,
 			OpenSubmenu:        h.GetInt32Ptr(7),
@@ -269,8 +269,8 @@ func TestGetMultipleMiscAbilities(t *testing.T) {
 				RequestURL:     "/api/misc-abilities/attack",
 				ExpectedStatus: http.StatusMultipleChoices,
 			},
-			Count:   2,
-			Results: []int32{1, 2},
+			Count:   4,
+			Results: []int32{1, 2, 3, 4},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -278,7 +278,7 @@ func TestGetMultipleMiscAbilities(t *testing.T) {
 				ExpectedStatus: http.StatusMultipleChoices,
 			},
 			Count:   7,
-			Results: []int32{10, 11, 12, 13, 14, 15, 16},
+			Results: []int32{12, 13, 14, 15, 16, 17, 18},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -286,7 +286,7 @@ func TestGetMultipleMiscAbilities(t *testing.T) {
 				ExpectedStatus: http.StatusMultipleChoices,
 			},
 			Count:   8,
-			Results: []int32{17, 18, 19, 20, 21, 22, 23, 24},
+			Results: []int32{19, 20, 21, 22, 23, 24, 25, 26},
 		},
 	}
 
@@ -301,10 +301,10 @@ func TestRetrieveMiscAbilities(t *testing.T) {
 				RequestURL:     "/api/misc-abilities?limit=max",
 				ExpectedStatus: http.StatusOK,
 			},
-			Count:    24,
+			Count:    26,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{1, 8, 13, 17, 18, 24},
+			Results:  []int32{1, 8, 13, 17, 18, 24, 26},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -314,7 +314,7 @@ func TestRetrieveMiscAbilities(t *testing.T) {
 			Count:    3,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{4, 5, 6},
+			Results:  []int32{6, 7, 8},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -324,7 +324,7 @@ func TestRetrieveMiscAbilities(t *testing.T) {
 			Count:    3,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{7, 8, 9},
+			Results:  []int32{9, 10, 11},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -334,7 +334,7 @@ func TestRetrieveMiscAbilities(t *testing.T) {
 			Count:    3,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{1, 3, 6},
+			Results:  []int32{1, 5, 8},
 		},
 	}
 

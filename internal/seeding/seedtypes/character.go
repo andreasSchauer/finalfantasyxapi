@@ -15,7 +15,7 @@ type Character struct {
 	IsStoryBased       bool         `json:"is_story_based"`
 	WeaponType         string       `json:"weapon_type"`
 	ArmorType          string       `json:"armor_type"`
-	PhysAtkRange       int32        `json:"physical_attack_range"`
+	WpnRange           int32        `json:"wpn_range"`
 	CanFightUnderwater bool         `json:"can_fight_underwater"`
 	BaseStats          []BaseStat   `json:"base_stats"`
 	StdSphereGrid      *SphereGrid  `json:"std_sphere_grid"`
@@ -30,7 +30,7 @@ func (c Character) ToHashFields() []any {
 		c.IsStoryBased,
 		c.WeaponType,
 		c.ArmorType,
-		c.PhysAtkRange,
+		c.WpnRange,
 		c.CanFightUnderwater,
 		h.ObjPtrToID(c.StdSphereGrid),
 		h.ObjPtrToID(c.ExpSphereGrid),

@@ -4328,7 +4328,14 @@
         "on_hit_element": null,
         "added_elem_resist": null,
         "on_hit_status": null,
-        "added_status_resists": [],
+        "added_status_resists": [
+            {
+                "id": 87,
+                "status_condition_id": 14,
+                "name": "slow",
+                "resistance": 255
+            }
+        ],
         "added_statusses": [
             "haste"
         ],
@@ -4531,7 +4538,14 @@
         "on_hit_element": null,
         "added_elem_resist": null,
         "on_hit_status": null,
-        "added_status_resists": [],
+        "added_status_resists": [
+            {
+                "id": 87,
+                "status_condition_id": 14,
+                "name": "slow",
+                "resistance": 255
+            }
+        ],
         "added_statusses": [
             "haste"
         ],

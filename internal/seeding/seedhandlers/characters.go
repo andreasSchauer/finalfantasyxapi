@@ -24,7 +24,7 @@ func Loop4Characters(qtx *database.Queries, ctx context.Context) error {
 		IsStoryBased:        make([]bool, len(chars)),
 		WeaponType:          make([]database.WeaponType, len(chars)),
 		ArmorType:           make([]database.ArmorType, len(chars)),
-		PhysicalAttackRange: make([]int32, len(chars)),
+		WpnRange:			 make([]int32, len(chars)),
 		CanFightUnderwater:  make([]bool, len(chars)),
 		AreaID:              make([]sql.NullInt32, len(chars)),
 	}
@@ -35,7 +35,7 @@ func Loop4Characters(qtx *database.Queries, ctx context.Context) error {
 		params.IsStoryBased[i] = c.IsStoryBased
 		params.WeaponType[i] = database.WeaponType(c.WeaponType)
 		params.ArmorType[i] = database.ArmorType(c.ArmorType)
-		params.PhysicalAttackRange[i] = c.PhysAtkRange
+		params.WpnRange[i] = c.WpnRange
 		params.CanFightUnderwater[i] = c.CanFightUnderwater
 		params.AreaID[i] = h.GetNullInt32(c.AreaID)
 	}

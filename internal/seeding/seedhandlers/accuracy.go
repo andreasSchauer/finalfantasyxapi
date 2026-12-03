@@ -17,14 +17,14 @@ func Loop1Accuracies(qtx *database.Queries, ctx context.Context) error {
 	params := database.CreateAbilityAccuracyBulkParams{
 		DataHash:    make([]string, len(accuracies)),
 		AccSource:   make([]database.AccSourceType, len(accuracies)),
-		HitChance:   make([]sql.NullInt32, len(accuracies)),
+		HitRate:   	 make([]sql.NullInt32, len(accuracies)),
 		AccModifier: make([]sql.NullFloat64, len(accuracies)),
 	}
 
 	for i, a := range accuracies {
 		params.DataHash[i] = sh.GenerateDataHash(a)
 		params.AccSource[i] = database.AccSourceType(a.AccSource)
-		params.HitChance[i] = h.GetNullInt32(a.HitChance)
+		params.HitRate[i] = h.GetNullInt32(a.HitRate)
 		params.AccModifier[i] = h.GetNullFloat64(a.AccModifier)
 	}
 
@@ -76,12 +76,6 @@ func extractAccuracies() []seedtypes.Accuracy {
 	for _, ability := range sh.RawJSON.MiscAbilities {
 		for _, bi := range ability.BattleInteractions {
 			accuracies = append(accuracies, bi.Accuracy)
-		}
-	}
-
-	for _, aeon := range sh.RawJSON.Aeons {
-		if aeon.PhysAtkAccuracy != nil {
-			accuracies = append(accuracies, *aeon.PhysAtkAccuracy)
 		}
 	}
 

@@ -12,7 +12,7 @@ type Character struct {
 	Area                   apiresource.Area                                `json:"area"`
 	IsStoryBased           bool                                            `json:"is_story_based"`
 	CanFightUnderwater     bool                                            `json:"can_fight_underwater"`
-	PhysAtkRange           int32                                           `json:"physical_attack_range"`
+	WpnRange               int32                                           `json:"wpn_range"`
 	AgilityParameters      AgilityParams                                   `json:"agility_parameters"`
 	WeaponType             string                                          `json:"weapon_type"`
 	ArmorType              string                                          `json:"armor_type"`

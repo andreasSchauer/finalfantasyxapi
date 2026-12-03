@@ -13,7 +13,7 @@ import (
 )
 
 const createAbilityAccuracyBulk = `-- name: CreateAbilityAccuracyBulk :many
-INSERT INTO ability_accuracies (data_hash, acc_source, hit_chance, acc_modifier)
+INSERT INTO ability_accuracies (data_hash, acc_source, hit_rate, acc_modifier)
 SELECT
     unnest($1::text[]),
     unnest($2::acc_source_type[]),
@@ -26,7 +26,7 @@ RETURNING id, data_hash
 type CreateAbilityAccuracyBulkParams struct {
 	DataHash    []string
 	AccSource   []AccSourceType
-	HitChance   []sql.NullInt32
+	HitRate     []sql.NullInt32
 	AccModifier []sql.NullFloat64
 }
 
@@ -39,7 +39,7 @@ func (q *Queries) CreateAbilityAccuracyBulk(ctx context.Context, arg CreateAbili
 	rows, err := q.db.QueryContext(ctx, createAbilityAccuracyBulk,
 		pq.Array(arg.DataHash),
 		pq.Array(arg.AccSource),
-		pq.Array(arg.HitChance),
+		pq.Array(arg.HitRate),
 		pq.Array(arg.AccModifier),
 	)
 	if err != nil {
@@ -253,7 +253,7 @@ func (q *Queries) CreateBattleIntStatChangesJunctionBulk(ctx context.Context, ar
 }
 
 const createBattleInteractionBulk = `-- name: CreateBattleInteractionBulk :many
-INSERT INTO battle_interactions (data_hash, target, based_on_user_attack, range, shatter_rate, accuracy_id, inflicted_delay_id, hit_amount, special_action)
+INSERT INTO battle_interactions (data_hash, target, use_wpn_props, range, shatter_rate, accuracy_id, inflicted_delay_id, hit_amount, special_action)
 SELECT
     unnest($1::text[]),
     unnest($2::target_type[]),
@@ -269,15 +269,15 @@ RETURNING id, data_hash
 `
 
 type CreateBattleInteractionBulkParams struct {
-	DataHash          []string
-	Target            []TargetType
-	BasedOnUserAttack []bool
-	Range             []sql.NullInt32
-	ShatterRate       []int32
-	AccuracyID        []int32
-	InflictedDelayID  []sql.NullInt32
-	HitAmount         []int32
-	SpecialAction     []NullSpecialActionType
+	DataHash         []string
+	Target           []TargetType
+	UseWpnProps      []bool
+	Range            []sql.NullInt32
+	ShatterRate      []int32
+	AccuracyID       []int32
+	InflictedDelayID []sql.NullInt32
+	HitAmount        []int32
+	SpecialAction    []NullSpecialActionType
 }
 
 type CreateBattleInteractionBulkRow struct {
@@ -289,7 +289,7 @@ func (q *Queries) CreateBattleInteractionBulk(ctx context.Context, arg CreateBat
 	rows, err := q.db.QueryContext(ctx, createBattleInteractionBulk,
 		pq.Array(arg.DataHash),
 		pq.Array(arg.Target),
-		pq.Array(arg.BasedOnUserAttack),
+		pq.Array(arg.UseWpnProps),
 		pq.Array(arg.Range),
 		pq.Array(arg.ShatterRate),
 		pq.Array(arg.AccuracyID),

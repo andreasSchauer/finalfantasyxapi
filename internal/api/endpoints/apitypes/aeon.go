@@ -12,10 +12,7 @@ type Aeon struct {
 	Area                   apiresource.Area    `json:"area"`
 	IsOptional             bool                `json:"is_optional"`
 	BattlesToRegenerate    int32               `json:"battles_to_regenerate"`
-	PhysAtkDmgConstant     *int32              `json:"phys_atk_damage_constant"`
-	PhysAtkRange           *int32              `json:"phys_atk_range"`
-	PhysAtkShatterRate     *int32              `json:"phys_atk_shatter_rate"`
-	PhysAtkAccuracy        *Accuracy           `json:"phys_atk_accuracy"`
+	WpnRange               int32               `json:"wpn_range"`
 	AgilityParameters      AgilityParams       `json:"agility_parameters"`
 	CelestialWeapon        *apiresource.Named  `json:"celestial_weapon"`
 	CharacterClasses       []apiresource.Named `json:"character_classes"`

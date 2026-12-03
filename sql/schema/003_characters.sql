@@ -52,7 +52,7 @@ CREATE TABLE characters (
     is_story_based BOOLEAN NOT NULL,
     weapon_type weapon_type NOT NULL,
     armor_type armor_type NOT NULL,
-    physical_attack_range distance NOT NULL,
+    wpn_range distance NOT NULL,
     can_fight_underwater BOOLEAN NOT NULL,
     std_sphere_grid_id INTEGER REFERENCES sphere_grids(id),
     exp_sphere_grid_id INTEGER REFERENCES sphere_grids(id)
@@ -67,9 +67,7 @@ CREATE TABLE aeons (
     unlock_condition TEXT NOT NULL,
     is_optional BOOLEAN NOT NULL,
     battles_to_regenerate INTEGER NOT NULL,
-    phys_atk_damage_constant INTEGER,
-    phys_atk_range distance,
-    phys_atk_shatter_rate uint8
+    wpn_range distance NOT NULL
 );
 
 

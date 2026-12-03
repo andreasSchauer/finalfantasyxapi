@@ -20,7 +20,7 @@ func Loop3BattleInteractions(qtx *database.Queries, ctx context.Context) error {
 	params := database.CreateBattleInteractionBulkParams{
 		DataHash:          make([]string, len(bis)),
 		Target:            make([]database.TargetType, len(bis)),
-		BasedOnUserAttack: make([]bool, len(bis)),
+		UseWpnProps: 	   make([]bool, len(bis)),
 		Range:             make([]sql.NullInt32, len(bis)),
 		ShatterRate:       make([]int32, len(bis)),
 		AccuracyID:        make([]int32, len(bis)),
@@ -32,7 +32,7 @@ func Loop3BattleInteractions(qtx *database.Queries, ctx context.Context) error {
 	for i, bi := range bis {
 		params.DataHash[i] = sh.GenerateDataHash(bi)
 		params.Target[i] = database.TargetType(bi.Target)
-		params.BasedOnUserAttack[i] = bi.BasedOnUserAttack
+		params.UseWpnProps[i] = bi.UseWpnProps
 		params.Range[i] = h.GetNullInt32(bi.Range)
 		params.ShatterRate[i] = bi.ShatterRate
 		params.AccuracyID[i] = bi.Accuracy.ID

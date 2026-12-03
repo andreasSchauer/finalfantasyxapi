@@ -14,7 +14,7 @@
             {
                 "id": 11,
                 "target": "self",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": {
                     "damage_id": 156,
@@ -38,7 +38,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -92,7 +92,7 @@
             {
                 "id": 79,
                 "target": "single-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 157,
@@ -116,7 +116,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -152,14 +152,14 @@
             {
                 "id": 11,
                 "target": "self",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -205,14 +205,14 @@
             {
                 "id": 11,
                 "target": "self",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -258,14 +258,14 @@
             {
                 "id": 13,
                 "target": "single-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": null,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -363,7 +363,7 @@
             {
                 "id": 79,
                 "target": "single-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 3,
                 "damage": {
                     "damage_id": 158,
@@ -387,7 +387,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -423,14 +423,14 @@
             {
                 "id": 91,
                 "target": "single-enemy",
-                "based_on_user_attack": false,
+                "use_wpn_props": false,
                 "range": 1,
                 "damage": null,
                 "shatter_rate": 0,
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [],
@@ -466,7 +466,7 @@
             {
                 "id": 92,
                 "target": "single-enemy",
-                "based_on_user_attack": true,
+                "use_wpn_props": true,
                 "range": 1,
                 "damage": {
                     "damage_id": 33,
@@ -490,7 +490,7 @@
                 "accuracy": {
                     "accuracy_id": 1,
                     "acc_source": "rate",
-                    "hit_chance": 255,
+                    "hit_rate": 255,
                     "acc_modifier": null
                 },
                 "affected_by": [

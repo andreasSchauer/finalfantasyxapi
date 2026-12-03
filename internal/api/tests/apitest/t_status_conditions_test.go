@@ -153,7 +153,7 @@ func TestGetStatusCondition(t *testing.T) {
 				PlayerAbilities:    []int32{},
 				OverdriveAbilities: []int32{},
 				ItemAbilities:      []int32{},
-				MiscAbilities:      []int32{8},
+				MiscAbilities:      []int32{10},
 				EnemyAbilities:     []int32{},
 			},
 			RemovedBy: &apitesttypes.TestStatusRemoval{

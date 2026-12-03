@@ -24,7 +24,7 @@ func StatusCondition(r *http.Request, i handlerinput.Main[seedtypes.StatusCondit
 	if err != nil {
 		return apitypes.StatusCondition{}, err
 	}
-	
+
 	response := apitypes.StatusCondition{
 		ID:                      status.ID,
 		Name:                    status.Name,

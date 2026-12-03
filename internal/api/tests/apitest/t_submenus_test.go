@@ -33,7 +33,7 @@ func TestGetSubmenu(t *testing.T) {
 			Unique:    apitesttypes.NewExpUnique(1, "summon"),
 			Topmenu:   h.GetInt32Ptr(1),
 			Users:     []int32{6},
-			Abilities: []int32{390, 391, 392, 393, 394, 395, 396, 397},
+			Abilities: []int32{392, 393, 394, 395, 396, 397, 398, 399},
 			OpenedBy: &apitesttypes.MenuOpen{
 				Ability:           nil,
 				AeonCommand:       nil,

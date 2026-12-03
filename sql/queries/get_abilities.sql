@@ -35,7 +35,7 @@ SELECT DISTINCT ability_id FROM mv_abilities WHERE appears_in_help_bar = $1 ORDE
 
 
 -- name: GetAbilityIDsBasedOnUserAttack :many
-SELECT DISTINCT ability_id FROM mv_abilities WHERE based_on_user_attack = true ORDER BY ability_id;
+SELECT DISTINCT ability_id FROM mv_abilities WHERE use_wpn_props = true ORDER BY ability_id;
 
 
 -- name: GetAbilityIDsByTargetType :many
@@ -193,7 +193,7 @@ ORDER BY typed_id;
 -- name: GetTypedAbilityIDsBasedOnUserAttack :many
 SELECT DISTINCT typed_id
 FROM mv_abilities
-WHERE based_on_user_attack = true
+WHERE use_wpn_props = true
 AND type = sqlc.arg('type')::ability_type
 ORDER BY typed_id;
 

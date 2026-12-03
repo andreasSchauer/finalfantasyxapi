@@ -10,7 +10,7 @@ type BattleInteraction struct {
 	HitAmount                 int32               `json:"hit_amount"`
 	ShatterRate               int32               `json:"shatter_rate"`
 	SpecialAction             *string             `json:"special_action,omitempty"`
-	BasedOnUserAttack         bool                `json:"based_on_user_attack"`
+	UseWpnProps               bool                `json:"use_wpn_props"`
 	Darkable                  bool                `json:"darkable"`
 	Silenceable               bool                `json:"silenceable"`
 	Reflectable               bool                `json:"reflectable"`
@@ -45,7 +45,7 @@ type ClassDamage struct {
 
 type Accuracy struct {
 	AccSource   string   `json:"acc_source"`
-	HitChance   *int32   `json:"hit_chance,omitempty"`
+	HitRate     *int32   `json:"hit_rate,omitempty"`
 	AccModifier *float32 `json:"acc_modifier,omitempty"`
 }
 

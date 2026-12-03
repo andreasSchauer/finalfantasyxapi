@@ -17,14 +17,14 @@ func TestGetAbility(t *testing.T) {
 	tests := []apitesttypes.Ability{
 		{
 			TestGeneral: apitesttypes.TestGeneral{
-				RequestURL:     "/api/abilities/841",
+				RequestURL:     "/api/abilities/843",
 				ExpectedStatus: http.StatusNotFound,
-				ExpectedErr:    "ability with provided id '841' doesn't exist. max id: 840",
+				ExpectedErr:    "ability with provided id '843' doesn't exist. max id: 842",
 			},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
-				RequestURL:     "/api/abilities/736",
+				RequestURL:     "/api/abilities/738",
 				ExpectedStatus: http.StatusOK,
 				DontCheck:      map[string]bool{},
 				ExpLengths: map[string]int{
@@ -33,7 +33,7 @@ func TestGetAbility(t *testing.T) {
 					"battle interactions 1 inflicted status conditions": 1,
 				},
 			},
-			NameVer:          apitesttypes.NewExpNameVer(736, "self destruct", 1),
+			NameVer:          apitesttypes.NewExpNameVer(738, "self destruct", 1),
 			Rank:             h.GetInt32Ptr(3),
 			AppearsInHelpBar: true,
 			CanCopyCat:       false,
@@ -42,17 +42,17 @@ func TestGetAbility(t *testing.T) {
 			Monsters:         []int32{38, 176},
 			BattleInteractions: []apitesttypes.BattleInteraction{
 				{
-					Target:         "single-target",
-					AbilityRange:   h.GetInt32Ptr(3),
-					HitAmount:      1,
-					ShatterRate:    0,
-					BasedOnUserAtk: false,
-					Darkable:       false,
-					Silenceable:    false,
-					Reflectable:    false,
+					Target:       "single-target",
+					AbilityRange: h.GetInt32Ptr(3),
+					HitAmount:    1,
+					ShatterRate:  0,
+					UseWpnProps:  false,
+					Darkable:     false,
+					Silenceable:  false,
+					Reflectable:  false,
 					Accuracy: apitesttypes.Accuracy{
 						AccSource:   "rate",
-						HitChance:   h.GetInt32Ptr(255),
+						HitRate:     h.GetInt32Ptr(255),
 						AccModifier: nil,
 					},
 					Damage: &apitesttypes.Damage{
@@ -75,17 +75,17 @@ func TestGetAbility(t *testing.T) {
 					ModifierChanges:           []apitesttypes.ModChange{},
 				},
 				{
-					Target:         "self",
-					AbilityRange:   nil,
-					HitAmount:      1,
-					ShatterRate:    0,
-					BasedOnUserAtk: false,
-					Darkable:       false,
-					Silenceable:    false,
-					Reflectable:    false,
+					Target:       "self",
+					AbilityRange: nil,
+					HitAmount:    1,
+					ShatterRate:  0,
+					UseWpnProps:  false,
+					Darkable:     false,
+					Silenceable:  false,
+					Reflectable:  false,
 					Accuracy: apitesttypes.Accuracy{
 						AccSource:   "rate",
-						HitChance:   h.GetInt32Ptr(255),
+						HitRate:     h.GetInt32Ptr(255),
 						AccModifier: nil,
 					},
 					Damage:                    nil,
@@ -118,17 +118,17 @@ func TestGetAbility(t *testing.T) {
 			Monsters:         []int32{},
 			BattleInteractions: []apitesttypes.BattleInteraction{
 				{
-					Target:         "all-allies",
-					AbilityRange:   nil,
-					HitAmount:      1,
-					ShatterRate:    0,
-					BasedOnUserAtk: false,
-					Darkable:       false,
-					Silenceable:    false,
-					Reflectable:    false,
+					Target:       "all-allies",
+					AbilityRange: nil,
+					HitAmount:    1,
+					ShatterRate:  0,
+					UseWpnProps:  false,
+					Darkable:     false,
+					Silenceable:  false,
+					Reflectable:  false,
 					Accuracy: apitesttypes.Accuracy{
 						AccSource:   "rate",
-						HitChance:   h.GetInt32Ptr(255),
+						HitRate:     h.GetInt32Ptr(255),
 						AccModifier: nil,
 					},
 					Damage: &apitesttypes.Damage{
@@ -171,17 +171,17 @@ func TestGetAbility(t *testing.T) {
 			Monsters:         []int32{45, 47, 65, 86, 94, 167},
 			BattleInteractions: []apitesttypes.BattleInteraction{
 				{
-					Target:         "single-target",
-					AbilityRange:   h.GetInt32Ptr(4),
-					HitAmount:      1,
-					ShatterRate:    10,
-					BasedOnUserAtk: false,
-					Darkable:       false,
-					Silenceable:    true,
-					Reflectable:    true,
+					Target:       "single-target",
+					AbilityRange: h.GetInt32Ptr(4),
+					HitAmount:    1,
+					ShatterRate:  10,
+					UseWpnProps:  false,
+					Darkable:     false,
+					Silenceable:  true,
+					Reflectable:  true,
 					Accuracy: apitesttypes.Accuracy{
 						AccSource:   "rate",
-						HitChance:   h.GetInt32Ptr(255),
+						HitRate:     h.GetInt32Ptr(255),
 						AccModifier: nil,
 					},
 					Damage: &apitesttypes.Damage{
@@ -232,10 +232,10 @@ func TestRetrieveAbilities(t *testing.T) {
 				RequestURL:     "/api/abilities?limit=max",
 				ExpectedStatus: http.StatusOK,
 			},
-			Count:    840,
+			Count:    842,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{1, 133, 299, 333, 555, 666, 840},
+			Results:  []int32{1, 133, 299, 333, 555, 666, 842},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -245,7 +245,7 @@ func TestRetrieveAbilities(t *testing.T) {
 			Count:    11,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{69, 70, 71, 72, 415, 481, 548, 565, 705, 804, 831},
+			Results:  []int32{69, 70, 71, 72, 417, 483, 550, 567, 707, 806, 833},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -275,7 +275,7 @@ func TestRetrieveAbilities(t *testing.T) {
 			Count:    33,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{9, 10, 88, 138, 340, 546, 709, 803},
+			Results:  []int32{9, 10, 88, 138, 340, 548, 711, 805},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -285,17 +285,17 @@ func TestRetrieveAbilities(t *testing.T) {
 			Count:    39,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{3, 6, 8, 134, 226, 333, 422, 708, 752},
+			Results:  []int32{3, 6, 8, 134, 226, 333, 424, 710, 754},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
 				RequestURL:     "/api/abilities?bdl=true&limit=max",
 				ExpectedStatus: http.StatusOK,
 			},
-			Count:    281,
+			Count:    283,
 			Previous: nil,
 			Next:     nil,
-			Results:  []int32{1, 5, 65, 89, 128, 170, 205, 399, 449, 530, 623, 830},
+			Results:  []int32{1, 5, 65, 89, 128, 170, 205, 401, 451, 532, 625, 832},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -311,7 +311,7 @@ func TestRetrieveAbilities(t *testing.T) {
 				ExpectedStatus: http.StatusOK,
 			},
 			Count:   2,
-			Results: []int32{538, 539},
+			Results: []int32{540, 541},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -319,7 +319,7 @@ func TestRetrieveAbilities(t *testing.T) {
 				ExpectedStatus: http.StatusOK,
 			},
 			Count:   5,
-			Results: []int32{69, 73, 77, 565, 665},
+			Results: []int32{69, 73, 77, 567, 667},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -335,7 +335,7 @@ func TestRetrieveAbilities(t *testing.T) {
 				ExpectedStatus: http.StatusOK,
 			},
 			Count:   12,
-			Results: []int32{53, 254, 260, 308, 672, 790},
+			Results: []int32{53, 254, 260, 308, 674, 792},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -361,7 +361,7 @@ func TestSubsectionAbilities(t *testing.T) {
 			},
 			Count:          5,
 			ParentResource: h.GetStrPtr("/character-classes/1"),
-			Results:        []int32{374, 376, 377, 378, 379},
+			Results:        []int32{374, 378, 379, 380, 381},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -371,7 +371,7 @@ func TestSubsectionAbilities(t *testing.T) {
 			},
 			Count:          90,
 			ParentResource: h.GetStrPtr("/character-classes/1"),
-			Results:        []int32{1, 13, 24, 53, 66, 78, 374, 379},
+			Results:        []int32{1, 13, 24, 53, 66, 78, 374, 381},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -391,7 +391,7 @@ func TestSubsectionAbilities(t *testing.T) {
 			},
 			Count:          6,
 			ParentResource: h.GetStrPtr("/topmenus/2"),
-			Results:        []int32{377, 378, 379, 380, 381, 382},
+			Results:        []int32{379, 380, 381, 382, 383, 384},
 		},
 		{
 			TestGeneral: apitesttypes.TestGeneral{
@@ -401,7 +401,7 @@ func TestSubsectionAbilities(t *testing.T) {
 			},
 			Count:          6,
 			ParentResource: h.GetStrPtr("/monsters/185"),
-			Results:        []int32{61, 62, 460, 531, 573, 630},
+			Results:        []int32{61, 62, 462, 533, 575, 632},
 		},
 	}
 

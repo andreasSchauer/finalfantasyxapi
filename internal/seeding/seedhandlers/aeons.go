@@ -24,11 +24,8 @@ func Loop4Aeons(qtx *database.Queries, ctx context.Context) error {
 		UnlockCondition:       make([]string, len(aeons)),
 		IsOptional:            make([]bool, len(aeons)),
 		BattlesToRegenerate:   make([]int32, len(aeons)),
-		PhysAtkDamageConstant: make([]sql.NullInt32, len(aeons)),
-		PhysAtkRange:          make([]sql.NullInt32, len(aeons)),
-		PhysAtkShatterRate:    make([]sql.NullInt32, len(aeons)),
+		WpnRange:          	   make([]int32, len(aeons)),
 		AreaID:                make([]sql.NullInt32, len(aeons)),
-		AccuracyID:            make([]sql.NullInt32, len(aeons)),
 	}
 
 	for i, a := range aeons {
@@ -37,11 +34,8 @@ func Loop4Aeons(qtx *database.Queries, ctx context.Context) error {
 		params.UnlockCondition[i] = a.UnlockCondition
 		params.IsOptional[i] = a.IsOptional
 		params.BattlesToRegenerate[i] = a.BattlesToRegenerate
-		params.PhysAtkDamageConstant[i] = h.GetNullInt32(a.PhysAtkDmgConstant)
-		params.PhysAtkRange[i] = h.GetNullInt32(a.PhysAtkRange)
-		params.PhysAtkShatterRate[i] = h.GetNullInt32(a.PhysAtkShatterRate)
+		params.WpnRange[i] = a.WpnRange
 		params.AreaID[i] = h.GetNullInt32(a.AreaID)
-		params.AccuracyID[i] = h.ObjPtrToNullInt32ID(a.PhysAtkAccuracy)
 	}
 
 	dbRows, err := qtx.CreateAeonBulk(ctx, params)
@@ -75,13 +69,6 @@ func extractAeons() ([]seedtypes.Aeon, error) {
 		aeon.AreaID, err = sh.AssignFKPtr(&aeon.LocationArea, lookup.L.Areas)
 		if err != nil {
 			return nil, err
-		}
-
-		if aeon.PhysAtkAccuracy != nil {
-			aeon.PhysAtkAccuracy.ID, err = sh.GetHashID(aeon.PhysAtkAccuracy)
-			if err != nil {
-				return nil, err
-			}
 		}
 
 		aeons = append(aeons, *aeon)

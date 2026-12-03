@@ -40,7 +40,7 @@ func (q *Queries) GetAbilityIDs(ctx context.Context) ([]int32, error) {
 }
 
 const getAbilityIDsBasedOnUserAttack = `-- name: GetAbilityIDsBasedOnUserAttack :many
-SELECT DISTINCT ability_id FROM mv_abilities WHERE based_on_user_attack = true ORDER BY ability_id
+SELECT DISTINCT ability_id FROM mv_abilities WHERE use_wpn_props = true ORDER BY ability_id
 `
 
 func (q *Queries) GetAbilityIDsBasedOnUserAttack(ctx context.Context) ([]int32, error) {
@@ -1756,7 +1756,7 @@ func (q *Queries) GetTriggerCommandMonsterFormationIDs(ctx context.Context, trig
 const getTypedAbilityIDsBasedOnUserAttack = `-- name: GetTypedAbilityIDsBasedOnUserAttack :many
 SELECT DISTINCT typed_id
 FROM mv_abilities
-WHERE based_on_user_attack = true
+WHERE use_wpn_props = true
 AND type = $1::ability_type
 ORDER BY typed_id
 `

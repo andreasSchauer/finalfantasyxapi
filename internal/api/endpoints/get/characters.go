@@ -27,16 +27,16 @@ func Character(r *http.Request, i handlerinput.Main[seedtypes.Character, apitype
 	}
 
 	response := apitypes.Character{
-		ID:                     character.ID,
-		Name:                   character.Name,
-		UntypedUnit:            handlerinput.IDToTypedAPIResource(apilookups.E.PlayerUnits, character.PlayerUnit.ID),
-		Area:                   handlerinput.LocAreaToAreaAPIResource(apilookups.E.Areas, character.LocationArea),
-		IsStoryBased:           character.IsStoryBased,
-		CanFightUnderwater:     character.CanFightUnderwater,
-		PhysAtkRange:           character.PhysAtkRange,
-		WeaponType:             character.WeaponType,
-		ArmorType:              character.ArmorType,
-		BaseStats:              apilookups.E.Stats.ToResAmtType(character.BaseStats, th.NewBaseStat),
+		ID:                 character.ID,
+		Name:               character.Name,
+		UntypedUnit:        handlerinput.IDToTypedAPIResource(apilookups.E.PlayerUnits, character.PlayerUnit.ID),
+		Area:               handlerinput.LocAreaToAreaAPIResource(apilookups.E.Areas, character.LocationArea),
+		IsStoryBased:       character.IsStoryBased,
+		CanFightUnderwater: character.CanFightUnderwater,
+		WpnRange:           character.WpnRange,
+		WeaponType:         character.WeaponType,
+		ArmorType:          character.ArmorType,
+		BaseStats:          apilookups.E.Stats.ToResAmtType(character.BaseStats, th.NewBaseStat),
 	}
 
 	err = getCharacterRelationships(r, character, &response)

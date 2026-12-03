@@ -64,10 +64,10 @@ func convertBreakDmgLimitSimple(breakDmgLimit string) string {
 func ConvertAccuracySimple(acc seedtypes.Accuracy) string {
 	switch acc.AccSource {
 	case string(database.AccSourceTypeRate):
-		if *acc.HitChance == 255 {
+		if *acc.HitRate == 255 {
 			return "always hits"
 		}
-		return fmt.Sprintf("%d", *acc.HitChance) + "% base chance of hitting"
+		return fmt.Sprintf("%d", *acc.HitRate) + "% base chance of hitting"
 
 	case string(database.AccSourceTypeAccuracy):
 		return fmt.Sprintf("based on accuracy with %.1f modifier", *acc.AccModifier)

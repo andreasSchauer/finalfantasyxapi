@@ -28,11 +28,11 @@ RETURNING id, data_hash;
 
 
 -- name: CreateAbilityAccuracyBulk :many
-INSERT INTO ability_accuracies (data_hash, acc_source, hit_chance, acc_modifier)
+INSERT INTO ability_accuracies (data_hash, acc_source, hit_rate, acc_modifier)
 SELECT
     unnest(sqlc.arg('data_hash')::text[]),
     unnest(sqlc.arg('acc_source')::acc_source_type[]),
-    unnest(sqlc.arg('hit_chance')::null_int[]),
+    unnest(sqlc.arg('hit_rate')::null_int[]),
     unnest(sqlc.arg('acc_modifier')::null_float[])
 ON CONFLICT(data_hash) DO UPDATE SET data_hash = ability_accuracies.data_hash
 RETURNING id, data_hash;
@@ -83,11 +83,11 @@ RETURNING id, data_hash;
 
 
 -- name: CreateBattleInteractionBulk :many
-INSERT INTO battle_interactions (data_hash, target, based_on_user_attack, range, shatter_rate, accuracy_id, inflicted_delay_id, hit_amount, special_action)
+INSERT INTO battle_interactions (data_hash, target, use_wpn_props, range, shatter_rate, accuracy_id, inflicted_delay_id, hit_amount, special_action)
 SELECT
     unnest(sqlc.arg('data_hash')::text[]),
     unnest(sqlc.arg('target')::target_type[]),
-    unnest(sqlc.arg('based_on_user_attack')::boolean[]),
+    unnest(sqlc.arg('use_wpn_props')::boolean[]),
     unnest(sqlc.arg('range')::null_int[]),
     unnest(sqlc.arg('shatter_rate')::int[]),
     unnest(sqlc.arg('accuracy_id')::int[]),

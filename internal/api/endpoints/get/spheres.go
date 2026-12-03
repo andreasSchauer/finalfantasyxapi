@@ -19,7 +19,7 @@ func Sphere(r *http.Request, i handlerinput.Main[seedtypes.Sphere, apitypes.Sphe
 	if err != nil {
 		return apitypes.Sphere{}, err
 	}
-	
+
 	response := apitypes.Sphere{
 		ID:                 sphere.ID,
 		Name:               sphere.Name,

@@ -412,7 +412,7 @@ func TestGetMonster(t *testing.T) {
 			StatusResists: map[string]int32{
 				"poison": 90,
 			},
-			Abilities: []int32{69, 70, 71, 72, 415, 481, 548, 565, 705, 804, 831},
+			Abilities: []int32{69, 70, 71, 72, 417, 483, 550, 567, 707, 806, 833},
 			DefaultState: &apitesttypes.TestDefaultState{
 				IsTemporary: false,
 				Change: &apitesttypes.TestAltStateChange{
@@ -652,7 +652,7 @@ func TestGetMonster(t *testing.T) {
 			},
 			NameVer: apitesttypes.NewExpNameVer(305, "penance", 0),
 			AppliedState: &apitesttypes.TestAppliedState{
-				Condition:     "When HP falls below 9000000.",
+				Condition:     "When HP fall below 9000000.",
 				IsTemporary:   false,
 				AppliedStatus: h.GetInt32Ptr(21),
 			},

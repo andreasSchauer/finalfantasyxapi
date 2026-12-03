@@ -128,7 +128,7 @@ func completeMonsterResponse(r *http.Request, mon *apitypes.Monster) error {
 	if err != nil {
 		return err
 	}
-	
+
 	calcRegenAmountsMonster(mon)
 	getMonsterBribeChances(mon)
 	getMonsterPoisonDamage(mon)

@@ -13,33 +13,27 @@ import (
 )
 
 const createAeonBulk = `-- name: CreateAeonBulk :many
-INSERT INTO aeons (data_hash, unit_id, unlock_condition, is_optional, battles_to_regenerate, phys_atk_damage_constant, phys_atk_range, phys_atk_shatter_rate, area_id, accuracy_id)
+INSERT INTO aeons (data_hash, unit_id, unlock_condition, is_optional, battles_to_regenerate, wpn_range, area_id)
 SELECT
     unnest($1::text[]),
     unnest($2::int[]),
     unnest($3::text[]),
     unnest($4::boolean[]),
     unnest($5::int[]),
-    unnest($6::null_int[]),
-    unnest($7::null_int[]),
-    unnest($8::null_int[]),
-    unnest($9::null_int[]),
-    unnest($10::null_int[])
+    unnest($6::int[]),
+    unnest($7::null_int[])
 ON CONFLICT(data_hash) DO UPDATE SET data_hash = EXCLUDED.data_hash
 RETURNING id, data_hash
 `
 
 type CreateAeonBulkParams struct {
-	DataHash              []string
-	UnitID                []int32
-	UnlockCondition       []string
-	IsOptional            []bool
-	BattlesToRegenerate   []int32
-	PhysAtkDamageConstant []sql.NullInt32
-	PhysAtkRange          []sql.NullInt32
-	PhysAtkShatterRate    []sql.NullInt32
-	AreaID                []sql.NullInt32
-	AccuracyID            []sql.NullInt32
+	DataHash            []string
+	UnitID              []int32
+	UnlockCondition     []string
+	IsOptional          []bool
+	BattlesToRegenerate []int32
+	WpnRange            []int32
+	AreaID              []sql.NullInt32
 }
 
 type CreateAeonBulkRow struct {
@@ -54,11 +48,8 @@ func (q *Queries) CreateAeonBulk(ctx context.Context, arg CreateAeonBulkParams) 
 		pq.Array(arg.UnlockCondition),
 		pq.Array(arg.IsOptional),
 		pq.Array(arg.BattlesToRegenerate),
-		pq.Array(arg.PhysAtkDamageConstant),
-		pq.Array(arg.PhysAtkRange),
-		pq.Array(arg.PhysAtkShatterRate),
+		pq.Array(arg.WpnRange),
 		pq.Array(arg.AreaID),
-		pq.Array(arg.AccuracyID),
 	)
 	if err != nil {
 		return nil, err
@@ -220,7 +211,7 @@ func (q *Queries) CreateAeonsWeaponArmorJunctionBulk(ctx context.Context, arg Cr
 }
 
 const createCharacterBulk = `-- name: CreateCharacterBulk :many
-INSERT INTO characters (data_hash, unit_id, is_story_based, weapon_type, armor_type, physical_attack_range, can_fight_underwater, area_id, std_sphere_grid_id, exp_sphere_grid_id)
+INSERT INTO characters (data_hash, unit_id, is_story_based, weapon_type, armor_type, wpn_range, can_fight_underwater, area_id, std_sphere_grid_id, exp_sphere_grid_id)
 SELECT
     unnest($1::text[]),
     unnest($2::int[]),
@@ -237,16 +228,16 @@ RETURNING id, data_hash
 `
 
 type CreateCharacterBulkParams struct {
-	DataHash            []string
-	UnitID              []int32
-	IsStoryBased        []bool
-	WeaponType          []WeaponType
-	ArmorType           []ArmorType
-	PhysicalAttackRange []int32
-	CanFightUnderwater  []bool
-	AreaID              []sql.NullInt32
-	StdSphereGridID     []sql.NullInt32
-	ExpSphereGridID     []sql.NullInt32
+	DataHash           []string
+	UnitID             []int32
+	IsStoryBased       []bool
+	WeaponType         []WeaponType
+	ArmorType          []ArmorType
+	WpnRange           []int32
+	CanFightUnderwater []bool
+	AreaID             []sql.NullInt32
+	StdSphereGridID    []sql.NullInt32
+	ExpSphereGridID    []sql.NullInt32
 }
 
 type CreateCharacterBulkRow struct {
@@ -261,7 +252,7 @@ func (q *Queries) CreateCharacterBulk(ctx context.Context, arg CreateCharacterBu
 		pq.Array(arg.IsStoryBased),
 		pq.Array(arg.WeaponType),
 		pq.Array(arg.ArmorType),
-		pq.Array(arg.PhysicalAttackRange),
+		pq.Array(arg.WpnRange),
 		pq.Array(arg.CanFightUnderwater),
 		pq.Array(arg.AreaID),
 		pq.Array(arg.StdSphereGridID),

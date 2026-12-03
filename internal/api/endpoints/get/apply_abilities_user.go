@@ -4,10 +4,8 @@ import (
 	"fmt"
 	"net/http"
 
-	ah "github.com/andreasSchauer/finalfantasyxapi/internal/api/apihelpers"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/apilookups"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/apiresource"
-	"github.com/andreasSchauer/finalfantasyxapi/internal/api/endpoints/apiconvert"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/endpoints/apitypes"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/errs"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/handlerinput"
@@ -28,8 +26,6 @@ type unitRepl struct {
 
 type biReplacement struct {
 	Range          *int32
-	ShatterRate    *int32
-	Accuracy       *apitypes.Accuracy
 	DamageConstant *int32
 	DamageFormula  *string
 }
@@ -111,7 +107,7 @@ func (repl *unitRepl) populateChar(queryParamUser queryparam.QueryParam) error {
 	}
 	character, _ := lookup.GetResourceByID(id, lookup.L.CharactersID)
 
-	repl.replVals.Range = &character.PhysAtkRange
+	repl.replVals.Range = &character.WpnRange
 
 	if repl.bombWpn {
 		repl.replVals.DamageConstant = h.GetInt32Ptr(18)
@@ -141,10 +137,7 @@ func (repl *unitRepl) populateAeon(queryParamUser queryparam.QueryParam) error {
 	}
 	aeon, _ := lookup.GetResourceByID(id, lookup.L.AeonsID)
 
-	repl.replVals.Range = aeon.PhysAtkRange
-	repl.replVals.ShatterRate = aeon.PhysAtkShatterRate
-	repl.replVals.Accuracy = ah.ConvertObjPtr(aeon.PhysAtkAccuracy, apiconvert.Accuracy)
-	repl.replVals.DamageConstant = aeon.PhysAtkDmgConstant
+	repl.replVals.Range = &aeon.WpnRange
 
 	return nil
 }
@@ -164,20 +157,12 @@ func (repl unitRepl) applyBiReplacement(ability apitypes.UserAbility) []apitypes
 	for i := range battleInteractions {
 		bi := &battleInteractions[i]
 
-		if !bi.BasedOnUserAttack {
+		if !bi.UseWpnProps {
 			continue
 		}
 
 		if replVals.Range != nil {
 			bi.Range = replVals.Range
-		}
-
-		if replVals.ShatterRate != nil {
-			bi.ShatterRate = *replVals.ShatterRate
-		}
-
-		if replVals.Accuracy != nil {
-			bi.Accuracy = *replVals.Accuracy
 		}
 
 		if replVals.DamageConstant != nil {

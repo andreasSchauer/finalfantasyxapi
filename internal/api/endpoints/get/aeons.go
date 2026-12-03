@@ -24,20 +24,17 @@ func Aeon(r *http.Request, i handlerinput.Main[seedtypes.Aeon, apitypes.Aeon, ap
 	}
 
 	response := apitypes.Aeon{
-		ID:                     aeon.ID,
-		Name:                   aeon.Name,
-		UntypedUnit:            handlerinput.IDToTypedAPIResource(apilookups.E.PlayerUnits, aeon.PlayerUnit.ID),
-		Area:                   handlerinput.LocAreaToAreaAPIResource(apilookups.E.Areas, aeon.LocationArea),
-		UnlockCondition:        aeon.UnlockCondition,
-		IsOptional:             aeon.IsOptional,
-		BattlesToRegenerate:    aeon.BattlesToRegenerate,
-		PhysAtkDmgConstant:     aeon.PhysAtkDmgConstant,
-		PhysAtkRange:           aeon.PhysAtkRange,
-		PhysAtkShatterRate:     aeon.PhysAtkShatterRate,
-		PhysAtkAccuracy:        ah.ConvertObjPtr(aeon.PhysAtkAccuracy, apiconvert.Accuracy),
-		BaseStats:              th.GetAeonBaseStats(aeon),
-		WeaponAbilities:        ah.ConvertObjSlice(aeon.Weapon, apiconvert.AeonEquipment),
-		ArmorAbilities:         ah.ConvertObjSlice(aeon.Armor, apiconvert.AeonEquipment),
+		ID:                  aeon.ID,
+		Name:                aeon.Name,
+		UntypedUnit:         handlerinput.IDToTypedAPIResource(apilookups.E.PlayerUnits, aeon.PlayerUnit.ID),
+		Area:                handlerinput.LocAreaToAreaAPIResource(apilookups.E.Areas, aeon.LocationArea),
+		UnlockCondition:     aeon.UnlockCondition,
+		IsOptional:          aeon.IsOptional,
+		BattlesToRegenerate: aeon.BattlesToRegenerate,
+		WpnRange:            aeon.WpnRange,
+		BaseStats:           th.GetAeonBaseStats(aeon),
+		WeaponAbilities:     ah.ConvertObjSlice(aeon.Weapon, apiconvert.AeonEquipment),
+		ArmorAbilities:      ah.ConvertObjSlice(aeon.Armor, apiconvert.AeonEquipment),
 	}
 
 	err = getAeonRelationships(r, aeon, &response)

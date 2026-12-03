@@ -12,7 +12,7 @@ type BattleInteraction struct {
 	HitAmount                 int32
 	ShatterRate               int32
 	SpecialAction             *string
-	BasedOnUserAtk            bool
+	UseWpnProps               bool
 	Darkable                  bool
 	Silenceable               bool
 	Reflectable               bool
@@ -33,7 +33,7 @@ func (e BattleInteraction) Compare(test Test, fn string, got apitypes.BattleInte
 	test.compare(childFn(fn, "hit amount"), e.HitAmount, got.HitAmount)
 	test.compare(childFn(fn, "shatter rate"), e.ShatterRate, got.ShatterRate)
 	test.compare(childFn(fn, "special action"), e.SpecialAction, got.SpecialAction)
-	test.compare(childFn(fn, "based on phys atk"), e.BasedOnUserAtk, got.BasedOnUserAttack)
+	test.compare(childFn(fn, "use wpn props"), e.UseWpnProps, got.UseWpnProps)
 	test.compare(childFn(fn, "darkable"), e.Darkable, got.Darkable)
 	test.compare(childFn(fn, "silenceable"), e.Silenceable, got.Silenceable)
 	test.compare(childFn(fn, "reflectable"), e.Reflectable, got.Reflectable)
@@ -49,13 +49,13 @@ func (e BattleInteraction) Compare(test Test, fn string, got apitypes.BattleInte
 
 type Accuracy struct {
 	AccSource   string
-	HitChance   *int32
+	HitRate     *int32
 	AccModifier *float32
 }
 
 func (e Accuracy) Compare(test Test, fn string, got apitypes.Accuracy) {
 	test.compare(childFn(fn, "acc source"), e.AccSource, got.AccSource)
-	test.compare(childFn(fn, "hit chance"), e.HitChance, got.HitChance)
+	test.compare(childFn(fn, "hit rate"), e.HitRate, got.HitRate)
 	test.compare(childFn(fn, "acc modifier"), e.AccModifier, got.AccModifier)
 }
 

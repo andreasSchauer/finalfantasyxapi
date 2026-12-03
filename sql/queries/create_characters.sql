@@ -9,14 +9,14 @@ RETURNING id, data_hash;
 
 
 -- name: CreateCharacterBulk :many
-INSERT INTO characters (data_hash, unit_id, is_story_based, weapon_type, armor_type, physical_attack_range, can_fight_underwater, area_id, std_sphere_grid_id, exp_sphere_grid_id)
+INSERT INTO characters (data_hash, unit_id, is_story_based, weapon_type, armor_type, wpn_range, can_fight_underwater, area_id, std_sphere_grid_id, exp_sphere_grid_id)
 SELECT
     unnest(sqlc.arg('data_hash')::text[]),
     unnest(sqlc.arg('unit_id')::int[]),
     unnest(sqlc.arg('is_story_based')::boolean[]),
     unnest(sqlc.arg('weapon_type')::weapon_type[]),
     unnest(sqlc.arg('armor_type')::armor_type[]),
-    unnest(sqlc.arg('physical_attack_range')::int[]),
+    unnest(sqlc.arg('wpn_range')::int[]),
     unnest(sqlc.arg('can_fight_underwater')::boolean[]),
     unnest(sqlc.arg('area_id')::null_int[]),
     unnest(sqlc.arg('std_sphere_grid_id')::null_int[]),
@@ -50,18 +50,15 @@ RETURNING id, data_hash;
 
 
 -- name: CreateAeonBulk :many
-INSERT INTO aeons (data_hash, unit_id, unlock_condition, is_optional, battles_to_regenerate, phys_atk_damage_constant, phys_atk_range, phys_atk_shatter_rate, area_id, accuracy_id)
+INSERT INTO aeons (data_hash, unit_id, unlock_condition, is_optional, battles_to_regenerate, wpn_range, area_id)
 SELECT
     unnest(sqlc.arg('data_hash')::text[]),
     unnest(sqlc.arg('unit_id')::int[]),
     unnest(sqlc.arg('unlock_condition')::text[]),
     unnest(sqlc.arg('is_optional')::boolean[]),
     unnest(sqlc.arg('battles_to_regenerate')::int[]),
-    unnest(sqlc.arg('phys_atk_damage_constant')::null_int[]),
-    unnest(sqlc.arg('phys_atk_range')::null_int[]),
-    unnest(sqlc.arg('phys_atk_shatter_rate')::null_int[]),
-    unnest(sqlc.arg('area_id')::null_int[]),
-    unnest(sqlc.arg('accuracy_id')::null_int[])
+    unnest(sqlc.arg('wpn_range')::int[]),
+    unnest(sqlc.arg('area_id')::null_int[])
 ON CONFLICT(data_hash) DO UPDATE SET data_hash = EXCLUDED.data_hash
 RETURNING id, data_hash;
 

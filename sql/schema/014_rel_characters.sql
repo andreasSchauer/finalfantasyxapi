@@ -75,8 +75,7 @@ CREATE TABLE j_default_overdrive_abilities (
 
 
 ALTER TABLE aeons
-ADD COLUMN area_id INTEGER REFERENCES areas(id),
-ADD COLUMN accuracy_id INTEGER REFERENCES ability_accuracies(id);
+ADD COLUMN area_id INTEGER REFERENCES areas(id);
 
 
 ALTER TABLE characters
@@ -88,7 +87,6 @@ ALTER TABLE characters
 DROP COLUMN IF EXISTS area_id;
 
 ALTER TABLE aeons
-DROP COLUMN IF EXISTS accuracy_id,
 DROP COLUMN IF EXISTS area_id;
 
 DROP TABLE IF EXISTS j_default_overdrive_abilities;
