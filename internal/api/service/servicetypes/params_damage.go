@@ -65,7 +65,9 @@ type UserDamage struct {
 	CurrentMP   int32                 `json:"current_mp"`
 	CheerStacks int32                 `json:"cheer_stacks"`
 	FocusStacks int32                 `json:"focus_stacks"`
-	Statuses    []int32               `json:"statuses"`
+	Berserk		bool				  `json:"berserk"`
+	PowerBreak	bool				  `json:"power_break"`
+	MagicBreak	bool				  `json:"magic_break"`
 }
 
 type UserCharDamage struct {
@@ -133,7 +135,7 @@ type TargetDamage struct {
 	CurrentTick *int32                 `json:"current_tick"`
 	CheerStacks int32                  `json:"cheer_stacks"`
 	FocusStacks int32                  `json:"focus_stacks"`
-	Statuses    []int32                `json:"statuses"`
+	Statuses    *TargetStatusesDamage  `json:"statuses"`
 }
 
 type TargetCharDamage struct {
@@ -173,6 +175,23 @@ type TargetOverridesDamage struct {
 	MagDefPlus       *int32            `json:"mag_def_plus,omitempty"`
 	ElementalResists []ElementalResist `json:"elemental_resists,omitempty"`
 	Properties       []int32           `json:"properties,omitempty"`
+}
+
+type TargetStatusesDamage struct {
+	SlowHaste	*string		`json:"slow_haste"`
+	Threaten	bool		`json:"threaten"`
+	Zombie		bool		`json:"zombie"`
+	ArmorBreak	bool		`json:"armbor_break"`
+	MentalBreak	bool		`json:"mental_break"`
+	NulBlaze	bool		`json:"nul_blaze"`
+	NulShock	bool		`json:"nul_shock"`
+	NulTide		bool		`json:"nul_tide"`
+	NulFrost	bool		`json:"nul_frost"`
+	Protect		bool		`json:"protect"`
+	Shell		bool		`json:"shell"`
+	Boost		bool		`json:"boost"`
+	Defend		bool		`json:"defend"`
+	Shield		bool		`json:"shield"`
 }
 
 // ======== other ========

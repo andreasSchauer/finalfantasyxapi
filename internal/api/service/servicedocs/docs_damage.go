@@ -285,12 +285,19 @@ func getFieldDocUserDamage() []FieldDoc {
 				Description: "Specify how many stacks of 'focus' were applied to the user. Each stack raises the user's magic stat by 1. This increase can even go beyond the cap of 255.",
 			},
 			{
-				Field:       ts.PfnStatuses,
-				Type:        "array[int (id: statusCondition)]",
-				ChildMinVal: h.GetInt32Ptr(1),
-				ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.StatusConditions))),
-				MaxArrayLen: h.GetIntPtr(len(lookup.L.StatusConditions)),
-				Description: "Specify the statuses the user is bearing. Only statuses that don't immediately wear off (like death or life) can be used. The statuses granted by some auto-abilities will be applied as well. Returns an error, if a status combination is impossible to achieve (like haste + slow, or because of an inherent immunity).",
+				Field:       ts.PfnBerserk,
+				Type:        "bool",
+				Description: "Specify whether the user is under the 'berserk' status. If that is the case, all damage is multiplied by 1.5. This calculator ignores the fact that a user can only used their forced attack when under this status.",
+			},
+			{
+				Field:       ts.PfnPowerBreak,
+				Type:        "bool",
+				Description: "Specify whether the user is under the 'power break' status. If that is the case, all physical damage dealt by the user is halved.",
+			},
+			{
+				Field:       ts.PfnMagicBreak,
+				Type:        "bool",
+				Description: "Specify whether the user is under the 'magic break' status. If that is the case, all magical damage dealt by the user is halved.",
 			},
 		},
 	)
@@ -592,11 +599,9 @@ func getFieldDocTargetDamage() []FieldDoc {
 			},
 			{
 				Field:       ts.PfnStatuses,
-				Type:        "array[int (id: statusCondition)]",
-				ChildMinVal: h.GetInt32Ptr(1),
-				ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.StatusConditions))),
-				MaxArrayLen: h.GetIntPtr(len(lookup.L.StatusConditions)),
-				Description: "Specify the statuses the target is bearing. Only statuses that don't immediately wear off (like death or life) can be used. The statuses granted by some auto-abilities will be applied as well. Returns an error, if a status combination is impossible to achieve (like haste + slow, or because of an inherent immunity).",
+				Type:        "obj (targetStatusesDamage)",
+				Description: "Specify the calculation-relevant statuses the user is bearing.",
+				ChildProps:  getFieldDocTargetStatusesDamage(),
 			},
 		},
 	)
@@ -771,6 +776,82 @@ func getFieldDocTargetOverridesDamage() []FieldDoc {
 			ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.Properties))),
 			MaxArrayLen: h.GetIntPtr(len(lookup.L.Properties)),
 			Description: "Override the target's properties. If you do, the whole array gets replaced with the given one.",
+		},
+	}
+}
+
+func getFieldDocTargetStatusesDamage() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnSlowHaste,
+			Type:        "string (enum: hasteStatus)",
+			EnumValues:  enums.T.HasteStatus.Strings(),
+			Description: "Specify whether the target is under the 'slow' or 'haste' status. If so, this will affect the calculation of all ctb-based damage and delay.",
+		},
+		{
+			Field:       ts.PfnThreaten,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'threaten' status. If so, it will be immune to all kinds of ctb-based damage and delay.",
+		},
+		{
+			Field:       ts.PfnZombie,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'zombie' status. If so, healing actions will deal damage to the target and inflicting 'life' on it will ko it.",
+		},
+		{
+			Field:       ts.PfnArmorBreak,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'armor break' status. If so, the target's defense will be reduced to 1 and its armored property will be nullified.",
+		},
+		{
+			Field:       ts.PfnMentalBreak,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'mental break' status. If so, the target's magic defense will be reduced to 1.",
+		},
+		{
+			Field:       ts.PfnNulBlaze,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'nulblaze' status. If so, it becomes immune to fire-elemental actions.",
+		},
+		{
+			Field:       ts.PfnNulShock,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'nulshock' status. If so, it becomes immune to lightning-elemental actions.",
+		},
+		{
+			Field:       ts.PfnNulTide,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'nultide' status. If so, it becomes immune to water-elemental actions.",
+		},
+		{
+			Field:       ts.PfnNulFrost,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'nulfrost' status. If so, it becomes immune to ice-elemental actions.",
+		},
+		{
+			Field:       ts.PfnProtect,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'protect' status. If so, all physical damage/healing dealt to the target will be halved.",
+		},
+		{
+			Field:       ts.PfnShell,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'shell' status. If so, all magical damage/healing dealt to the target will be halved.",
+		},
+		{
+			Field:       ts.PfnBoost,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'boost' status. If so, all damage dealt to the target will be multiplied by 1.5.",
+		},
+		{
+			Field:       ts.PfnDefend,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'defend' status. If so, all physical damage/healing dealt to the target will be halved.",
+		},
+		{
+			Field:       ts.PfnShield,
+			Type:        "bool",
+			Description: "Specify whether the target is under the 'shield' status. If so, all damage dealt to the target will be divided by 4.",
 		},
 	}
 }

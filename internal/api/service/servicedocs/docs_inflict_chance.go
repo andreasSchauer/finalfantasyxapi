@@ -192,12 +192,14 @@ func getFieldDocTargetOverridesInflictChance() []FieldDoc {
 func getFieldDocInflictedStatus() []FieldDoc {
 	return []FieldDoc{
 		{
-			Field:       ts.PfnStatusConditionID,
-			Type:        "int (id: statusCondition)",
-			Required:    true,
-			MinVal:      h.GetInt32Ptr(1),
-			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.StatusConditions))),
-			Description: "The inflicted status condition.",
+			Field:         ts.PfnStatusConditionID,
+			Type:          "int (id: statusCondition)",
+			Required:      true,
+			ParentIDField: ts.PfnPtr(ts.PfnStatusConditionID),
+			ForbiddenIDs:  []int32{8, 32, 39},
+			MinVal:        h.GetInt32Ptr(1),
+			MaxVal:        h.GetInt32Ptr(int32(len(lookup.L.StatusConditions))),
+			Description:   "The inflicted status condition.",
 		},
 		{
 			Field:       ts.PfnProbability,
@@ -213,12 +215,14 @@ func getFieldDocInflictedStatus() []FieldDoc {
 func getFieldDocStatusResist() []FieldDoc {
 	return []FieldDoc{
 		{
-			Field:       ts.PfnStatusConditionID,
-			Type:        "int (id: statusCondition)",
-			Required:    true,
-			MinVal:      h.GetInt32Ptr(1),
-			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.StatusConditions))),
-			Description: "The resisted status condition.",
+			Field:         ts.PfnStatusConditionID,
+			Type:          "int (id: statusCondition)",
+			Required:      true,
+			ParentIDField: ts.PfnPtr(ts.PfnStatusConditionID),
+			ForbiddenIDs:  []int32{8, 39},
+			MinVal:        h.GetInt32Ptr(1),
+			MaxVal:        h.GetInt32Ptr(int32(len(lookup.L.StatusConditions))),
+			Description:   "The resisted status condition.",
 		},
 		{
 			Field:       ts.PfnResistance,

@@ -262,8 +262,18 @@ func vfUserDamage(v ParamsVerifyer, item servicetypes.UserDamage) (servicetypes.
 	if err != nil {
 		return servicetypes.UserDamage{}, err
 	}
+	
+	item.Berserk, err = v.bool(item.Berserk, ts.PfnBerserk)
+	if err != nil {
+		return servicetypes.UserDamage{}, err
+	}
 
-	item.Statuses, err = v.idArray(item.Statuses, ts.PfnStatuses)
+	item.PowerBreak, err = v.bool(item.PowerBreak, ts.PfnPowerBreak)
+	if err != nil {
+		return servicetypes.UserDamage{}, err
+	}
+
+	item.MagicBreak, err = v.bool(item.MagicBreak, ts.PfnMagicBreak)
 	if err != nil {
 		return servicetypes.UserDamage{}, err
 	}
@@ -539,7 +549,7 @@ func vfTargetDamage(v ParamsVerifyer, item servicetypes.TargetDamage) (servicety
 		return servicetypes.TargetDamage{}, err
 	}
 
-	item.Statuses, err = v.idArray(item.Statuses, ts.PfnStatuses)
+	item.Statuses, err = v.objPtr(item.Statuses, ts.PfnStatuses, vfTargetStatusesDamage)
 	if err != nil {
 		return servicetypes.TargetDamage{}, err
 	}
@@ -692,6 +702,82 @@ func vfTargetOverridesDamage(v ParamsVerifyer, item servicetypes.TargetOverrides
 	item.Properties, err = v.idArray(item.Properties, ts.PfnProperties)
 	if err != nil {
 		return servicetypes.TargetOverridesDamage{}, err
+	}
+
+	return item, nil
+}
+
+func vfTargetStatusesDamage(v ParamsVerifyer, item servicetypes.TargetStatusesDamage) (servicetypes.TargetStatusesDamage, error) {
+	var err error
+
+	item.SlowHaste, err = v.enumPtr(item.SlowHaste, ts.PfnSlowHaste)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+	
+	item.Threaten, err = v.bool(item.Threaten, ts.PfnThreaten)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.Zombie, err = v.bool(item.Zombie, ts.PfnZombie)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.ArmorBreak, err = v.bool(item.ArmorBreak, ts.PfnArmorBreak)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.MentalBreak, err = v.bool(item.MentalBreak, ts.PfnMentalBreak)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.NulBlaze, err = v.bool(item.NulBlaze, ts.PfnNulBlaze)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.NulShock, err = v.bool(item.NulShock, ts.PfnNulShock)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.NulTide, err = v.bool(item.NulTide, ts.PfnNulTide)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.NulFrost, err = v.bool(item.NulFrost, ts.PfnNulFrost)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.Protect, err = v.bool(item.Protect, ts.PfnProtect)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.Shell, err = v.bool(item.Shell, ts.PfnShell)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.Boost, err = v.bool(item.Boost, ts.PfnBoost)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.Defend, err = v.bool(item.Defend, ts.PfnDefend)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
+	}
+
+	item.Shield, err = v.bool(item.Shield, ts.PfnShield)
+	if err != nil {
+		return servicetypes.TargetStatusesDamage{}, err
 	}
 
 	return item, nil

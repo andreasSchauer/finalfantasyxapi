@@ -32,6 +32,7 @@ type FieldDoc struct {
 	MaxVal            *int32              `json:"max_val,omitempty"`
 	MaxArrayLen       *int                `json:"max_array_len,omitempty"`
 	AllowedIDs        []int32             `json:"allowed_ids,omitempty"`
+	ForbiddenIDs      []int32             `json:"forbidden_ids,omitempty"`
 	RequiredForIDs    []int32             `json:"required_for_ids,omitempty"`
 	ParentIDField     *ts.FieldName       `json:"parent_id_field,omitempty"`
 	AllowedIDValPairs []AllowedIDValPairs `json:"allowed_id_val_pairs,omitempty"`

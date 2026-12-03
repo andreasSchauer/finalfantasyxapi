@@ -124,6 +124,27 @@ func (v fieldVerifyer[T]) allowedIDs() error {
 	return nil
 }
 
+func (v fieldVerifyer[T]) forbiddenIDs() error {
+	if !v.valIsPresent || len(v.doc.ForbiddenIDs) == 0 || v.valIsPointer() {
+		return nil
+	}
+
+	if v.doc.ParentIDField == nil {
+		return errs.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("couldn't find parent id field for field '%s'", v.fieldName), nil)
+	}
+
+	id, err := v.getUserInt32(*v.doc.ParentIDField)
+	if errors.Is(err, errs.ErrNoVal) {
+		return nil
+	}
+
+	if slices.Contains(v.doc.ForbiddenIDs, id) {
+		return errs.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("id '%d' is forbidden in field '%s'. the following ids are forbidden: %s", id, v.fieldName, h.FormatIntSlice(v.doc.ForbiddenIDs)), nil)
+	}
+
+	return nil
+}
+
 func (v fieldVerifyer[T]) allowedIDValPairs() error {
 	if !v.valIsPresent || len(v.doc.AllowedIDValPairs) == 0 || v.valIsPointer() {
 		return nil
