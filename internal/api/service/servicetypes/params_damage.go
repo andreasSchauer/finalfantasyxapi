@@ -61,26 +61,33 @@ type UserDamage struct {
 	Aeon        *UserAeonDamage       `json:"aeon,omitempty"`
 	Custom      *UserCustomDamage     `json:"custom,omitempty"`
 	Overrides   *UserOverridesDamage  `json:"overrides,omitempty"`
-	CurrentHP   int32                 `json:"current_hp"`
-	CurrentMP   int32                 `json:"current_mp"`
-	CheerStacks int32                 `json:"cheer_stacks"`
-	FocusStacks int32                 `json:"focus_stacks"`
-	Berserk		bool				  `json:"berserk"`
-	PowerBreak	bool				  `json:"power_break"`
-	MagicBreak	bool				  `json:"magic_break"`
+	UserGlobalsDamage
+}
+
+type UserGlobalsDamage struct {
+	CurrentHP   int32	`json:"current_hp"`
+	CurrentMP   int32	`json:"current_mp"`
+	CheerStacks int32	`json:"cheer_stacks"`
+	FocusStacks int32	`json:"focus_stacks"`
+	Berserk		bool	`json:"berserk"`
+	PowerBreak	bool	`json:"power_break"`
+	MagicBreak	bool	`json:"magic_break"`
 }
 
 type UserCharDamage struct {
-	CharID int32 `json:"char_id"`
+	CharLookupAutoAbilities
 	UserFieldsDamage
+	UserFieldsDamageChar
+}
+
+type UserFieldsDamageChar struct {
 	QuartetOf9    bool    `json:"quartet_of_9"`
 	ClstlWpn      bool    `json:"clstl_wpn"`
 	BombWpn       bool    `json:"bomb_wpn"`
-	AutoAbilities []int32 `json:"auto_abilities"`
 }
 
 type UserAeonDamage struct {
-	AeonID int32 `json:"aeon_id"`
+	AeonLookup
 	UserFieldsDamage
 }
 
@@ -130,6 +137,10 @@ type TargetDamage struct {
 	Aeon        *TargetAeonDamage      `json:"aeon,omitempty"`
 	Custom      *TargetCustomDamage    `json:"custom,omitempty"`
 	Overrides   *TargetOverridesDamage `json:"overrides,omitempty"`
+	TargetGlobalsDamage
+}
+
+type TargetGlobalsDamage struct {
 	CurrentHP   int32                  `json:"current_hp"`
 	CurrentMP   int32                  `json:"current_mp"`
 	CurrentTick *int32                 `json:"current_tick"`
@@ -139,13 +150,12 @@ type TargetDamage struct {
 }
 
 type TargetCharDamage struct {
-	CharID int32 `json:"char_id"`
+	CharLookupAutoAbilities
 	TargetFieldsDamage
-	AutoAbilities []int32 `json:"auto_abilities"`
 }
 
 type TargetAeonDamage struct {
-	AeonID int32 `json:"aeon_id"`
+	AeonLookup
 	TargetFieldsDamage
 }
 
@@ -194,12 +204,13 @@ type TargetStatusesDamage struct {
 	Shield		bool		`json:"shield"`
 }
 
-// ======== other ========
-
 type ElementalResist struct {
 	ElementID int32  `json:"element_id"`
 	Affinity  string `json:"affinity"`
 }
+
+
+// ======== other ========
 
 type StatTable struct {
 	HP           int32

@@ -128,6 +128,14 @@ func getFieldDocYunaStats() []FieldDoc {
 			Description: "Yuna's HP stat.",
 		},
 		{
+			Field:       ts.PfnMP,
+			Type:        "int",
+			DefaultVal:  int32(84),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(9999),
+			Description: "Yuna's MP stat.",
+		},
+		{
 			Field:       ts.PfnStrength,
 			Type:        "int",
 			DefaultVal:  int32(5),
@@ -166,6 +174,14 @@ func getFieldDocYunaStats() []FieldDoc {
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(255),
 			Description: "Yuna's agility stat.",
+		},
+		{
+			Field:       ts.PfnLuck,
+			Type:        "int",
+			DefaultVal:  int32(17),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(255),
+			Description: "Yuna's luck stat.",
 		},
 		{
 			Field:       ts.PfnEvasion,

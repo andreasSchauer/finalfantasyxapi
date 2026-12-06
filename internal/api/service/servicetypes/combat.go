@@ -1,6 +1,9 @@
 package servicetypes
 
+import "github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
+
 /*
+
 - these structs are used by the combat endpoints to pile their parameter data into
 - they format the input into a unified structure
 - each endpoint has their own population functions
@@ -34,16 +37,17 @@ override slices (status resists, inflicted statuses, elemental resists):
 - need to disallow "varies" as elemental affinity
 - an id-slice like properties simply replaces the old slice
 
-
 */
 
+// looked up abilities always populate the entire struct
+
 type CombatAbility struct {
-	Name              string
-	IsItem            bool
-	BasedOnUserAtk    bool
-	Range             int32
-	HitChance         *int32
-	AccModifier       *float64
+	seedtypes.Ability
+	UseWpnProps       bool
+	Range             *int32
+	AccSource		  string
+	HitRate           *int32
+	AccModifier       *float32
 	DamageData        *AbilityDamageData
 	Darkable          bool
 	Reflectable       bool
@@ -62,70 +66,72 @@ type AbilityDamageData struct {
 	Critical        *string
 	CriticalPlusVal *int32
 	IsPiercing      bool
-	BreakDmgLimit   string
+	BreakDmgLimit   *string
 	Element         *string
 }
 
+// looked up monsters, chars, aeons populate as many fields as possible
+
 type CombatUser struct {
-	Name            string
-	Party           BattleParty
-	Distance        int32
-	MaxHP           int32
-	MaxMP           int32
-	CurrentHP       int32
-	CurrentMP       int32
-	Strength        int32
-	Magic           int32
-	Luck            int32
-	Accuracy        int32
-	CheerStacks     int32
-	FocusStacks     int32
-	AimStacks       int32
-	LuckStacks      int32
-	StrengthPlus    int32
-	MagicPlus       int32
-	BreakDmgLimit   bool
-	Alchemy         bool
-	MagicBooster    bool
-	QuartetOf9      bool
-	CriticalPlusVal int32
-	Attack          *CombatUserAttack
-	Properties      []string
-	OnHitStatuses   []RespInflictedStatus
-	OnHitElements   []string
-	Statuses        []string
+	Name            string      // 'custom' for custom builds
+	Party           BattleParty // is this so important?
+	Distance        int32       // HC
+	MaxHP           int32       // D
+	MaxMP           int32       // D
+	CurrentHP       int32       // D
+	CurrentMP       int32       // D
+	Strength        int32       // D
+	Magic           int32       // D
+	Luck            int32       // CC, HC
+	Accuracy        int32       // HC
+	CheerStacks     int32       // D
+	FocusStacks     int32       // D
+	AimStacks       int32       // HC
+	LuckStacks      int32       // CC, HC
+	StrengthPlus    int32       // D
+	MagicPlus       int32       // D
+	BreakDmgLimit   bool        // D
+	Alchemy         bool        // D
+	MagicBooster    bool        // D
+	QuartetOf9      bool        // D
+	CriticalPlusVal int32       // CC
+	Weapon          *CombatUserWpn
+	OnHitStatuses   []RespInflictedStatus // IC
+	OnHitElements   []string              // D
+	Properties      []string              // auto-fill
+	Statuses        []string              // auto-fill
 }
 
-type CombatUserAttack struct {
-	Range          int32
-	DamageConstant int32
-	DamageFormula  string
-	HitChance      *int32
-	AccModifier    *float64
+type CombatUserWpn struct {
+	WpnRange    int32  // HC
+	WpnDmgConst int32  // D
+	WpnFormula  string // D
 }
+
+// looked up monsters, chars, aeons populate as many fields as possible
 
 type CombatTarget struct {
-	Name             string
-	Party            BattleParty
-	Distance         int32
-	MaxHP            int32
-	MaxMP            int32
-	CurrentHP        int32
-	CurrentMP        int32
-	CurrentTick      int32
-	Defense          int32
-	MagicDefense     int32
-	Agility          int32
-	Luck             int32
-	Evasion          int32
-	CheerStacks      int32
-	FocusStacks      int32
-	ReflexStacks     int32
-	JinxStacks       int32
-	DefensePlus      int32
-	MagDefensePlus   int32
-	Properties       []string
-	StatusResists    []RespStatusResist
-	ElementalResists []RespElementalResist
-	Statuses         []string
+	Name             string                // 'custom' for custom builds
+	Party            BattleParty           // is this so important?
+	Distance         int32                 // HC
+	MaxHP            int32                 // D
+	MaxMP            int32                 // D
+	CurrentHP        int32                 // D
+	CurrentMP        int32                 // D
+	CurrentTick      *int32                // D
+	Defense          int32                 // D
+	MagicDefense     int32                 // D
+	Agility          int32                 // D
+	Luck             int32                 // CC, HC
+	Evasion          int32                 // HC
+	CheerStacks      int32                 // D
+	FocusStacks      int32                 // D
+	ReflexStacks     int32                 // HC
+	JinxStacks       int32                 // CC, HC
+	DefensePlus      int32                 // D
+	MagDefensePlus   int32                 // D
+	StatusResists    []RespStatusResist    // IC
+	ElementalResists []RespElementalResist // D
+	Properties       []string              // auto-fill
+	Statuses         []string              // auto-fill
 }

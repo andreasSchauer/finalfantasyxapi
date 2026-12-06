@@ -66,6 +66,8 @@ func GetResources[T seedtypes.LookupableKey, K any](keys []K, lookup map[string]
 	return objects, nil
 }
 
+
+
 func TypedRefsToResources[T seedtypes.LookupableKey](refs []seedtypes.AbilityReference, lookup map[string]T) ([]T, error) {
 	objects := make([]T, len(refs))
 

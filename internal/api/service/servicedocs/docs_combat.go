@@ -101,16 +101,7 @@ func getFieldDocAbilityLookup() []FieldDoc {
 }
 
 func getFieldDocUserChar(fieldsFn func() []FieldDoc) []FieldDoc {
-	docs := []FieldDoc{getFieldDocCharID("user")}
-	if fieldsFn != nil {
-		docs = slices.Concat(docs, fieldsFn())
-	}
-
-	return docs
-}
-
-func getFieldDocUserAeon(fieldsFn func() []FieldDoc) []FieldDoc {
-	docs := []FieldDoc{getFieldDocAeonID("user")}
+	docs := []FieldDoc{getFieldDocCharLookup("user")}
 	if fieldsFn != nil {
 		docs = slices.Concat(docs, fieldsFn())
 	}
@@ -119,7 +110,56 @@ func getFieldDocUserAeon(fieldsFn func() []FieldDoc) []FieldDoc {
 }
 
 func getFieldDocTargetChar(fieldsFn func() []FieldDoc) []FieldDoc {
-	docs := []FieldDoc{getFieldDocCharID("target")}
+	docs := []FieldDoc{getFieldDocCharLookup("target")}
+	if fieldsFn != nil {
+		docs = slices.Concat(docs, fieldsFn())
+	}
+	
+	return docs
+}
+
+func getFieldDocUserCharAutoAbilities(fieldsFn func() []FieldDoc) []FieldDoc {
+	return slices.Concat(
+		getFieldDocUserChar(fieldsFn),
+		[]FieldDoc{
+			getFieldDocCharAutoAbilities(),
+		},
+	)
+}
+
+func getFieldDocTargetCharAutoAbilities(fieldsFn func() []FieldDoc) []FieldDoc {
+	return slices.Concat(
+		getFieldDocTargetChar(fieldsFn),
+		[]FieldDoc{
+			getFieldDocCharAutoAbilities(),
+		},
+	)
+}
+
+func getFieldDocCharLookup(participantType string) FieldDoc {
+	return FieldDoc{
+		Field:       ts.PfnCharID,
+		Type:        "int (id: character)",
+		Required:    true,
+		MinVal:      h.GetInt32Ptr(1),
+		MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Characters))),
+		Description: fmt.Sprintf("To define a %s, you can specify a character ID and look up the corresponding character. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.", participantType),
+	}
+}
+
+func getFieldDocCharAutoAbilities() FieldDoc {
+	return FieldDoc{
+		Field:       ts.PfnAutoAbilities,
+		Type:        "array[int (id: autoAbility)]",
+		ChildMinVal: h.GetInt32Ptr(1),
+		ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.AutoAbilities))),
+		MaxArrayLen: h.GetIntPtr(8),
+		Description: "Specify the character's active auto-abilities.",
+	}
+}
+
+func getFieldDocUserAeon(fieldsFn func() []FieldDoc) []FieldDoc {
+	docs := []FieldDoc{getFieldDocAeonLookup("user")}
 	if fieldsFn != nil {
 		docs = slices.Concat(docs, fieldsFn())
 	}
@@ -128,7 +168,7 @@ func getFieldDocTargetChar(fieldsFn func() []FieldDoc) []FieldDoc {
 }
 
 func getFieldDocTargetAeon(fieldsFn func() []FieldDoc) []FieldDoc {
-	docs := []FieldDoc{getFieldDocAeonID("target")}
+	docs := []FieldDoc{getFieldDocAeonLookup("target")}
 	if fieldsFn != nil {
 		docs = slices.Concat(docs, fieldsFn())
 	}
@@ -136,25 +176,14 @@ func getFieldDocTargetAeon(fieldsFn func() []FieldDoc) []FieldDoc {
 	return docs
 }
 
-func getFieldDocCharID(participantType string) FieldDoc {
+func getFieldDocAeonLookup(participantType string) FieldDoc {
 	return FieldDoc{
-		Field:       ts.PfnCharID,
-		Type:        "int (id: character)",
+		Field:       ts.PfnAeonID,
+		Type:        "int (id: aeon)",
 		Required:    true,
 		MinVal:      h.GetInt32Ptr(1),
-		MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Characters))),
-		Description: fmt.Sprintf("To define a %s, you can specify a character ID and look up the corresponding character. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.", participantType),
-	}
-}
-
-func getFieldDocAeonID(participantType string) FieldDoc {
-	return FieldDoc{
-		Field:       ts.PfnCharID,
-		Type:        "int (id: character)",
-		Required:    true,
-		MinVal:      h.GetInt32Ptr(1),
-		MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Characters))),
-		Description: fmt.Sprintf("To define a %s, you can specify a character ID and look up the corresponding character. Its calculation-relevant values will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.", participantType),
+		MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Aeons))),
+		Description: fmt.Sprintf("To define a %s, you can specify an aeon ID and look up the corresponding aeon. Its calculation-relevant values and auto-abilities will be applied automatically. These values can be overridden however, through the use of the 'overrides' field.", participantType),
 	}
 }
 

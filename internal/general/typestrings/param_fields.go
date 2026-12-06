@@ -81,6 +81,7 @@ const (
 	PfnMons              FieldName = "mons"
 	PfnMonsterID         FieldName = "monster_id"
 	PfnMonster           FieldName = "monster"
+	PfnMP                FieldName = "mp"
 	PfnMPDamage          FieldName = "mp_damage"
 	PfnName              FieldName = "name"
 	PfnODTimeLeft        FieldName = "od_time_left"

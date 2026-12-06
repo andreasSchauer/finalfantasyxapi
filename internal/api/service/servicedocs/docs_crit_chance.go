@@ -59,7 +59,8 @@ func getFieldDocAbilityOverridesCritChance() []FieldDoc {
 		{
 			Field:       ts.PfnCritical,
 			Type:        "string (enum: criticalType)",
-			EnumValues:  enums.T.CriticalType.Strings(),
+			NoneEnum:    true,
+			EnumValues:  enums.T.CriticalType.StringsNone(),
 			Description: "Override the critical-type of the ability.",
 		},
 		{
@@ -83,25 +84,29 @@ func getFieldDocUserCritChance() []FieldDoc {
 			endpoint:  "CritChance",
 			monLookup: "monsterLookup",
 		}),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnCriticalPlusVal,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(100),
-				Description: "Specify the user's own critical+ value. This value will be used when an ability's crit-chance relies on the user rather than the ability itself ('crit-equip'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%. For characters, both used equipment pieces have a critical+ value. In most cases, this will be 3 for each, so most of the time, a character will have a critical+ value of 6. Some post-game monsters/bosses also drop equipment with +6, celestial weapons also have +6, and Penance drops equipment with +10, so the maximum for a character is +16. Note: I've been unable to find out the innate critical+ values of monsters or aeon's equipment so far, so use this value with caution when calculating crits for monsters and aeons. But in general, there's only a handful of abilities that make use of a monster's critical+ value. Most of the time, enemy abilities rely on the ability's critical+ value.",
-			},
-			{
-				Field:       ts.PfnLuckStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'luck' were applied to the user. Each stack raises the chance of a crit landing by 1%.",
-			},
-		},
+		getFieldDocUserGlobalsCritChance(),
 	)
+}
+
+func getFieldDocUserGlobalsCritChance() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnCriticalPlusVal,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(100),
+			Description: "Specify the user's own critical+ value. This value will be used when an ability's crit-chance relies on the user rather than the ability itself ('crit-equip'). The critical+ value will be added to the crit-chance, so a critical+ value of 6 will increase the chance by 6%. For characters, both used equipment pieces have a critical+ value. In most cases, this will be 3 for each, so most of the time, a character will have a critical+ value of 6. Some post-game monsters/bosses also drop equipment with +6, celestial weapons also have +6, and Penance drops equipment with +10, so the maximum for a character is +16. Note: I've been unable to find out the innate critical+ values of monsters or aeon's equipment so far, so use this value with caution when calculating crits for monsters and aeons. But in general, there's only a handful of abilities that make use of a monster's critical+ value. Most of the time, enemy abilities rely on the ability's critical+ value.",
+		},
+		{
+			Field:       ts.PfnLuckStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'luck' were applied to the user. Each stack raises the chance of a crit landing by 1%.",
+		},
+	}
 }
 
 func getFieldDocUserCharCritChance() []FieldDoc {
@@ -152,17 +157,21 @@ func getFieldDocTargetCritChance() []FieldDoc {
 			endpoint:  "CritChance",
 			monLookup: "monsterLookup",
 		}),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnJinxStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'jinx' were applied to the target. Each stack raises the chance of a crit landing by 1%.",
-			},
-		},
+		getFieldDocTargetGlobalsCritChance(),
 	)
+}
+
+func getFieldDocTargetGlobalsCritChance() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnJinxStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'jinx' were applied to the target. Each stack raises the chance of a crit landing by 1%.",
+		},
+	}
 }
 
 func getFieldDocTargetCharCritChance() []FieldDoc {

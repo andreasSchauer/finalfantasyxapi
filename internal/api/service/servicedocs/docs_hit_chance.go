@@ -153,30 +153,34 @@ func getFieldDocUserHitChance() []FieldDoc {
 			endpoint:  "HitChance",
 			monLookup: "monsterLookupDynStats",
 		}),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnAimStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'aim' were applied to the user. Each stack increases the final hit rate after the initial accuracy calculation by 10%. So if there is an initial 55% chance of hitting the attack, with 2 stacks of 'aim', this chance increases to 75%.",
-			},
-			{
-				Field:       ts.PfnLuckStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'luck' were applied to the user. Each stack raises the final hit rate after the initial accuracy calculation by 1%. So if there is an initial 75% chance of hitting the attack, with 5 stacks of 'luck', this chance increases to 80%.",
-			},
-			{
-				Field:       ts.PfnDarkness,
-				Type:        "bool",
-				Description: "Specify whether the user has the darkness status. If the user suffers from darkness, their accuracy% (the value you get after the initial accuracy calculation) will be divided by 10.",
-			},
-		},
+		getFieldDocUserGlobalsHitChance(),
 	)
+}
+
+func getFieldDocUserGlobalsHitChance() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnAimStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'aim' were applied to the user. Each stack increases the final hit rate after the initial accuracy calculation by 10%. So if there is an initial 55% chance of hitting the attack, with 2 stacks of 'aim', this chance increases to 75%.",
+		},
+		{
+			Field:       ts.PfnLuckStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'luck' were applied to the user. Each stack raises the final hit rate after the initial accuracy calculation by 1%. So if there is an initial 75% chance of hitting the attack, with 5 stacks of 'luck', this chance increases to 80%.",
+		},
+		{
+			Field:       ts.PfnDarkness,
+			Type:        "bool",
+			Description: "Specify whether the user has the darkness status. If the user suffers from darkness, their accuracy% (the value you get after the initial accuracy calculation) will be divided by 10.",
+		},
+	}
 }
 
 func getFieldDocUserCharHitChance() []FieldDoc {
@@ -273,35 +277,39 @@ func getFieldDocTargetHitChance() []FieldDoc {
 			endpoint:  "HitChance",
 			monLookup: "monsterLookupDynStats",
 		}),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnReflexStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'reflex' were applied to the target. Each stack increases the final evasion rate after the initial accuracy calculation by 10%. So if there is an initial 75% chance of being hit, with 2 stacks of 'reflex', this chance drops down to 55%.",
-			},
-			{
-				Field:       ts.PfnJinxStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'jinx' were applied to the target. Each stack lowers the final evasion rate after the initial accuracy calculation by 1%. So if there is an initial 75% chance of being hit, with 5 stacks of 'jinx', this chance increases to 80%.",
-			},
-			{
-				Field:       ts.PfnReflect,
-				Type:        "bool",
-				Description: "Specify whether the target has the reflect status. If it does, abilities that are reflectable won't hit the target.",
-			},
-			{
-				Field:       ts.PfnSleep,
-				Type:        "bool",
-				Description: "Specify whether the target has the sleep status. If it does, the ability will always connect with the target.",
-			},
-		},
+		getFieldDocTargetGlobalsHitChance(),
 	)
+}
+
+func getFieldDocTargetGlobalsHitChance() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnReflexStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'reflex' were applied to the target. Each stack increases the final evasion rate after the initial accuracy calculation by 10%. So if there is an initial 75% chance of being hit, with 2 stacks of 'reflex', this chance drops down to 55%.",
+		},
+		{
+			Field:       ts.PfnJinxStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'jinx' were applied to the target. Each stack lowers the final evasion rate after the initial accuracy calculation by 1%. So if there is an initial 75% chance of being hit, with 5 stacks of 'jinx', this chance increases to 80%.",
+		},
+		{
+			Field:       ts.PfnReflect,
+			Type:        "bool",
+			Description: "Specify whether the target has the reflect status. If it does, abilities that are reflectable won't hit the target.",
+		},
+		{
+			Field:       ts.PfnSleep,
+			Type:        "bool",
+			Description: "Specify whether the target has the sleep status. If it does, the ability will always connect with the target.",
+		},
+	}
 }
 
 func getFieldDocTargetCharHitChance() []FieldDoc {

@@ -173,40 +173,11 @@ func getMonsterAgilityParams(r *http.Request, mon *apitypes.Monster) error {
 		return nil
 	}
 
-	tickspeed := agilityTier.TickSpeed
-
-	if appliedStateHaste(mon) {
-		tickspeed /= 2
-	}
-
-	agilityParams := apitypes.AgilityParams{
-		AgilityTier: handlerinput.IDToUnnamedAPIResource(apilookups.E.AgilityTiers, agilityTier.ID),
-		TickSpeed:   tickspeed,
-		MinICV:      agilityTier.MonsterMinICV,
-		MaxICV:      agilityTier.MonsterMaxICV,
-	}
-
-	fs := handlerinput.NameToNamedAPIResource(apilookups.E.AutoAbilities, "first strike", nil)
-	if apiresource.ResourcesContain(mon.AutoAbilities, fs) {
-		agilityParams.MinICV, agilityParams.MaxICV = th.GetEqualICVs(-1)
-	}
-
-	mon.AgilityParameters = &agilityParams
+	th.CalcMonAgilityParams(mon, agilityTier)
 
 	return nil
 }
 
-func appliedStateHaste(mon *apitypes.Monster) bool {
-	if mon.AppliedState == nil {
-		return false
-	}
-
-	if mon.AppliedState.AppliedStatus == nil {
-		return false
-	}
-
-	return mon.AppliedState.AppliedStatus.StatusCondition.NameIs("haste", nil)
-}
 
 // HP x10 = 25%, HP x15 = 50%, HP x20 = 75%, HP x25 = 100%
 func getMonsterBribeChances(mon *apitypes.Monster) {

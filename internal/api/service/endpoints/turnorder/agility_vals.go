@@ -5,12 +5,12 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/database"
 	h "github.com/andreasSchauer/finalfantasyxapi/internal/general/helpers"
-	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
+	sh "github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicehelpers"
 )
 
 func getAglValsChar(participant *servicetypes.Participant, params *servicetypes.TurnOrderParams) {
-	agilityTier := getTierByAgility(participant.Agility)
+	agilityTier := sh.GetTierByAgility(participant.Agility)
 	participant.AgilityVals = servicetypes.AgilityVals{
 		TickSpeed: agilityTier.TickSpeed,
 		MaxICV:    h.CopyPtr(agilityTier.CharacterMaxICV),
@@ -27,7 +27,7 @@ func getAglValsChar(participant *servicetypes.Participant, params *servicetypes.
 }
 
 func getAglValsMon(participant *servicetypes.Participant, params *servicetypes.TurnOrderParams, monFirstTurnTier *seedtypes.AgilityTier) {
-	agilityTier := getTierByAgility(participant.Agility)
+	agilityTier := sh.GetTierByAgility(participant.Agility)
 	participant.AgilityVals = servicetypes.AgilityVals{
 		TickSpeed: agilityTier.TickSpeed,
 		MinICV:    h.CopyPtr(agilityTier.MonsterMinICV),
@@ -132,26 +132,3 @@ func calcICVsStartFavorable(aglVals *servicetypes.AgilityVals, status *string) {
 	*aglVals.MaxICV /= 2
 }
 
-func getTierByAgility(agility int32) seedtypes.AgilityTier {
-	tiers := getAllAgilityTiers()
-	var agilityTier seedtypes.AgilityTier
-
-	for _, tier := range tiers {
-		if agility >= tier.MinAgility && agility <= tier.MaxAgility {
-			agilityTier = tier
-			break
-		}
-	}
-
-	return agilityTier
-}
-
-func getAllAgilityTiers() []seedtypes.AgilityTier {
-	tiers := make([]seedtypes.AgilityTier, len(lookup.L.AgilityTiersID))
-
-	for _, tier := range lookup.L.AgilityTiersID {
-		tiers = append(tiers, tier)
-	}
-
-	return tiers
-}

@@ -193,7 +193,8 @@ func getFieldDocAbilityOverridesDamage() []FieldDoc {
 		{
 			Field:       ts.PfnBreakDmgLimit,
 			Type:        "string (enum: breakDmgLimitType)",
-			EnumValues:  enums.T.BreakDmgLimitType.Strings(),
+			NoneEnum:    true,
+			EnumValues:  enums.T.BreakDmgLimitType.StringsNone(),
 			Description: "Override whether the ability can break the damage limit.",
 		},
 		{
@@ -251,87 +252,87 @@ func getFieldDocUserDamage() []FieldDoc {
 			endpoint:  "Damage",
 			monLookup: "monsterLookupDynFull",
 		}),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnCurrentHP,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(1000000000),
-				Description: "Specify the user's current HP. If this field is left out, or the given value is 0, it is assumed that the user has full HP.",
-			},
-			{
-				Field:       ts.PfnCurrentMP,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(1000000000),
-				Description: "Specify the user's current MP. If this field is left out, or the given value is 0, it is assumed that the target has user MP.",
-			},
-			{
-				Field:       ts.PfnCheerStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'cheer' were applied to the user. Each stack raises the user's strength stat by 1. This increase can even go beyond the cap of 255.",
-			},
-			{
-				Field:       ts.PfnFocusStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'focus' were applied to the user. Each stack raises the user's magic stat by 1. This increase can even go beyond the cap of 255.",
-			},
-			{
-				Field:       ts.PfnBerserk,
-				Type:        "bool",
-				Description: "Specify whether the user is under the 'berserk' status. If that is the case, all damage is multiplied by 1.5. This calculator ignores the fact that a user can only used their forced attack when under this status.",
-			},
-			{
-				Field:       ts.PfnPowerBreak,
-				Type:        "bool",
-				Description: "Specify whether the user is under the 'power break' status. If that is the case, all physical damage dealt by the user is halved.",
-			},
-			{
-				Field:       ts.PfnMagicBreak,
-				Type:        "bool",
-				Description: "Specify whether the user is under the 'magic break' status. If that is the case, all magical damage dealt by the user is halved.",
-			},
-		},
+		getFieldDocUserGlobalsDamage(),
 	)
+}
+
+func getFieldDocUserGlobalsDamage() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnCurrentHP,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(1000000000),
+			Description: "Specify the user's current HP. If this field is left out, or the given value is 0, it is assumed that the user has full HP.",
+		},
+		{
+			Field:       ts.PfnCurrentMP,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(1000000000),
+			Description: "Specify the user's current MP. If this field is left out, or the given value is 0, it is assumed that the target has user MP.",
+		},
+		{
+			Field:       ts.PfnCheerStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'cheer' were applied to the user. Each stack raises the user's strength stat by 1. This increase can even go beyond the cap of 255.",
+		},
+		{
+			Field:       ts.PfnFocusStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'focus' were applied to the user. Each stack raises the user's magic stat by 1. This increase can even go beyond the cap of 255.",
+		},
+		{
+			Field:       ts.PfnBerserk,
+			Type:        "bool",
+			Description: "Specify whether the user is under the 'berserk' status. If that is the case, all damage is multiplied by 1.5. This calculator ignores the fact that a user can only used their forced attack when under this status.",
+		},
+		{
+			Field:       ts.PfnPowerBreak,
+			Type:        "bool",
+			Description: "Specify whether the user is under the 'power break' status. If that is the case, all physical damage dealt by the user is halved.",
+		},
+		{
+			Field:       ts.PfnMagicBreak,
+			Type:        "bool",
+			Description: "Specify whether the user is under the 'magic break' status. If that is the case, all magical damage dealt by the user is halved.",
+		},
+	}
 }
 
 func getFieldDocUserCharDamage() []FieldDoc {
 	return slices.Concat(
-		getFieldDocUserChar(getFieldDocUserFieldsDamage),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnQuartetOf9,
-				Type:        "bool",
-				Description: "Specify whether the character has 'quartet of 9', where the minimum damage they can deal is 9999.",
-			},
-			{
-				Field:       ts.PfnClstlWpn,
-				Type:        "bool",
-				Description: "Specify whether the character's weapon is their celestial weapon. In that case, the character's celestial formula will be used for weapon-based attacks, instead of the standard str vs. def formula.",
-			},
-			{
-				Field:       ts.PfnBombWpn,
-				Type:        "bool",
-				Description: "Specify whether the character's weapon was dropped by a bomb. These weapons have an inherent damage constant of 18 instead of 16 and will thus replace the damage constant of weapon-based attacks with this value.",
-			},
-			{
-				Field:       ts.PfnAutoAbilities,
-				Type:        "array[int (id: autoAbility)]",
-				ChildMinVal: h.GetInt32Ptr(1),
-				ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.AutoAbilities))),
-				MaxArrayLen: h.GetIntPtr(8),
-				Description: "Specify the character's active auto-abilities.",
-			},
-		},
+		getFieldDocUserCharAutoAbilities(getFieldDocUserFieldsDamage),
+		getFieldDocUserFieldsDamageChar(),
 	)
+}
+
+func getFieldDocUserFieldsDamageChar() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnQuartetOf9,
+			Type:        "bool",
+			Description: "Specify whether the character has 'quartet of 9', where the minimum damage they can deal is 9999.",
+		},
+		{
+			Field:       ts.PfnClstlWpn,
+			Type:        "bool",
+			Description: "Specify whether the character's weapon is their celestial weapon. In that case, the character's celestial formula will be used for weapon-based attacks, instead of the standard str vs. def formula.",
+		},
+		{
+			Field:       ts.PfnBombWpn,
+			Type:        "bool",
+			Description: "Specify whether the character's weapon was dropped by a bomb. These weapons have an inherent damage constant of 18 instead of 16 and will thus replace the damage constant of weapon-based attacks with this value.",
+		},
+	}
 }
 
 func getFieldDocUserAeonDamage() []FieldDoc {
@@ -557,70 +558,62 @@ func getFieldDocTargetDamage() []FieldDoc {
 			endpoint:  "Damage",
 			monLookup: "monsterLookupDynFull",
 		}),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnCurrentHP,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(1000000000),
-				Description: "Specify the target's current HP. If this field is left out, or the given value is 0, it is assumed that the target has full HP.",
-			},
-			{
-				Field:       ts.PfnCurrentMP,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(1000000000),
-				Description: "Specify the target's current MP. If this field is left out, or the given value is 0, it is assumed that the target has full MP.",
-			},
-			{
-				Field:       ts.PfnCurrentTick,
-				Type:        "int",
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(255),
-				Description: "Specify the amount of ticks until the target's next turn. If this field is populated and the given ability deals ctb damage, the calculator will determine the severity of the delay in ticks.",
-			},
-			{
-				Field:       ts.PfnCheerStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'cheer' were applied to the target. Each stack reduces physical damage that doesn't ignore the target's defense by 1/15.",
-			},
-			{
-				Field:       ts.PfnFocusStacks,
-				Type:        "int",
-				DefaultVal:  int32(0),
-				MinVal:      h.GetInt32Ptr(0),
-				MaxVal:      h.GetInt32Ptr(5),
-				Description: "Specify how many stacks of 'focus' were applied to the target. Each stack reduces magical damage that doesn't ignore the target's defense by 1/15.",
-			},
-			{
-				Field:       ts.PfnStatuses,
-				Type:        "obj (targetStatusesDamage)",
-				Description: "Specify the calculation-relevant statuses the user is bearing.",
-				ChildProps:  getFieldDocTargetStatusesDamage(),
-			},
-		},
+		getFieldDocTargetGlobalsDamage(),
 	)
 }
 
-func getFieldDocTargetCharDamage() []FieldDoc {
-	return slices.Concat(
-		getFieldDocTargetChar(nil),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnAutoAbilities,
-				Type:        "array[int (id: autoAbility)]",
-				ChildMinVal: h.GetInt32Ptr(1),
-				ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.AutoAbilities))),
-				MaxArrayLen: h.GetIntPtr(8),
-				Description: "Specify the character's active auto-abilities.",
-			},
+func getFieldDocTargetGlobalsDamage() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnCurrentHP,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(1000000000),
+			Description: "Specify the target's current HP. If this field is left out, or the given value is 0, it is assumed that the target has full HP.",
 		},
-	)
+		{
+			Field:       ts.PfnCurrentMP,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(1000000000),
+			Description: "Specify the target's current MP. If this field is left out, or the given value is 0, it is assumed that the target has full MP.",
+		},
+		{
+			Field:       ts.PfnCurrentTick,
+			Type:        "int",
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(255),
+			Description: "Specify the amount of ticks until the target's next turn. If this field is populated and the given ability deals ctb damage, the calculator will determine the severity of the delay in ticks.",
+		},
+		{
+			Field:       ts.PfnCheerStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'cheer' were applied to the target. Each stack reduces physical damage that doesn't ignore the target's defense by 1/15.",
+		},
+		{
+			Field:       ts.PfnFocusStacks,
+			Type:        "int",
+			DefaultVal:  int32(0),
+			MinVal:      h.GetInt32Ptr(0),
+			MaxVal:      h.GetInt32Ptr(5),
+			Description: "Specify how many stacks of 'focus' were applied to the target. Each stack reduces magical damage that doesn't ignore the target's defense by 1/15.",
+		},
+		{
+			Field:       ts.PfnStatuses,
+			Type:        "obj (targetStatusesDamage)",
+			Description: "Specify the calculation-relevant statuses the user is bearing.",
+			ChildProps:  getFieldDocTargetStatusesDamage(),
+		},
+	}
+}
+
+func getFieldDocTargetCharDamage() []FieldDoc {
+	return getFieldDocTargetCharAutoAbilities(getFieldDocTargetFieldsDamage)
 }
 
 func getFieldDocTargetAeonDamage() []FieldDoc {

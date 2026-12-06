@@ -16,12 +16,12 @@ type AbilityInflictChance struct {
 }
 
 type AbilityCustomInflictChance struct {
-	BasedOnUserAtk 	  bool 				`json:"based_on_user_atk"`
+	UseWpnProps 	  bool 				`json:"use_wpn_props"`
 	InflictedStatuses []InflictedStatus `json:"inflicted_statuses"`
 }
 
 type AbilityOverridesInflictChance struct {
-	BasedOnUserAtk 	  *bool 			`json:"based_on_user_atk,omitempty"`
+	UseWpnProps 	  *bool 			`json:"use_wpn_props,omitempty"`
 	InflictedStatuses []InflictedStatus `json:"inflicted_statuses,omitempty"`
 }
 
@@ -36,12 +36,11 @@ type UserInflictChance struct {
 }
 
 type UserCharInflictChance struct {
-	CharID        int32   `json:"char_id"`
-	AutoAbilities []int32 `json:"auto_abilities"`
+	CharLookupAutoAbilities
 }
 
 type UserAeonInflictChance struct {
-	AeonID int32 `json:"aeon_id"`
+	AeonLookup
 }
 
 type UserCustomInflictChance struct {
@@ -60,16 +59,19 @@ type TargetInflictChance struct {
 	Aeon      *TargetAeonInflictChance      `json:"aeon,omitempty"`
 	Custom    *TargetCustomInflictChance    `json:"custom,omitempty"`
 	Overrides *TargetOverridesInflictChance `json:"overrides,omitempty"`
-	Threaten  bool							`json:"threaten"` 
+	TargetGlobalsInflictChance
+}
+
+type TargetGlobalsInflictChance struct {
+	Threaten  bool	`json:"threaten"` 
 }
 
 type TargetCharInflictChance struct {
-	CharID        int32   `json:"char_id"`
-	AutoAbilities []int32 `json:"auto_abilities"`
+	CharLookupAutoAbilities
 }
 
 type TargetAeonInflictChance struct {
-	AeonID int32 `json:"aeon_id"`
+	AeonLookup
 }
 
 type TargetCustomInflictChance struct {

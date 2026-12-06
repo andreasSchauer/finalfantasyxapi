@@ -33,17 +33,21 @@ type UserCritChance struct {
 	Aeon            *UserAeonCritChance      `json:"aeon,omitempty"`
 	Custom          *UserCustomCritChance    `json:"custom,omitempty"`
 	Overrides       *UserOverridesCritChance `json:"overrides,omitempty"`
-	CriticalPlusVal int32                    `json:"critical_plus_val"`
-	LuckStacks      int32                    `json:"luck_stacks"`
+	UserGlobalsCritChance
+}
+
+type UserGlobalsCritChance struct {
+	CriticalPlusVal int32	`json:"critical_plus_val"`
+	LuckStacks      int32	`json:"luck_stacks"`
 }
 
 type UserCharCritChance struct {
-	CharID int32 `json:"char_id"`
+	CharLookup
 	UserFieldsCritChance
 }
 
 type UserAeonCritChance struct {
-	AeonID int32 `json:"aeon_id"`
+	AeonLookup
 	UserFieldsCritChance
 }
 
@@ -67,16 +71,20 @@ type TargetCritChance struct {
 	Aeon       *TargetAeonCritChance      `json:"aeon,omitempty"`
 	Custom     *TargetCustomCritChance    `json:"custom,omitempty"`
 	Overrides  *TargetOverridesCritChance `json:"overrides,omitempty"`
+	TargetGlobalsCritChance
+}
+
+type TargetGlobalsCritChance struct {
 	JinxStacks int32                      `json:"jinx_stacks"`
 }
 
 type TargetCharCritChance struct {
-	CharID int32 `json:"char_id"`
+	CharLookup
 	TargetFieldsCritChance
 }
 
 type TargetAeonCritChance struct {
-	AeonID int32 `json:"aeon_id"`
+	AeonLookup
 	TargetFieldsCritChance
 }
 

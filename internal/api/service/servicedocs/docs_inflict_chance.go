@@ -81,19 +81,7 @@ func getFieldDocUserInflictChance() []FieldDoc {
 }
 
 func getFieldDocUserCharInflictChance() []FieldDoc {
-	return slices.Concat(
-		getFieldDocUserChar(nil),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnAutoAbilities,
-				Type:        "array[int (id: autoAbility)]",
-				ChildMinVal: h.GetInt32Ptr(1),
-				ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.AutoAbilities))),
-				MaxArrayLen: h.GetIntPtr(8),
-				Description: "Specify the character's active auto-abilities.",
-			},
-		},
-	)
+	return getFieldDocUserCharAutoAbilities(nil)
 }
 
 func getFieldDocUserAeonInflictChance() []FieldDoc {
@@ -135,30 +123,22 @@ func getFieldDocTargetInflictChance() []FieldDoc {
 			endpoint:  "InflictChance",
 			monLookup: "monsterLookup",
 		}),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnThreaten,
-				Type:        "bool",
-				Description: "Specify, whether the target is threatening or threatened. During that timeframe (until the user's next turn), it is impossible to inflict haste, slow, or another threaten on either unit. They also both become delayproof.",
-			},
-		},
+		getFieldDocTargetGlobalsInflictChance(),
 	)
 }
 
-func getFieldDocTargetCharInflictChance() []FieldDoc {
-	return slices.Concat(
-		getFieldDocTargetChar(nil),
-		[]FieldDoc{
-			{
-				Field:       ts.PfnAutoAbilities,
-				Type:        "array[int (id: autoAbility)]",
-				ChildMinVal: h.GetInt32Ptr(1),
-				ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.AutoAbilities))),
-				MaxArrayLen: h.GetIntPtr(8),
-				Description: "Specify the character's active auto-abilities.",
-			},
+func getFieldDocTargetGlobalsInflictChance() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field:       ts.PfnThreaten,
+			Type:        "bool",
+			Description: "Specify, whether the target is threatening or threatened. During that timeframe (until the user's next turn), it is impossible to inflict haste, slow, or another threaten on either unit. They also both become delayproof.",
 		},
-	)
+	}
+}
+
+func getFieldDocTargetCharInflictChance() []FieldDoc {
+	return getFieldDocTargetCharAutoAbilities(nil)
 }
 
 func getFieldDocTargetAeonInflictChance() []FieldDoc {

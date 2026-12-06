@@ -82,22 +82,22 @@ func vfMonsterLookupDynFull(v ParamsVerifyer, item servicetypes.MonsterLookupDyn
 func vfKimahriStats(v ParamsVerifyer, item servicetypes.KimahriStats) (servicetypes.KimahriStats, error) {
 	var err error
 
-	item.HP, err = v.intPtr(item.HP, ts.PfnHP)
+	item.HP, err = v.int(item.HP, ts.PfnHP)
 	if err != nil {
 		return servicetypes.KimahriStats{}, err
 	}
 
-	item.Strength, err = v.intPtr(item.Strength, ts.PfnStrength)
+	item.Strength, err = v.int(item.Strength, ts.PfnStrength)
 	if err != nil {
 		return servicetypes.KimahriStats{}, err
 	}
 
-	item.Magic, err = v.intPtr(item.Magic, ts.PfnMagic)
+	item.Magic, err = v.int(item.Magic, ts.PfnMagic)
 	if err != nil {
 		return servicetypes.KimahriStats{}, err
 	}
 
-	item.Agility, err = v.intPtr(item.Agility, ts.PfnAgility)
+	item.Agility, err = v.int(item.Agility, ts.PfnAgility)
 	if err != nil {
 		return servicetypes.KimahriStats{}, err
 	}
@@ -108,42 +108,52 @@ func vfKimahriStats(v ParamsVerifyer, item servicetypes.KimahriStats) (servicety
 func vfYunaStats(v ParamsVerifyer, item servicetypes.YunaStats) (servicetypes.YunaStats, error) {
 	var err error
 
-	item.HP, err = v.intPtr(item.HP, ts.PfnHP)
+	item.HP, err = v.int(item.HP, ts.PfnHP)
 	if err != nil {
 		return servicetypes.YunaStats{}, err
 	}
 
-	item.Strength, err = v.intPtr(item.Strength, ts.PfnStrength)
+	item.MP, err = v.int(item.MP, ts.PfnMP)
 	if err != nil {
 		return servicetypes.YunaStats{}, err
 	}
 
-	item.Defense, err = v.intPtr(item.Defense, ts.PfnDefense)
+	item.Strength, err = v.int(item.Strength, ts.PfnStrength)
 	if err != nil {
 		return servicetypes.YunaStats{}, err
 	}
 
-	item.Magic, err = v.intPtr(item.Magic, ts.PfnMagic)
+	item.Defense, err = v.int(item.Defense, ts.PfnDefense)
 	if err != nil {
 		return servicetypes.YunaStats{}, err
 	}
 
-	item.MagicDefense, err = v.intPtr(item.MagicDefense, ts.PfnMagicDefense)
+	item.Magic, err = v.int(item.Magic, ts.PfnMagic)
 	if err != nil {
 		return servicetypes.YunaStats{}, err
 	}
 
-	item.Agility, err = v.intPtr(item.Agility, ts.PfnAgility)
+	item.MagicDefense, err = v.int(item.MagicDefense, ts.PfnMagicDefense)
 	if err != nil {
 		return servicetypes.YunaStats{}, err
 	}
 
-	item.Evasion, err = v.intPtr(item.Evasion, ts.PfnEvasion)
+	item.Agility, err = v.int(item.Agility, ts.PfnAgility)
 	if err != nil {
 		return servicetypes.YunaStats{}, err
 	}
 
-	item.Accuracy, err = v.intPtr(item.Accuracy, ts.PfnAccuracy)
+	item.Luck, err = v.int(item.Luck, ts.PfnLuck)
+	if err != nil {
+		return servicetypes.YunaStats{}, err
+	}
+
+	item.Evasion, err = v.int(item.Evasion, ts.PfnEvasion)
+	if err != nil {
+		return servicetypes.YunaStats{}, err
+	}
+
+	item.Accuracy, err = v.int(item.Accuracy, ts.PfnAccuracy)
 	if err != nil {
 		return servicetypes.YunaStats{}, err
 	}

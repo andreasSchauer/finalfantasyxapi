@@ -44,18 +44,22 @@ type UserHitChance struct {
 	Aeon       *UserAeonHitChance      `json:"aeon,omitempty"`
 	Custom     *UserCustomHitChance    `json:"custom,omitempty"`
 	Overrides  *UserOverridesHitChance `json:"overrides,omitempty"`
+	UserGlobalsHitChance
+}
+
+type UserGlobalsHitChance struct {
 	AimStacks  int32                   `json:"aim_stacks"`
 	LuckStacks int32                   `json:"luck_stacks"`
 	Darkness   bool                    `json:"darkness"`
 }
 
 type UserCharHitChance struct {
-	CharID int32 `json:"char_id"`
+	CharLookup
 	UserFieldsHitChance
 }
 
 type UserAeonHitChance struct {
-	AeonID int32 `json:"aeon_id"`
+	AeonLookup
 	UserFieldsHitChance
 }
 
@@ -85,6 +89,10 @@ type TargetHitChance struct {
 	Aeon            *TargetAeonHitChance      `json:"aeon,omitempty"`
 	Custom          *TargetCustomHitChance    `json:"custom,omitempty"`
 	Overrides       *TargetOverridesHitChance `json:"overrides,omitempty"`
+	TargetGlobalsHitChance
+}
+
+type TargetGlobalsHitChance struct {
 	ReflexStacks    int32                     `json:"reflex_stacks"`
 	JinxStacks      int32                     `json:"jinx_stacks"`
 	Reflect         bool                      `json:"reflect"`
@@ -92,12 +100,12 @@ type TargetHitChance struct {
 }
 
 type TargetCharHitChance struct {
-	CharID int32 `json:"char_id"`
+	CharLookup
 	TargetFieldsHitChance
 }
 
 type TargetAeonHitChance struct {
-	AeonID int32 `json:"aeon_id"`
+	AeonLookup
 	TargetFieldsHitChance
 }
 
