@@ -15,6 +15,18 @@ type AbilityCritChance struct {
 	Overrides *AbilityOverridesCritChance `json:"overrides,omitempty"`
 }
 
+func (a AbilityCritChance) GetLookup() *AbilityLookup {
+	return a.Lookup
+}
+
+func (a AbilityCritChance) GetCustom() *AbilityCustomCritChance {
+	return a.Custom
+}
+
+func (a AbilityCritChance) GetOverrides() *AbilityOverridesCritChance {
+	return a.Overrides
+}
+
 type AbilityCustomCritChance struct {
 	Critical        string `json:"critical"`
 	CriticalPlusVal int32  `json:"critical_plus_val"`

@@ -16,6 +16,18 @@ type AbilityHitChance struct {
 	Overrides *AbilityOverridesHitChance `json:"overrides,omitempty"`
 }
 
+func (a AbilityHitChance) GetLookup() *AbilityLookup {
+	return a.Lookup
+}
+
+func (a AbilityHitChance) GetCustom() *AbilityCustomHitChance {
+	return a.Custom
+}
+
+func (a AbilityHitChance) GetOverrides() *AbilityOverridesHitChance {
+	return a.Overrides
+}
+
 type AbilityCustomHitChance struct {
 	UseWpnProps bool    `json:"use_wpn_props"`
 	Range       int32   `json:"range"`

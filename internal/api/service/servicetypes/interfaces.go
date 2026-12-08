@@ -37,3 +37,9 @@ func safeDuplicateKey[T NonDuplicable](objPtr *T) string {
 	obj := *objPtr
 	return obj.GetDuplicateKey()
 }
+
+type AbilityParams[C any, O any] interface {
+	GetLookup() *AbilityLookup
+	GetCustom() *C
+	GetOverrides() *O
+}

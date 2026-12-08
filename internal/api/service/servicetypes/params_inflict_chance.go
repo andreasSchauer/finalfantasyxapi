@@ -15,6 +15,18 @@ type AbilityInflictChance struct {
 	Overrides *AbilityOverridesInflictChance `json:"overrides,omitempty"`
 }
 
+func (a AbilityInflictChance) GetLookup() *AbilityLookup {
+	return a.Lookup
+}
+
+func (a AbilityInflictChance) GetCustom() *AbilityCustomInflictChance {
+	return a.Custom
+}
+
+func (a AbilityInflictChance) GetOverrides() *AbilityOverridesInflictChance {
+	return a.Overrides
+}
+
 type AbilityCustomInflictChance struct {
 	UseWpnProps 	  bool 				`json:"use_wpn_props"`
 	InflictedStatuses []InflictedStatus `json:"inflicted_statuses"`

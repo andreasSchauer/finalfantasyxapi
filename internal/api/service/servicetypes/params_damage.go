@@ -18,6 +18,18 @@ type AbilityDamage struct {
 	ODTimeLeft float64                 `json:"od_time_left"`
 }
 
+func (a AbilityDamage) GetLookup() *AbilityLookup {
+	return a.Lookup
+}
+
+func (a AbilityDamage) GetCustom() *AbilityCustomDamage {
+	return a.Custom
+}
+
+func (a AbilityDamage) GetOverrides() *AbilityOverridesDamage {
+	return a.Overrides
+}
+
 type AbilityCustomDamage struct {
 	UseWpnProps   bool         `json:"use_wpn_props"`
 	AttackType    string       `json:"attack_type"`
