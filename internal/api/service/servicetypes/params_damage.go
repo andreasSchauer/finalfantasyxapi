@@ -175,8 +175,17 @@ type TargetCustomDamage struct {
 	TargetFieldsDamage
 	DefensePlus      int32             `json:"defense_plus"`
 	MagDefPlus       int32             `json:"mag_def_plus"`
-	ElementalResists []ElementalResist `json:"elemental_resists"`
+	ElementalResists ElemResists	   `json:"elemental_resists"`
 	Properties       []int32           `json:"properties"`
+}
+
+
+type ElemResists struct {
+	Fire		float64
+	Lightning	float64
+	Water		float64
+	Ice			float64
+	Holy		float64
 }
 
 type TargetFieldsDamage struct {

@@ -13,6 +13,43 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 )
 
+
+func GetCombatUserFromMonLookup[T any](ml T, assembleFn func(T) (apitypes.Monster, error)) (servicetypes.CombatUser, []string, error) {
+	mon, err := assembleFn(ml)
+	if err != nil {
+		return servicetypes.CombatUser{}, nil, err
+	}
+
+	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
+
+	combatUser := servicetypes.CombatUser{
+		Name: 			mon.Name,
+		Version: 		mon.Version,
+		Specification: 	mon.Specification,
+		Party: 			servicetypes.BattlePartyOpponent,
+		Distance: 		mon.Distance,
+		MaxHP: 			th.GetBaseStatVal("hp", mon.BaseStats),
+		MaxMP: 			th.GetBaseStatVal("mp", mon.BaseStats),
+		Strength: 		th.GetBaseStatVal("strength", mon.BaseStats),
+		Magic: 			th.GetBaseStatVal("magic", mon.BaseStats),
+		Luck: 			th.GetBaseStatVal("luck", mon.BaseStats),
+		Accuracy: 		th.GetBaseStatVal("accuracy", mon.BaseStats),
+		Properties: 	monRaw.Properties,
+	}
+
+	if MonHasAppliedStatus(mon) {
+		combatUser.Statuses = append(combatUser.Statuses, mon.AppliedState.AppliedStatus.StatusCondition.Name)
+	}
+
+	return combatUser, monRaw.AutoAbilities, nil
+}
+
+
+
+func QuickAssembleMonLookup(ml servicetypes.MonsterLookup) (apitypes.Monster, error) {
+	return QuickAssembleMon(ml.MonsterID, ml.AltState)
+}
+
 func QuickAssembleMon(monID int32, altStatePtr *int32) (apitypes.Monster, error) {
 	monsterLookup, _ := lookup.GetResourceByID(monID, lookup.L.MonstersID)
 

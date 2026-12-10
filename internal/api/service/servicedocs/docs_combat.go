@@ -147,6 +147,8 @@ func getFieldDocCharLookup(participantType string) FieldDoc {
 	}
 }
 
+// separate between weapon and armor auto-abilities?
+
 func getFieldDocCharAutoAbilities() FieldDoc {
 	return FieldDoc{
 		Field:       ts.PfnAutoAbilities,
@@ -154,7 +156,7 @@ func getFieldDocCharAutoAbilities() FieldDoc {
 		ChildMinVal: h.GetInt32Ptr(1),
 		ChildMaxVal: h.GetInt32Ptr(int32(len(lookup.L.AutoAbilities))),
 		MaxArrayLen: h.GetIntPtr(8),
-		Description: "Specify the character's active auto-abilities.",
+		Description: "Specify the character's active auto-abilities. The calculation relevant attributes will be applied automatically. 'HP+%' and 'MP+%' auto-abilities will be ignored, since the character's HP and MP are given manually, if needed.",
 	}
 }
 

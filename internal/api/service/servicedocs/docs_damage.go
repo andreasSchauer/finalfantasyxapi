@@ -264,7 +264,7 @@ func getFieldDocUserGlobalsDamage() []FieldDoc {
 			DefaultVal:  int32(0),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(1000000000),
-			Description: "Specify the user's current HP. If this field is left out, or the given value is 0, it is assumed that the user has full HP.",
+			Description: "Specify the user's current HP. If this field is left out, or the given value is 0, it is assumed that the user has full HP. If the current HP are <= 50% of the user's max HP, the user enters 'HP critical' status and the statuses granted by SOS auto-abilities will be triggered.",
 		},
 		{
 			Field:       ts.PfnCurrentMP,
@@ -570,7 +570,7 @@ func getFieldDocTargetGlobalsDamage() []FieldDoc {
 			DefaultVal:  int32(0),
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(1000000000),
-			Description: "Specify the target's current HP. If this field is left out, or the given value is 0, it is assumed that the target has full HP.",
+			Description: "Specify the target's current HP. If this field is left out, or the given value is 0, it is assumed that the target has full HP. If the current HP are <= 50% of the target's max HP, the target enters 'HP critical' status and the statuses granted by SOS auto-abilities will be triggered.",
 		},
 		{
 			Field:       ts.PfnCurrentMP,

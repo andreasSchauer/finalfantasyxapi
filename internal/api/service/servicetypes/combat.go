@@ -12,21 +12,6 @@ import "github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 - after that, they are converted into their endpoint's respective response type
 
 
-- auto-abilities need to be converted into these fields
-- important ones are:
-	- piercing 										=> properties
-	- evade & counter 								=> properties
-	- alchemy										=> User Alchemy
-	- magic booster									=> User MagicBooster
-	- break damage limit 							=> User BreakDmgLimit
-	- elemental strikes 							=> User OnHitElements
-	- status strikes 								=> User OnHitStatuses
-	- stat + x% (except hp/mp) 						=> User StrengthPlus + MagicPlus | Target DefensePlus + MagDefensePlus
-	- elemental protection 							=> Target ElementalResists
-	- status protection (including "-" and ribbon) 	=> Target StatusResists
-	- sos status 									=> User/Target Statuses (if in hp critical)
-	- auto-status (including auto-nulall) 			=> User/Target Statuses
-
 
 override slices (status resists, inflicted statuses, elemental resists):
 - they override per item
@@ -39,7 +24,6 @@ override slices (status resists, inflicted statuses, elemental resists):
 
 */
 
-// looked up abilities always populate the entire struct
 
 type CombatAbility struct {
 	seedtypes.Ability
@@ -73,28 +57,30 @@ type AbilityDamageData struct {
 // looked up monsters, chars, aeons populate as many fields as possible
 
 type CombatUser struct {
-	Name            string      // 'custom' for custom builds
-	Party           BattleParty // is this so important?
-	Distance        int32       // HC
-	MaxHP           int32       // D
-	MaxMP           int32       // D
-	CurrentHP       int32       // D
-	CurrentMP       int32       // D
-	Strength        int32       // D
-	Magic           int32       // D
-	Luck            int32       // CC, HC
-	Accuracy        int32       // HC
-	CheerStacks     int32       // D
-	FocusStacks     int32       // D
-	AimStacks       int32       // HC
-	LuckStacks      int32       // CC, HC
-	StrengthPlus    int32       // D
-	MagicPlus       int32       // D
-	BreakDmgLimit   bool        // D
-	Alchemy         bool        // D
-	MagicBooster    bool        // D
-	QuartetOf9      bool        // D
-	CriticalPlusVal int32       // CC
+	Name            string      		  // 'custom' for custom builds
+	Version			*int32				  // only monsters
+	Specification	*string				  // only monsters
+	Party           BattleParty 		  // is this so important?
+	Distance        int32       		  // HC
+	MaxHP           int32       		  // D
+	MaxMP           int32       		  // D
+	CurrentHP       int32       		  // D
+	CurrentMP       int32       		  // D
+	Strength        int32       		  // D
+	Magic           int32       		  // D
+	Luck            int32       		  // CC, HC
+	Accuracy        int32       		  // HC
+	CheerStacks     int32       		  // D
+	FocusStacks     int32       		  // D
+	AimStacks       int32       		  // HC
+	LuckStacks      int32       		  // CC, HC
+	StrengthPlus    int32       		  // D
+	MagicPlus       int32       		  // D
+	BreakDmgLimit   bool        		  // D
+	Alchemy         bool        		  // D
+	MagicBooster    bool        		  // D
+	QuartetOf9      bool        		  // D
+	CriticalPlusVal int32       		  // CC
 	Weapon          *CombatUserWpn
 	OnHitStatuses   []RespInflictedStatus // IC
 	OnHitElements   []string              // D
@@ -131,7 +117,7 @@ type CombatTarget struct {
 	DefensePlus      int32                 // D
 	MagDefensePlus   int32                 // D
 	StatusResists    []RespStatusResist    // IC
-	ElementalResists []RespElementalResist // D
+	ElementalResists ElemResists 		   // D
 	Properties       []string              // auto-fill
 	Statuses         []string              // auto-fill
 }
