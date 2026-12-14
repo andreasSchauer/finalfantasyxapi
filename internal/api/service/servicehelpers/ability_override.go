@@ -112,31 +112,19 @@ func OverrideAbilityInflictChance(a *servicetypes.CombatAbility, ov *servicetype
 	}
 }
 
-func overrideInflictedStatuses(ov []servicetypes.InflictedStatus, a []servicetypes.RespInflictedStatus) []servicetypes.RespInflictedStatus {
-	isMap := make(map[string]int32)
-
-	for _, is := range a {
-		isMap[is.StatusCondition] = is.Probability
-	}
-
+func overrideInflictedStatuses(ov []servicetypes.InflictedStatus, a map[string]int32) map[string]int32 {
 	for _, is := range ov {
 		sc, _ := lookup.GetResourceByID(is.StatusConditionID, lookup.L.StatusConditionsID)
-		isMap[sc.Name] = is.Probability
-	}
 
-	var inflictedStatuses []servicetypes.RespInflictedStatus
-
-	for name, prob := range isMap {
-		if prob > 0 {
-			is := servicetypes.RespInflictedStatus{
-				StatusCondition: name,
-				Probability: prob,
-			}
-			inflictedStatuses = append(inflictedStatuses, is)
+		if is.Probability == 0 {
+			delete(a, sc.Name)
+			continue
 		}
+
+		a[sc.Name] = is.Probability
 	}
 
-	return inflictedStatuses
+	return a
 }
 
 

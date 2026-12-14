@@ -11,6 +11,9 @@ import "github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 - once assembled, these structs are used for all calculations
 - after that, they are converted into their endpoint's respective response type
 
+- ability inflicted statuses, user onhitstatuses, target elemresists and statusresists need to be maps
+- they will be converted later into these response types, but slices are just unhandy for these operations
+
 
 
 override slices (status resists, inflicted statuses, elemental resists):
@@ -38,7 +41,7 @@ type CombatAbility struct {
 	HitAmount         int32
 	OverdriveMaxTime  *float64
 	OverdriveTimeLeft *float64
-	InflictedStatuses []RespInflictedStatus
+	InflictedStatuses map[string]int32
 }
 
 type AbilityDamageData struct {
@@ -82,10 +85,11 @@ type CombatUser struct {
 	QuartetOf9      bool        		  // D
 	CriticalPlusVal int32       		  // CC
 	Weapon          *CombatUserWpn
-	OnHitStatuses   []RespInflictedStatus // IC
+	OnHitStatuses   map[string]int32	  // IC
 	OnHitElements   []string              // D
 	Properties      []string              // auto-fill
 	Statuses        []string              // auto-fill
+	SosStatuses     []string              // auto-fill
 }
 
 type CombatUserWpn struct {
@@ -98,6 +102,8 @@ type CombatUserWpn struct {
 
 type CombatTarget struct {
 	Name             string                // 'custom' for custom builds
+	Version			 *int32				   // only monsters
+	Specification	 *string			   // only monsters
 	Party            BattleParty           // is this so important?
 	Distance         int32                 // HC
 	MaxHP            int32                 // D
@@ -116,8 +122,9 @@ type CombatTarget struct {
 	JinxStacks       int32                 // CC, HC
 	DefensePlus      int32                 // D
 	MagDefensePlus   int32                 // D
-	StatusResists    []RespStatusResist    // IC
-	ElementalResists ElemResists 		   // D
+	StatusResists    map[string]int32      // IC
+	ElementalResists map[string]float64    // D
 	Properties       []string              // auto-fill
 	Statuses         []string              // auto-fill
+	SosStatuses      []string              // auto-fill
 }

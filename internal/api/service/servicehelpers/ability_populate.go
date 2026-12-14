@@ -7,41 +7,39 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 )
 
-
 func PopulateCustomAbilityCombatFull(ac servicetypes.AbilityCustomCombatFull, a *servicetypes.CombatAbility) {
 	PopulateCustomAbilityDamage(servicetypes.AbilityCustomDamage{
-		UseWpnProps: 	ac.UseWpnProps,
-		AttackType: 	ac.AttackType,
-		DamageType: 	ac.DamageType,
-		HPDamage: 		ac.HPDamage,
-		MPDamage: 		ac.MPDamage,
-		CTBDamage: 		ac.CTBDamage,
-		IsPiercing: 	ac.IsPiercing,
-		BreakDmgLimit: 	ac.BreakDmgLimit,
-		ElementID: 		ac.ElementID,
-		HitAmount: 		ac.HitAmount,
-		ODTimeMax: 		ac.ODTimeMax,
+		UseWpnProps:   ac.UseWpnProps,
+		AttackType:    ac.AttackType,
+		DamageType:    ac.DamageType,
+		HPDamage:      ac.HPDamage,
+		MPDamage:      ac.MPDamage,
+		CTBDamage:     ac.CTBDamage,
+		IsPiercing:    ac.IsPiercing,
+		BreakDmgLimit: ac.BreakDmgLimit,
+		ElementID:     ac.ElementID,
+		HitAmount:     ac.HitAmount,
+		ODTimeMax:     ac.ODTimeMax,
 	}, a)
 
 	PopulateCustomAbilityCritChance(servicetypes.AbilityCustomCritChance{
-		Critical: 		 ac.Critical,
+		Critical:        ac.Critical,
 		CriticalPlusVal: ac.CriticalPlusVal,
 	}, a)
 
 	PopulateCustomAbilityHitChance(servicetypes.AbilityCustomHitChance{
-		Range: 			ac.Range,
-		AccSource: 		ac.AccSource,
-		HitRate: 		ac.HitRate,
-		AccModifier: 	ac.AccModifier,
-		Darkable: 		ac.Darkable,
-		Reflectable: 	ac.Reflectable,
+		Range:       ac.Range,
+		AccSource:   ac.AccSource,
+		HitRate:     ac.HitRate,
+		AccModifier: ac.AccModifier,
+		Darkable:    ac.Darkable,
+		Reflectable: ac.Reflectable,
 	}, a)
 
 	PopulateCustomAbilityInflictChance(servicetypes.AbilityCustomInflictChance{
 		InflictedStatuses: ac.InflictedStatuses,
 	}, a)
 }
-
 
 func PopulateCustomAbilityCritChance(ac servicetypes.AbilityCustomCritChance, a *servicetypes.CombatAbility) {
 	if a.DamageData == nil {
@@ -52,7 +50,6 @@ func PopulateCustomAbilityCritChance(ac servicetypes.AbilityCustomCritChance, a 
 	a.DamageData.CriticalPlusVal = &ac.CriticalPlusVal
 }
 
-
 func PopulateCustomAbilityHitChance(ac servicetypes.AbilityCustomHitChance, a *servicetypes.CombatAbility) {
 	a.UseWpnProps = ac.UseWpnProps
 	a.Range = &ac.Range
@@ -61,10 +58,9 @@ func PopulateCustomAbilityHitChance(ac servicetypes.AbilityCustomHitChance, a *s
 	a.Reflectable = ac.Reflectable
 }
 
-
 func PopulateCustomAbilityInflictChance(ac servicetypes.AbilityCustomInflictChance, a *servicetypes.CombatAbility) {
 	a.UseWpnProps = ac.UseWpnProps
-	a.InflictedStatuses = ah.ConvertObjSlice(ac.InflictedStatuses, convertInflictedStatus)
+	a.InflictedStatuses = inflictedStatusMapOv(ac.InflictedStatuses)
 }
 
 func PopulateCustomAbilityDamage(ac servicetypes.AbilityCustomDamage, a *servicetypes.CombatAbility) {

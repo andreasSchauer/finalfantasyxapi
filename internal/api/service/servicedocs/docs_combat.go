@@ -56,25 +56,27 @@ type abilityDocParams struct {
 func getFieldDocAbility(p abilityDocParams) []FieldDoc {
 	return []FieldDoc{
 		{
-			Field:       ts.PfnLookup,
-			Type:        fmt.Sprintf("obj (abilityLookup%s)", p.endpoint),
-			RequiredOr:  []ts.FieldName{ts.PfnCustom},
-			Description: "Define the ability via lookup.",
-			ChildProps:  getFieldDocAbilityLookup(),
+			Field:       	ts.PfnLookup,
+			Type:        	fmt.Sprintf("obj (abilityLookup%s)", p.endpoint),
+			RequiredOr:  	[]ts.FieldName{ts.PfnCustom},
+			ConflictsWith:  []ts.FieldName{ts.PfnCustom},
+			Description: 	"Define the ability via lookup.",
+			ChildProps:  	getFieldDocAbilityLookup(),
 		},
 		{
-			Field:       ts.PfnCustom,
-			Type:        fmt.Sprintf("obj (abilityCustom%s)", p.endpoint),
-			RequiredOr:  []ts.FieldName{ts.PfnLookup},
-			Description: "Define a custom ability.",
-			ChildProps:  p.custom(),
+			Field:       	ts.PfnCustom,
+			Type:        	fmt.Sprintf("obj (abilityCustom%s)", p.endpoint),
+			RequiredOr:  	[]ts.FieldName{ts.PfnLookup},
+			ConflictsWith:  []ts.FieldName{ts.PfnLookup},
+			Description: 	"Define a custom ability.",
+			ChildProps:  	p.custom(),
 		},
 		{
-			Field:       ts.PfnOverrides,
-			Type:        fmt.Sprintf("obj (abilityOverrides%s)", p.endpoint),
-			RequiresOne: []ts.FieldName{ts.PfnLookup, ts.PfnCustom},
-			Description: "Override the ability's calculation-relevant values.",
-			ChildProps:  p.overrides(),
+			Field:       	ts.PfnOverrides,
+			Type:        	fmt.Sprintf("obj (abilityOverrides%s)", p.endpoint),
+			RequiresOne: 	[]ts.FieldName{ts.PfnLookup, ts.PfnCustom},
+			Description: 	"Override the ability's calculation-relevant values.",
+			ChildProps:  	p.overrides(),
 		},
 	}
 }
@@ -210,9 +212,38 @@ func getFieldDocTargetObjects(p docObjParams) []FieldDoc {
 func getFieldDocCombatObjects(p docObjParams, participantType string) []FieldDoc {
 	return []FieldDoc{
 		{
+			Field:       	ts.PfnLookup,
+			Type:        	fmt.Sprintf("obj (%sLookup%s)", participantType, p.endpoint),
+			RequiredOr:  	[]ts.FieldName{ts.PfnCustom},
+			ConflictsWith: 	[]ts.FieldName{ts.PfnCustom},
+			Description: 	fmt.Sprintf("Define the %s via lookup.", participantType),
+			ChildProps:  	getFieldDocLookupObjects(p, participantType),
+		},
+		{
+			Field:       	ts.PfnCustom,
+			Type:        	fmt.Sprintf("obj (%sCustom%s)", participantType, p.endpoint),
+			RequiredOr:  	[]ts.FieldName{ts.PfnLookup},
+			ConflictsWith: 	[]ts.FieldName{ts.PfnLookup},
+			Description: 	fmt.Sprintf("Define a custom %s.", participantType),
+			ChildProps:  	p.custom(),
+		},
+		{
+			Field:       ts.PfnOverrides,
+			Type:        fmt.Sprintf("obj (%sOverrides%s)", participantType, p.endpoint),
+			RequiresOne: []ts.FieldName{ts.PfnLookup, ts.PfnCustom},
+			Description: fmt.Sprintf("Override the %s's calculation-relevant values.", participantType),
+			ChildProps:  p.overrides(),
+		},
+	}
+}
+
+func getFieldDocLookupObjects(p docObjParams, participantType string) []FieldDoc {
+	return []FieldDoc{
+		{
 			Field:       ts.PfnMonster,
 			Type:        fmt.Sprintf("obj (%s)", p.monLookup),
 			RequiredOr:  []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
+			ConflictsWith: []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
 			Description: fmt.Sprintf("Define the ability's %s via monster-lookup.", participantType),
 			ChildProps:  p.monster(),
 		},
@@ -220,6 +251,7 @@ func getFieldDocCombatObjects(p docObjParams, participantType string) []FieldDoc
 			Field:       ts.PfnChar,
 			Type:        fmt.Sprintf("obj (%sChar%s)", participantType, p.endpoint),
 			RequiredOr:  []ts.FieldName{ts.PfnMonster, ts.PfnAeon, ts.PfnCustom},
+			ConflictsWith: []ts.FieldName{ts.PfnMonster, ts.PfnAeon, ts.PfnCustom},
 			Description: fmt.Sprintf("Define the ability's %s via character-lookup.", participantType),
 			ChildProps:  p.char(),
 		},
@@ -227,22 +259,9 @@ func getFieldDocCombatObjects(p docObjParams, participantType string) []FieldDoc
 			Field:       ts.PfnAeon,
 			Type:        fmt.Sprintf("obj (%sAeon%s)", participantType, p.endpoint),
 			RequiredOr:  []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnCustom},
+			ConflictsWith: []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnCustom},
 			Description: fmt.Sprintf("Define the ability's %s via aeon-lookup.", participantType),
 			ChildProps:  p.aeon(),
-		},
-		{
-			Field:       ts.PfnCustom,
-			Type:        fmt.Sprintf("obj (%sCustom%s)", participantType, p.endpoint),
-			RequiredOr:  []ts.FieldName{ts.PfnChar, ts.PfnAeon, ts.PfnMonster},
-			Description: fmt.Sprintf("Define a custom %s.", participantType),
-			ChildProps:  p.custom(),
-		},
-		{
-			Field:       ts.PfnOverrides,
-			Type:        fmt.Sprintf("obj (%sOverrides%s)", participantType, p.endpoint),
-			RequiresOne: []ts.FieldName{ts.PfnMonster, ts.PfnChar, ts.PfnAeon, ts.PfnCustom},
-			Description: fmt.Sprintf("Override the %s's calculation-relevant values.", participantType),
-			ChildProps:  p.overrides(),
 		},
 	}
 }

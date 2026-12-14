@@ -2,43 +2,38 @@ package servicehelpers
 
 import (
 	"slices"
-	
+
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/database"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
-
-func GetCombatUserFromAeonLookup(al servicetypes.AeonLookup) (servicetypes.CombatUser, []string) {
+func GetUserAeonLookup(al servicetypes.AeonLookup) (servicetypes.CombatUser, []string) {
 	aeon, _ := lookup.GetResourceByID(al.AeonID, lookup.L.AeonsID)
 	autoAbilities := getAeonAutoAbilities(aeon)
 
-	combatUser := servicetypes.CombatUser{
-		Name: 		aeon.Name,
-		Party: 		servicetypes.BattlePartyPlayer,
-		Distance: 	1,
-		Weapon: 	&servicetypes.CombatUserWpn{
-			WpnRange: 		aeon.WpnRange,
-			WpnDmgConst: 	16,
-			WpnFormula: 	string(database.DamageFormulaStrVsDef),
-		},
+	user := servicetypes.CombatUser{
+		Name:     aeon.Name,
+		Party:    servicetypes.BattlePartyPlayer,
+		Distance: 1,
+		Weapon:   getStdUserWpn(aeon.WpnRange),
 	}
 
-	return combatUser, autoAbilities
+	return user, autoAbilities
 }
 
-func GetCombatTargetFromAeonLookup(al servicetypes.AeonLookup) (servicetypes.CombatTarget, []string) {
+func GetTargetAeonLookup(al servicetypes.AeonLookup) (servicetypes.CombatTarget, []string) {
 	aeon, _ := lookup.GetResourceByID(al.AeonID, lookup.L.AeonsID)
 	autoAbilities := getAeonAutoAbilities(aeon)
 
-	combatTarget := servicetypes.CombatTarget{
-		Name: 		aeon.Name,
-		Party: 		servicetypes.BattlePartyPlayer,
-		Distance: 	1,
+	target := servicetypes.CombatTarget{
+		Name:     aeon.Name,
+		Party:    servicetypes.BattlePartyPlayer,
+		Distance: 1,
 	}
 
-	return combatTarget, autoAbilities
+	return target, autoAbilities
 }
 
 func getAeonAutoAbilities(aeon seedtypes.Aeon) []string {
@@ -51,42 +46,31 @@ func getAeonAutoAbilities(aeon seedtypes.Aeon) []string {
 	return autoAbilities
 }
 
-func GetCombatUserFromCharLookup[T any](cl T, assembleFn func(T) (seedtypes.Character, []string)) (servicetypes.CombatUser, []string) {
-	char, autoAbilities := assembleFn(cl)
-	
-	combatUser := servicetypes.CombatUser{
-		Name: 		char.Name,
-		Party: 		servicetypes.BattlePartyPlayer,
-		Distance: 	1,
-		Weapon: 	&servicetypes.CombatUserWpn{
-			WpnRange: 		char.WpnRange,
-			WpnDmgConst: 	16,
-			WpnFormula: 	string(database.DamageFormulaStrVsDef),
-		},
-	}
-
-	return combatUser, autoAbilities
-}
-
-func GetCombatTargetFromCharLookup[T any](cl T, assembleFn func(T) (seedtypes.Character, []string)) (servicetypes.CombatTarget, []string) {
-	char, autoAbilities := assembleFn(cl)
-	
-	combatTarget := servicetypes.CombatTarget{
-		Name: 		char.Name,
-		Party: 		servicetypes.BattlePartyPlayer,
-		Distance: 	1,
-	}
-
-	return combatTarget, autoAbilities
-}
-
-func GetCharFromLookup(cl servicetypes.CharLookup) (seedtypes.Character, []string) {
+func GetUserCharLookup(cl servicetypes.CharLookup) servicetypes.CombatUser {
 	char, _ := lookup.GetResourceByID(cl.CharID, lookup.L.CharactersID)
-
-	return char, nil
+	return userCharInit(char)
 }
 
-func GetCharFromLookupAutoAbilities(cl servicetypes.CharLookupAutoAbilities) (seedtypes.Character, []string) {
+func GetUserCharLookupAA(cl servicetypes.CharLookupAA) (servicetypes.CombatUser, []string) {
+	char, autoAbilities := GetCharFromLookupAA(cl)
+	user := userCharInit(char)
+
+	return user, autoAbilities
+}
+
+func GetTargetCharLookup(cl servicetypes.CharLookup) servicetypes.CombatTarget {
+	char, _ := lookup.GetResourceByID(cl.CharID, lookup.L.CharactersID)
+	return targetCharInit(char)
+}
+
+func GetTargetCharLookupAA(cl servicetypes.CharLookupAA) (servicetypes.CombatTarget, []string) {
+	char, autoAbilities := GetCharFromLookupAA(cl)
+	target := targetCharInit(char)
+
+	return target, autoAbilities
+}
+
+func GetCharFromLookupAA(cl servicetypes.CharLookupAA) (seedtypes.Character, []string) {
 	char, _ := lookup.GetResourceByID(cl.CharID, lookup.L.CharactersID)
 	var autoAbilities []string
 
@@ -96,4 +80,29 @@ func GetCharFromLookupAutoAbilities(cl servicetypes.CharLookupAutoAbilities) (se
 	}
 
 	return char, autoAbilities
+}
+
+func userCharInit(char seedtypes.Character) servicetypes.CombatUser {
+	return servicetypes.CombatUser{
+		Name:     char.Name,
+		Party:    servicetypes.BattlePartyPlayer,
+		Distance: 1,
+		Weapon:   getStdUserWpn(char.WpnRange),
+	}
+}
+
+func targetCharInit(char seedtypes.Character) servicetypes.CombatTarget {
+	return servicetypes.CombatTarget{
+		Name:     char.Name,
+		Party:    servicetypes.BattlePartyPlayer,
+		Distance: 1,
+	}
+}
+
+func getStdUserWpn(wpnRange int32) *servicetypes.CombatUserWpn {
+	return &servicetypes.CombatUserWpn{
+		WpnRange:    wpnRange,
+		WpnDmgConst: 16,
+		WpnFormula:  string(database.DamageFormulaStrVsDef),
+	}
 }

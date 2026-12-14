@@ -51,12 +51,16 @@ type AbilityOverridesHitChance struct {
 // ======== user ========
 
 type UserHitChance struct {
-	Monster    *MonsterLookupDynStats  `json:"monster,omitempty"`
-	Char       *UserCharHitChance      `json:"char,omitempty"`
-	Aeon       *UserAeonHitChance      `json:"aeon,omitempty"`
+	Lookup     *UserLookupHitChance    `json:"lookup,omitempty"`
 	Custom     *UserCustomHitChance    `json:"custom,omitempty"`
 	Overrides  *UserOverridesHitChance `json:"overrides,omitempty"`
 	UserGlobalsHitChance
+}
+
+type UserLookupHitChance struct {
+	Monster    *MonsterLookupDynStats  `json:"monster,omitempty"`
+	Char       *UserCharHitChance      `json:"char,omitempty"`
+	Aeon       *UserAeonHitChance      `json:"aeon,omitempty"`
 }
 
 type UserGlobalsHitChance struct {
@@ -96,12 +100,16 @@ type UserOverridesHitChance struct {
 // ======== target ========
 
 type TargetHitChance struct {
-	Monster         *MonsterLookupDynStats    `json:"monster,omitempty"`
-	Char            *TargetCharHitChance      `json:"char,omitempty"`
-	Aeon            *TargetAeonHitChance      `json:"aeon,omitempty"`
+	Lookup     		*TargetLookupHitChance    `json:"lookup,omitempty"`
 	Custom          *TargetCustomHitChance    `json:"custom,omitempty"`
 	Overrides       *TargetOverridesHitChance `json:"overrides,omitempty"`
 	TargetGlobalsHitChance
+}
+
+type TargetLookupHitChance struct {
+	Monster         *MonsterLookupDynStats    `json:"monster,omitempty"`
+	Char            *TargetCharHitChance      `json:"char,omitempty"`
+	Aeon            *TargetAeonHitChance      `json:"aeon,omitempty"`
 }
 
 type TargetGlobalsHitChance struct {

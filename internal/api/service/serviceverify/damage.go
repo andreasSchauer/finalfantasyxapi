@@ -218,17 +218,7 @@ func vfClassDamage(v ParamsVerifyer, item servicetypes.ClassDamage) (servicetype
 func vfUserDamage(v ParamsVerifyer, item servicetypes.UserDamage) (servicetypes.UserDamage, error) {
 	var err error
 
-	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynFull)
-	if err != nil {
-		return servicetypes.UserDamage{}, err
-	}
-
-	item.Char, err = v.objPtr(item.Char, ts.PfnMonster, vfUserCharDamage)
-	if err != nil {
-		return servicetypes.UserDamage{}, err
-	}
-
-	item.Aeon, err = v.objPtr(item.Aeon, ts.PfnAeon, vfUserAeonDamage)
+	item.Lookup, err = v.objPtr(item.Lookup, ts.PfnLookup, vfUserLookupDamage)
 	if err != nil {
 		return servicetypes.UserDamage{}, err
 	}
@@ -276,6 +266,27 @@ func vfUserDamage(v ParamsVerifyer, item servicetypes.UserDamage) (servicetypes.
 	item.MagicBreak, err = v.bool(item.MagicBreak, ts.PfnMagicBreak)
 	if err != nil {
 		return servicetypes.UserDamage{}, err
+	}
+
+	return item, nil
+}
+
+func vfUserLookupDamage(v ParamsVerifyer, item servicetypes.UserLookupDamage) (servicetypes.UserLookupDamage, error) {
+	var err error
+
+	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynFull)
+	if err != nil {
+		return servicetypes.UserLookupDamage{}, err
+	}
+
+	item.Char, err = v.objPtr(item.Char, ts.PfnMonster, vfUserCharDamage)
+	if err != nil {
+		return servicetypes.UserLookupDamage{}, err
+	}
+
+	item.Aeon, err = v.objPtr(item.Aeon, ts.PfnAeon, vfUserAeonDamage)
+	if err != nil {
+		return servicetypes.UserLookupDamage{}, err
 	}
 
 	return item, nil
@@ -499,17 +510,7 @@ func vfUserOverridesDamage(v ParamsVerifyer, item servicetypes.UserOverridesDama
 func vfTargetDamage(v ParamsVerifyer, item servicetypes.TargetDamage) (servicetypes.TargetDamage, error) {
 	var err error
 
-	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynFull)
-	if err != nil {
-		return servicetypes.TargetDamage{}, err
-	}
-
-	item.Char, err = v.objPtr(item.Char, ts.PfnChar, vfTargetCharDamage)
-	if err != nil {
-		return servicetypes.TargetDamage{}, err
-	}
-
-	item.Aeon, err = v.objPtr(item.Aeon, ts.PfnAeon, vfTargetAeonDamage)
+	item.Lookup, err = v.objPtr(item.Lookup, ts.PfnLookup, vfTargetLookupDamage)
 	if err != nil {
 		return servicetypes.TargetDamage{}, err
 	}
@@ -552,6 +553,28 @@ func vfTargetDamage(v ParamsVerifyer, item servicetypes.TargetDamage) (servicety
 	item.Statuses, err = v.objPtr(item.Statuses, ts.PfnStatuses, vfTargetStatusesDamage)
 	if err != nil {
 		return servicetypes.TargetDamage{}, err
+	}
+
+	return item, nil
+}
+
+
+func vfTargetLookupDamage(v ParamsVerifyer, item servicetypes.TargetLookupDamage) (servicetypes.TargetLookupDamage, error) {
+	var err error
+
+	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynFull)
+	if err != nil {
+		return servicetypes.TargetLookupDamage{}, err
+	}
+
+	item.Char, err = v.objPtr(item.Char, ts.PfnMonster, vfTargetCharDamage)
+	if err != nil {
+		return servicetypes.TargetLookupDamage{}, err
+	}
+
+	item.Aeon, err = v.objPtr(item.Aeon, ts.PfnAeon, vfTargetAeonDamage)
+	if err != nil {
+		return servicetypes.TargetLookupDamage{}, err
 	}
 
 	return item, nil
@@ -612,7 +635,7 @@ func vfTargetCustomDamage(v ParamsVerifyer, item servicetypes.TargetCustomDamage
 		return servicetypes.TargetCustomDamage{}, err
 	}
 
-	item.ElementalResists, err = v.array(item.ElementalResists, ts.PfnElementalResists, vfElementalResist)
+	item.ElementalResists, err = v.obj(item.ElementalResists, ts.PfnElementalResists, vfElemResists)
 	if err != nil {
 		return servicetypes.TargetCustomDamage{}, err
 	}
@@ -694,7 +717,7 @@ func vfTargetOverridesDamage(v ParamsVerifyer, item servicetypes.TargetOverrides
 		return servicetypes.TargetOverridesDamage{}, err
 	}
 
-	item.ElementalResists, err = v.array(item.ElementalResists, ts.PfnElementalResists, vfElementalResist)
+	item.ElementalResists, err = v.objPtr(item.ElementalResists, ts.PfnElementalResists, vfElemResistsOV)
 	if err != nil {
 		return servicetypes.TargetOverridesDamage{}, err
 	}
@@ -783,17 +806,64 @@ func vfTargetStatusesDamage(v ParamsVerifyer, item servicetypes.TargetStatusesDa
 	return item, nil
 }
 
-func vfElementalResist(v ParamsVerifyer, item servicetypes.ElementalResist) (servicetypes.ElementalResist, error) {
+func vfElemResists(v ParamsVerifyer, item servicetypes.ElemResists) (servicetypes.ElemResists, error) {
 	var err error
 
-	item.ElementID, err = v.id(item.ElementID, ts.PfnElementID)
+	item.Fire, err = v.float(item.Fire, ts.PfnFire)
 	if err != nil {
-		return servicetypes.ElementalResist{}, err
+		return servicetypes.ElemResists{}, err
 	}
 
-	item.Affinity, err = v.enum(item.Affinity, ts.PfnAffinity)
+	item.Lightning, err = v.float(item.Lightning, ts.PfnLightning)
 	if err != nil {
-		return servicetypes.ElementalResist{}, err
+		return servicetypes.ElemResists{}, err
+	}
+
+	item.Water, err = v.float(item.Water, ts.PfnWater)
+	if err != nil {
+		return servicetypes.ElemResists{}, err
+	}
+
+	item.Ice, err = v.float(item.Ice, ts.PfnIce)
+	if err != nil {
+		return servicetypes.ElemResists{}, err
+	}
+
+	item.Holy, err = v.float(item.Holy, ts.PfnHoly)
+	if err != nil {
+		return servicetypes.ElemResists{}, err
+	}
+
+
+	return item, nil
+}
+
+func vfElemResistsOV(v ParamsVerifyer, item servicetypes.ElemResistsOV) (servicetypes.ElemResistsOV, error) {
+	var err error
+
+	item.Fire, err = v.floatPtr(item.Fire, ts.PfnFire)
+	if err != nil {
+		return servicetypes.ElemResistsOV{}, err
+	}
+
+	item.Lightning, err = v.floatPtr(item.Lightning, ts.PfnLightning)
+	if err != nil {
+		return servicetypes.ElemResistsOV{}, err
+	}
+
+	item.Water, err = v.floatPtr(item.Water, ts.PfnWater)
+	if err != nil {
+		return servicetypes.ElemResistsOV{}, err
+	}
+
+	item.Ice, err = v.floatPtr(item.Ice, ts.PfnIce)
+	if err != nil {
+		return servicetypes.ElemResistsOV{}, err
+	}
+
+	item.Holy, err = v.floatPtr(item.Holy, ts.PfnHoly)
+	if err != nil {
+		return servicetypes.ElemResistsOV{}, err
 	}
 
 	return item, nil

@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"slices"
 
-	ah "github.com/andreasSchauer/finalfantasyxapi/internal/api/apihelpers"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/errs"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/database"
@@ -87,7 +86,7 @@ func GetCombatAbilityFromLookup(al servicetypes.AbilityLookup) (servicetypes.Com
 		Darkable:          slices.Contains(bi.AffectedBy, "darkness"),
 		Reflectable:       slices.Contains(bi.AffectedBy, "reflect"),
 		HitAmount:         bi.HitAmount,
-		InflictedStatuses: ah.ConvertObjSlice(bi.InflictedStatusConditions, convertInflictedStatusLookup),
+		InflictedStatuses: inflictedStatusMap(bi.InflictedStatusConditions),
 	}
 
 	if ability.Type == database.AbilityTypeOverdriveAbility {

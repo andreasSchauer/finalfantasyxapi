@@ -40,12 +40,16 @@ type AbilityOverridesCritChance struct {
 // ======== user ========
 
 type UserCritChance struct {
-	Monster         *MonsterLookup		     `json:"monster,omitempty"`
-	Char            *UserCharCritChance      `json:"char,omitempty"`
-	Aeon            *UserAeonCritChance      `json:"aeon,omitempty"`
+	Lookup      	*UserLookupCritChance    `json:"lookup,omitempty"`
 	Custom          *UserCustomCritChance    `json:"custom,omitempty"`
 	Overrides       *UserOverridesCritChance `json:"overrides,omitempty"`
 	UserGlobalsCritChance
+}
+
+type UserLookupCritChance struct {
+	Monster         *MonsterLookup		     `json:"monster,omitempty"`
+	Char            *UserCharCritChance      `json:"char,omitempty"`
+	Aeon            *UserAeonCritChance      `json:"aeon,omitempty"`
 }
 
 type UserGlobalsCritChance struct {
@@ -78,12 +82,16 @@ type UserOverridesCritChance struct {
 // ======== target ========
 
 type TargetCritChance struct {
-	Monster    *MonsterLookup		      `json:"monster,omitempty"`
-	Char       *TargetCharCritChance      `json:"char,omitempty"`
-	Aeon       *TargetAeonCritChance      `json:"aeon,omitempty"`
+	Lookup     *TargetLookupCritChance    `json:"lookup,omitempty"`
 	Custom     *TargetCustomCritChance    `json:"custom,omitempty"`
 	Overrides  *TargetOverridesCritChance `json:"overrides,omitempty"`
 	TargetGlobalsCritChance
+}
+
+type TargetLookupCritChance struct {
+	Monster    *MonsterLookup		      `json:"monster,omitempty"`
+	Char       *TargetCharCritChance      `json:"char,omitempty"`
+	Aeon       *TargetAeonCritChance      `json:"aeon,omitempty"`
 }
 
 type TargetGlobalsCritChance struct {

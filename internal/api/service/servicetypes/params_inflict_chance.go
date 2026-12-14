@@ -1,10 +1,10 @@
 package servicetypes
 
 type InflictChanceParams struct {
-	Ability 		AbilityInflictChance `json:"ability"`
-	User    		UserInflictChance    `json:"user"`
-	Target  		TargetInflictChance  `json:"target"`
-	IgnRestrictions bool          		 `json:"ign_restrictions"`
+	Ability         AbilityInflictChance `json:"ability"`
+	User            UserInflictChance    `json:"user"`
+	Target          TargetInflictChance  `json:"target"`
+	IgnRestrictions bool                 `json:"ign_restrictions"`
 }
 
 // ======== ability ========
@@ -28,27 +28,31 @@ func (a AbilityInflictChance) GetOverrides() *AbilityOverridesInflictChance {
 }
 
 type AbilityCustomInflictChance struct {
-	UseWpnProps 	  bool 				`json:"use_wpn_props"`
+	UseWpnProps       bool              `json:"use_wpn_props"`
 	InflictedStatuses []InflictedStatus `json:"inflicted_statuses"`
 }
 
 type AbilityOverridesInflictChance struct {
-	UseWpnProps 	  *bool 			`json:"use_wpn_props,omitempty"`
+	UseWpnProps       *bool             `json:"use_wpn_props,omitempty"`
 	InflictedStatuses []InflictedStatus `json:"inflicted_statuses,omitempty"`
 }
 
 // ======== user ========
 
 type UserInflictChance struct {
-	Monster   *MonsterLookup              `json:"monster,omitempty"`
-	Char      *UserCharInflictChance      `json:"char,omitempty"`
-	Aeon      *UserAeonInflictChance      `json:"aeon,omitempty"`
+	Lookup    *UserLookupInflictChance    `json:"lookup,omitempty"`
 	Custom    *UserCustomInflictChance    `json:"custom,omitempty"`
 	Overrides *UserOverridesInflictChance `json:"overrides,omitempty"`
 }
 
+type UserLookupInflictChance struct {
+	Monster *MonsterLookup         `json:"monster,omitempty"`
+	Char    *UserCharInflictChance `json:"char,omitempty"`
+	Aeon    *UserAeonInflictChance `json:"aeon,omitempty"`
+}
+
 type UserCharInflictChance struct {
-	CharLookupAutoAbilities
+	CharLookupAA
 }
 
 type UserAeonInflictChance struct {
@@ -66,20 +70,24 @@ type UserOverridesInflictChance struct {
 // ======== target ========
 
 type TargetInflictChance struct {
-	Monster   *MonsterLookup                `json:"monster,omitempty"`
-	Char      *TargetCharInflictChance      `json:"char,omitempty"`
-	Aeon      *TargetAeonInflictChance      `json:"aeon,omitempty"`
+	Lookup    *TargetLookupInflictChance    `json:"lookup,omitempty"`
 	Custom    *TargetCustomInflictChance    `json:"custom,omitempty"`
 	Overrides *TargetOverridesInflictChance `json:"overrides,omitempty"`
 	TargetGlobalsInflictChance
 }
 
+type TargetLookupInflictChance struct {
+	Monster *MonsterLookup           `json:"monster,omitempty"`
+	Char    *TargetCharInflictChance `json:"char,omitempty"`
+	Aeon    *TargetAeonInflictChance `json:"aeon,omitempty"`
+}
+
 type TargetGlobalsInflictChance struct {
-	Threaten  bool	`json:"threaten"` 
+	Threaten bool `json:"threaten"`
 }
 
 type TargetCharInflictChance struct {
-	CharLookupAutoAbilities
+	CharLookupAA
 }
 
 type TargetAeonInflictChance struct {
@@ -95,11 +103,11 @@ type TargetOverridesInflictChance struct {
 }
 
 type InflictedStatus struct {
-	StatusConditionID 	int32  `json:"status_condition_id"`
-	Probability     	int32  `json:"probability"`
+	StatusConditionID int32 `json:"status_condition_id"`
+	Probability       int32 `json:"probability"`
 }
 
 type StatusResist struct {
-	StatusConditionID 	int32  `json:"status_condition_id"`
-	Resistance      	int32  `json:"resistance"`
+	StatusConditionID int32 `json:"status_condition_id"`
+	Resistance        int32 `json:"resistance"`
 }

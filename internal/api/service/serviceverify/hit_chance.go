@@ -142,17 +142,7 @@ func vfAbilityOverridesHitChance(v ParamsVerifyer, item servicetypes.AbilityOver
 func vfUserHitChance(v ParamsVerifyer, item servicetypes.UserHitChance) (servicetypes.UserHitChance, error) {
 	var err error
 
-	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynStats)
-	if err != nil {
-		return servicetypes.UserHitChance{}, err
-	}
-
-	item.Char, err = v.objPtr(item.Char, ts.PfnChar, vfUserCharHitChance)
-	if err != nil {
-		return servicetypes.UserHitChance{}, err
-	}
-
-	item.Aeon, err = v.objPtr(item.Aeon, ts.PfnAeon, vfUserAeonHitChance)
+	item.Lookup, err = v.objPtr(item.Lookup, ts.PfnLookup, vfUserLookupHitChance)
 	if err != nil {
 		return servicetypes.UserHitChance{}, err
 	}
@@ -180,6 +170,27 @@ func vfUserHitChance(v ParamsVerifyer, item servicetypes.UserHitChance) (service
 	item.Darkness, err = v.bool(item.Darkness, ts.PfnDarkness)
 	if err != nil {
 		return servicetypes.UserHitChance{}, err
+	}
+
+	return item, nil
+}
+
+func vfUserLookupHitChance(v ParamsVerifyer, item servicetypes.UserLookupHitChance) (servicetypes.UserLookupHitChance, error) {
+	var err error
+
+	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynStats)
+	if err != nil {
+		return servicetypes.UserLookupHitChance{}, err
+	}
+
+	item.Char, err = v.objPtr(item.Char, ts.PfnMonster, vfUserCharHitChance)
+	if err != nil {
+		return servicetypes.UserLookupHitChance{}, err
+	}
+
+	item.Aeon, err = v.objPtr(item.Aeon, ts.PfnAeon, vfUserAeonHitChance)
+	if err != nil {
+		return servicetypes.UserLookupHitChance{}, err
 	}
 
 	return item, nil
@@ -283,17 +294,7 @@ func vfUserOverridesHitChance(v ParamsVerifyer, item servicetypes.UserOverridesH
 func vfTargetHitChance(v ParamsVerifyer, item servicetypes.TargetHitChance) (servicetypes.TargetHitChance, error) {
 	var err error
 
-	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynStats)
-	if err != nil {
-		return servicetypes.TargetHitChance{}, err
-	}
-
-	item.Char, err = v.objPtr(item.Char, ts.PfnChar, vfTargetCharHitChance)
-	if err != nil {
-		return servicetypes.TargetHitChance{}, err
-	}
-
-	item.Aeon, err = v.objPtr(item.Aeon, ts.PfnAeon, vfTargetAeonHitChance)
+	item.Lookup, err = v.objPtr(item.Lookup, ts.PfnLookup, vfTargetLookupHitChance)
 	if err != nil {
 		return servicetypes.TargetHitChance{}, err
 	}
@@ -326,6 +327,27 @@ func vfTargetHitChance(v ParamsVerifyer, item servicetypes.TargetHitChance) (ser
 	item.Sleep, err = v.bool(item.Sleep, ts.PfnSleep)
 	if err != nil {
 		return servicetypes.TargetHitChance{}, err
+	}
+
+	return item, nil
+}
+
+func vfTargetLookupHitChance(v ParamsVerifyer, item servicetypes.TargetLookupHitChance) (servicetypes.TargetLookupHitChance, error) {
+	var err error
+
+	item.Monster, err = v.objPtr(item.Monster, ts.PfnMonster, vfMonsterLookupDynStats)
+	if err != nil {
+		return servicetypes.TargetLookupHitChance{}, err
+	}
+
+	item.Char, err = v.objPtr(item.Char, ts.PfnMonster, vfTargetCharHitChance)
+	if err != nil {
+		return servicetypes.TargetLookupHitChance{}, err
+	}
+
+	item.Aeon, err = v.objPtr(item.Aeon, ts.PfnAeon, vfTargetAeonHitChance)
+	if err != nil {
+		return servicetypes.TargetLookupHitChance{}, err
 	}
 
 	return item, nil

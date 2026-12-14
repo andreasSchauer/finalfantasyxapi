@@ -644,8 +644,7 @@ func getFieldDocTargetCustomDamage() []FieldDoc {
 				Field:       ts.PfnElementalResists,
 				Type:        "array[elementalResist]",
 				Description: "Specify the target's elemental resists.",
-				MaxArrayLen: h.GetIntPtr(len(lookup.L.Elements)),
-				ChildProps:  getFieldDocElementalResist(),
+				ChildProps:  getFieldDocElemResists(),
 			},
 			{
 				Field:       ts.PfnProperties,
@@ -658,6 +657,7 @@ func getFieldDocTargetCustomDamage() []FieldDoc {
 		},
 	)
 }
+
 
 func getFieldDocTargetFieldsDamage() []FieldDoc {
 	return []FieldDoc{
@@ -758,9 +758,9 @@ func getFieldDocTargetOverridesDamage() []FieldDoc {
 		{
 			Field:       ts.PfnElementalResists,
 			Type:        "array[elementalResist]",
-			Description: "Override the target's elemental resists. Works on a per-entry basis. Non-existing elemental resists will be added, existing elemental resists will be replaced. A neutral affinity removes an existing elemental resistance.",
+			Description: "Override the target's elemental resists.",
 			MaxArrayLen: h.GetIntPtr(len(lookup.L.Elements)),
-			ChildProps:  getFieldDocElementalResist(),
+			ChildProps:  getFieldDocElemResistsOV(),
 		},
 		{
 			Field:       ts.PfnProperties,
@@ -849,21 +849,88 @@ func getFieldDocTargetStatusesDamage() []FieldDoc {
 	}
 }
 
-func getFieldDocElementalResist() []FieldDoc {
+
+func getFieldDocElemResists() []FieldDoc {
 	return []FieldDoc{
 		{
-			Field:       ts.PfnElementID,
-			Type:        "int (id: element)",
-			Required:    true,
-			MinVal:      h.GetInt32Ptr(1),
-			MaxVal:      h.GetInt32Ptr(int32(len(lookup.L.Elements))),
-			Description: "Specify the targeted element.",
+			Field: ts.PfnFire,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			DefaultVal: string(database.ElementalAffinityNeutral),
+			Description: "Specify the target's fire resistance.",
 		},
 		{
-			Field:       ts.PfnAccSource,
-			Type:        "string (enum: elementalAffinity)",
-			EnumValues:  enums.T.ElementalAffinity.Strings(),
-			Description: "The targeted element's affinity.",
+			Field: ts.PfnLightning,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			DefaultVal: string(database.ElementalAffinityNeutral),
+			Description: "Specify the target's lightning resistance.",
 		},
+		{
+			Field: ts.PfnWater,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			DefaultVal: string(database.ElementalAffinityNeutral),
+			Description: "Specify the target's water resistance.",
+		},
+		{
+			Field: ts.PfnIce,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			DefaultVal: string(database.ElementalAffinityNeutral),
+			Description: "Specify the target's ice resistance.",
+		},
+		{
+			Field: ts.PfnHoly,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			DefaultVal: string(database.ElementalAffinityNeutral),
+			Description: "Specify the target's holy resistance.",
+		},
+	}
+}
+
+func getFieldDocElemResistsOV() []FieldDoc {
+	return []FieldDoc{
+		{
+			Field: ts.PfnFire,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			Description: "Override the target's fire resistance.",
+		},
+		{
+			Field: ts.PfnLightning,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			Description: "Override the target's lightning resistance.",
+		},
+		{
+			Field: ts.PfnWater,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			Description: "Override the target's water resistance.",
+		},
+		{
+			Field: ts.PfnIce,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			Description: "Override the target's ice resistance.",
+		},
+		{
+			Field: ts.PfnHoly,
+			Type: "string (enum: elementalAffinity)",
+			EnumValues: affinityVals(),
+			Description: "Override the target's holy resistance.",
+		},
+	}
+}
+
+func affinityVals() []string {
+	return []string{
+		string(database.ElementalAffinityNeutral),
+		string(database.ElementalAffinityWeak),
+		string(database.ElementalAffinityHalved),
+		string(database.ElementalAffinityImmune),
+		string(database.ElementalAffinityAbsorb),
 	}
 }

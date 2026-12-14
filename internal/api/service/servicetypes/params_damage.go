@@ -68,34 +68,38 @@ type ClassDamage struct {
 // ======== user ========
 
 type UserDamage struct {
-	Monster     *MonsterLookupDynFull `json:"monster,omitempty"`
-	Char        *UserCharDamage       `json:"char,omitempty"`
-	Aeon        *UserAeonDamage       `json:"aeon,omitempty"`
-	Custom      *UserCustomDamage     `json:"custom,omitempty"`
-	Overrides   *UserOverridesDamage  `json:"overrides,omitempty"`
+	Lookup    *UserLookupDamage    `json:"lookup,omitempty"`
+	Custom    *UserCustomDamage    `json:"custom,omitempty"`
+	Overrides *UserOverridesDamage `json:"overrides,omitempty"`
 	UserGlobalsDamage
 }
 
+type UserLookupDamage struct {
+	Monster *MonsterLookupDynFull `json:"monster,omitempty"`
+	Char    *UserCharDamage       `json:"char,omitempty"`
+	Aeon    *UserAeonDamage       `json:"aeon,omitempty"`
+}
+
 type UserGlobalsDamage struct {
-	CurrentHP   int32	`json:"current_hp"`
-	CurrentMP   int32	`json:"current_mp"`
-	CheerStacks int32	`json:"cheer_stacks"`
-	FocusStacks int32	`json:"focus_stacks"`
-	Berserk		bool	`json:"berserk"`
-	PowerBreak	bool	`json:"power_break"`
-	MagicBreak	bool	`json:"magic_break"`
+	CurrentHP   int32 `json:"current_hp"`
+	CurrentMP   int32 `json:"current_mp"`
+	CheerStacks int32 `json:"cheer_stacks"`
+	FocusStacks int32 `json:"focus_stacks"`
+	Berserk     bool  `json:"berserk"`
+	PowerBreak  bool  `json:"power_break"`
+	MagicBreak  bool  `json:"magic_break"`
 }
 
 type UserCharDamage struct {
-	CharLookupAutoAbilities
+	CharLookupAA
 	UserFieldsDamage
 	UserFieldsDamageChar
 }
 
 type UserFieldsDamageChar struct {
-	QuartetOf9    bool    `json:"quartet_of_9"`
-	ClstlWpn      bool    `json:"clstl_wpn"`
-	BombWpn       bool    `json:"bomb_wpn"`
+	QuartetOf9 bool `json:"quartet_of_9"`
+	ClstlWpn   bool `json:"clstl_wpn"`
+	BombWpn    bool `json:"bomb_wpn"`
 }
 
 type UserAeonDamage struct {
@@ -144,25 +148,29 @@ type UserOverridesDamage struct {
 // ======== target ========
 
 type TargetDamage struct {
-	Monster     *MonsterLookupDynFull  `json:"monster,omitempty"`
-	Char        *TargetCharDamage      `json:"char,omitempty"`
-	Aeon        *TargetAeonDamage      `json:"aeon,omitempty"`
-	Custom      *TargetCustomDamage    `json:"custom,omitempty"`
-	Overrides   *TargetOverridesDamage `json:"overrides,omitempty"`
+	Lookup    *TargetLookupDamage    `json:"lookup,omitempty"`
+	Custom    *TargetCustomDamage    `json:"custom,omitempty"`
+	Overrides *TargetOverridesDamage `json:"overrides,omitempty"`
 	TargetGlobalsDamage
 }
 
+type TargetLookupDamage struct {
+	Monster *MonsterLookupDynFull `json:"monster,omitempty"`
+	Char    *TargetCharDamage     `json:"char,omitempty"`
+	Aeon    *TargetAeonDamage     `json:"aeon,omitempty"`
+}
+
 type TargetGlobalsDamage struct {
-	CurrentHP   int32                  `json:"current_hp"`
-	CurrentMP   int32                  `json:"current_mp"`
-	CurrentTick *int32                 `json:"current_tick"`
-	CheerStacks int32                  `json:"cheer_stacks"`
-	FocusStacks int32                  `json:"focus_stacks"`
-	Statuses    *TargetStatusesDamage  `json:"statuses"`
+	CurrentHP   int32                 `json:"current_hp"`
+	CurrentMP   int32                 `json:"current_mp"`
+	CurrentTick *int32                `json:"current_tick"`
+	CheerStacks int32                 `json:"cheer_stacks"`
+	FocusStacks int32                 `json:"focus_stacks"`
+	Statuses    *TargetStatusesDamage `json:"statuses"`
 }
 
 type TargetCharDamage struct {
-	CharLookupAutoAbilities
+	CharLookupAA
 	TargetFieldsDamage
 }
 
@@ -173,19 +181,26 @@ type TargetAeonDamage struct {
 
 type TargetCustomDamage struct {
 	TargetFieldsDamage
-	DefensePlus      int32             `json:"defense_plus"`
-	MagDefPlus       int32             `json:"mag_def_plus"`
-	ElementalResists ElemResists	   `json:"elemental_resists"`
-	Properties       []int32           `json:"properties"`
+	DefensePlus      int32       `json:"defense_plus"`
+	MagDefPlus       int32       `json:"mag_def_plus"`
+	ElementalResists ElemResists `json:"elemental_resists"`
+	Properties       []int32     `json:"properties"`
 }
 
-
 type ElemResists struct {
-	Fire		float64
-	Lightning	float64
-	Water		float64
-	Ice			float64
-	Holy		float64
+	Fire      float64
+	Lightning float64
+	Water     float64
+	Ice       float64
+	Holy      float64
+}
+
+type ElemResistsOV struct {
+	Fire      *float64
+	Lightning *float64
+	Water     *float64
+	Ice       *float64
+	Holy      *float64
 }
 
 type TargetFieldsDamage struct {
@@ -197,39 +212,38 @@ type TargetFieldsDamage struct {
 }
 
 type TargetOverridesDamage struct {
-	MaxHP            *int32            `json:"max_hp,omitempty"`
-	MaxMP            *int32            `json:"max_mp,omitempty"`
-	Defense          *int32            `json:"defense,omitempty"`
-	MagicDefense     *int32            `json:"magic_defense,omitempty"`
-	Agility          *int32            `json:"agility,omitempty"`
-	DefensePlus      *int32            `json:"defense_plus,omitempty"`
-	MagDefPlus       *int32            `json:"mag_def_plus,omitempty"`
-	ElementalResists []ElementalResist `json:"elemental_resists,omitempty"`
-	Properties       []int32           `json:"properties,omitempty"`
+	MaxHP            *int32         `json:"max_hp,omitempty"`
+	MaxMP            *int32         `json:"max_mp,omitempty"`
+	Defense          *int32         `json:"defense,omitempty"`
+	MagicDefense     *int32         `json:"magic_defense,omitempty"`
+	Agility          *int32         `json:"agility,omitempty"`
+	DefensePlus      *int32         `json:"defense_plus,omitempty"`
+	MagDefPlus       *int32         `json:"mag_def_plus,omitempty"`
+	ElementalResists *ElemResistsOV `json:"elemental_resists,omitempty"`
+	Properties       []int32        `json:"properties,omitempty"`
 }
 
 type TargetStatusesDamage struct {
-	SlowHaste	*string		`json:"slow_haste"`
-	Threaten	bool		`json:"threaten"`
-	Zombie		bool		`json:"zombie"`
-	ArmorBreak	bool		`json:"armbor_break"`
-	MentalBreak	bool		`json:"mental_break"`
-	NulBlaze	bool		`json:"nul_blaze"`
-	NulShock	bool		`json:"nul_shock"`
-	NulTide		bool		`json:"nul_tide"`
-	NulFrost	bool		`json:"nul_frost"`
-	Protect		bool		`json:"protect"`
-	Shell		bool		`json:"shell"`
-	Boost		bool		`json:"boost"`
-	Defend		bool		`json:"defend"`
-	Shield		bool		`json:"shield"`
+	SlowHaste   *string `json:"slow_haste"`
+	Threaten    bool    `json:"threaten"`
+	Zombie      bool    `json:"zombie"`
+	ArmorBreak  bool    `json:"armbor_break"`
+	MentalBreak bool    `json:"mental_break"`
+	NulBlaze    bool    `json:"nul_blaze"`
+	NulShock    bool    `json:"nul_shock"`
+	NulTide     bool    `json:"nul_tide"`
+	NulFrost    bool    `json:"nul_frost"`
+	Protect     bool    `json:"protect"`
+	Shell       bool    `json:"shell"`
+	Boost       bool    `json:"boost"`
+	Defend      bool    `json:"defend"`
+	Shield      bool    `json:"shield"`
 }
 
 type ElementalResist struct {
 	ElementID int32  `json:"element_id"`
 	Affinity  string `json:"affinity"`
 }
-
 
 // ======== other ========
 

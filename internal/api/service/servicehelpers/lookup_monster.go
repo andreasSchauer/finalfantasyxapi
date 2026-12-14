@@ -11,18 +11,85 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/handlerinput"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
+	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
 
-func GetCombatUserFromMonLookup[T any](ml T, assembleFn func(T) (apitypes.Monster, error)) (servicetypes.CombatUser, []string, error) {
-	mon, err := assembleFn(ml)
+func GetUserMonLookup(ml servicetypes.MonsterLookup) (servicetypes.CombatUser, []string, error) {
+	mon, err := QuickAssembleMonLookup(ml)
 	if err != nil {
 		return servicetypes.CombatUser{}, nil, err
 	}
 
 	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
+	user := userMonInit(mon, monRaw)
 
-	combatUser := servicetypes.CombatUser{
+	return user, monRaw.AutoAbilities, nil
+}
+
+func GetTargetMonLookup(ml servicetypes.MonsterLookup) (servicetypes.CombatTarget, []string, error) {
+	mon, err := QuickAssembleMonLookup(ml)
+	if err != nil {
+		return servicetypes.CombatTarget{}, nil, err
+	}
+
+	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
+	target := targetMonInit(mon, monRaw)
+
+	return target, monRaw.AutoAbilities, nil
+}
+
+func GetUserMonLookupDynStats(ml servicetypes.MonsterLookupDynStats) (servicetypes.CombatUser, []string, error) {
+	mon, err := QuickAssembleMonDynStats(ml)
+	if err != nil {
+		return servicetypes.CombatUser{}, nil, err
+	}
+
+	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
+	user := userMonInit(mon, monRaw)
+
+	return user, monRaw.AutoAbilities, nil
+}
+
+func GetTargetMonLookupDynStats(ml servicetypes.MonsterLookupDynStats) (servicetypes.CombatTarget, []string, error) {
+	mon, err := QuickAssembleMonDynStats(ml)
+	if err != nil {
+		return servicetypes.CombatTarget{}, nil, err
+	}
+
+	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
+	target := targetMonInit(mon, monRaw)
+
+	return target, monRaw.AutoAbilities, nil
+}
+
+func GetUserMonLookupDynFull(ml servicetypes.MonsterLookupDynFull) (servicetypes.CombatUser, []string, error) {
+	mon, err := QuickAssembleMonDynFull(ml)
+	if err != nil {
+		return servicetypes.CombatUser{}, nil, err
+	}
+
+	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
+	user := userMonInit(mon, monRaw)
+
+	return user, monRaw.AutoAbilities, nil
+}
+
+func GetTargetMonLookupDynFull(ml servicetypes.MonsterLookupDynFull) (servicetypes.CombatTarget, []string, error) {
+	mon, err := QuickAssembleMonDynFull(ml)
+	if err != nil {
+		return servicetypes.CombatTarget{}, nil, err
+	}
+
+	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
+	target := targetMonInit(mon, monRaw)
+
+	return target, monRaw.AutoAbilities, nil
+}
+
+
+func userMonInit(mon apitypes.Monster, monRaw seedtypes.Monster) servicetypes.CombatUser {
+	user := servicetypes.CombatUser{
 		Name: 			mon.Name,
 		Version: 		mon.Version,
 		Specification: 	mon.Specification,
@@ -38,16 +105,67 @@ func GetCombatUserFromMonLookup[T any](ml T, assembleFn func(T) (apitypes.Monste
 	}
 
 	if MonHasAppliedStatus(mon) {
-		combatUser.Statuses = append(combatUser.Statuses, mon.AppliedState.AppliedStatus.StatusCondition.Name)
+		user.Statuses = append(user.Statuses, mon.AppliedState.AppliedStatus.StatusCondition.Name)
 	}
 
-	return combatUser, monRaw.AutoAbilities, nil
+	return user
 }
 
+func targetMonInit(mon apitypes.Monster, monRaw seedtypes.Monster) servicetypes.CombatTarget {
+	target := servicetypes.CombatTarget{
+		Name: 				mon.Name,
+		Version: 			mon.Version,
+		Specification: 		mon.Specification,
+		Party: 				servicetypes.BattlePartyOpponent,
+		Distance: 			mon.Distance,
+		MaxHP: 				th.GetBaseStatVal("hp", mon.BaseStats),
+		MaxMP: 				th.GetBaseStatVal("mp", mon.BaseStats),
+		Defense: 			th.GetBaseStatVal("defense", mon.BaseStats),
+		Agility: 			th.GetBaseStatVal("agility", mon.BaseStats),
+		MagicDefense:		th.GetBaseStatVal("magic defense", mon.BaseStats),
+		Luck: 				th.GetBaseStatVal("luck", mon.BaseStats),
+		Evasion: 			th.GetBaseStatVal("evasion", mon.BaseStats),
+		StatusResists:  	statusResistMap(mon.StatusResists, mon.StatusImmunities),
+		ElementalResists:	elemResistMap(mon.ElemResists),
+		Properties: 		monRaw.Properties,
+	}
+
+	if MonHasAppliedStatus(mon) {
+		target.Statuses = append(target.Statuses, mon.AppliedState.AppliedStatus.StatusCondition.Name)
+	}
+
+	return target
+}
 
 
 func QuickAssembleMonLookup(ml servicetypes.MonsterLookup) (apitypes.Monster, error) {
 	return QuickAssembleMon(ml.MonsterID, ml.AltState)
+}
+
+func QuickAssembleMonDynStats(monLookup servicetypes.MonsterLookupDynStats) (apitypes.Monster, error) {
+	mon, err := QuickAssembleMon(monLookup.MonsterID, monLookup.AltState)
+	if err != nil {
+		return apitypes.Monster{}, err
+	}
+
+	applyRonsoStats(&mon, monLookup.KimahriStats)
+	applyPossessedAeonStats(&mon, monLookup.YunaStats, monLookup.Battles)
+
+	return mon, nil
+}
+
+func QuickAssembleMonDynFull(monLookup servicetypes.MonsterLookupDynFull) (apitypes.Monster, error) {
+	mon, err := QuickAssembleMonDynStats(monLookup.MonsterLookupDynStats)
+	if err != nil {
+		return apitypes.Monster{}, err
+	}
+
+	err = applyOmnisElements(&mon, monLookup.OmnisElements)
+	if err != nil {
+		return apitypes.Monster{}, err
+	}
+
+	return mon, err
 }
 
 func QuickAssembleMon(monID int32, altStatePtr *int32) (apitypes.Monster, error) {
@@ -86,33 +204,6 @@ func QuickAssembleMon(monID int32, altStatePtr *int32) (apitypes.Monster, error)
 
 	return monster, nil
 }
-
-func QuickAssembleMonDynStats(monLookup servicetypes.MonsterLookupDynStats) (apitypes.Monster, error) {
-	mon, err := QuickAssembleMon(monLookup.MonsterID, monLookup.AltState)
-	if err != nil {
-		return apitypes.Monster{}, err
-	}
-
-	applyRonsoStats(&mon, monLookup.KimahriStats)
-	applyPossessedAeonStats(&mon, monLookup.YunaStats, monLookup.Battles)
-
-	return mon, nil
-}
-
-func QuickAssembleMonDynFull(monLookup servicetypes.MonsterLookupDynFull) (apitypes.Monster, error) {
-	mon, err := QuickAssembleMonDynStats(monLookup.MonsterLookupDynStats)
-	if err != nil {
-		return apitypes.Monster{}, err
-	}
-
-	err = applyOmnisElements(&mon, monLookup.OmnisElements)
-	if err != nil {
-		return apitypes.Monster{}, err
-	}
-
-	return mon, err
-}
-
 
 func applyRonsoStats(mon *apitypes.Monster, kimahriStats *servicetypes.KimahriStats) {
 	allowedStatIDs := []int32{1, 3, 5, 7}
