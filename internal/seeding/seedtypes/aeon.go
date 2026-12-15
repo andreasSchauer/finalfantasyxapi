@@ -53,3 +53,11 @@ func (a Aeon) GetResParamsNamed() ResParamsNamed {
 		Name: a.Name,
 	}
 }
+
+func (a Aeon) GetName() string {
+	return a.Name
+}
+
+func (a Aeon) GetWpnRange() int32 {
+	return a.WpnRange
+}

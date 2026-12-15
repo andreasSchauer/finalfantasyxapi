@@ -14,77 +14,32 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
+func getMonsterCombatant[C, L any](ml L, fns monLookupFns[C, L]) (C, error) {
+	var zero C
 
-func GetUserMonLookup(ml servicetypes.MonsterLookup) (servicetypes.CombatUser, []string, error) {
-	mon, err := QuickAssembleMonLookup(ml)
+	combatant, autoAbilities, err := lookupMonsterCombatant(ml, fns.lookupFn, fns.initFn)
 	if err != nil {
-		return servicetypes.CombatUser{}, nil, err
+		return zero, err
 	}
 
-	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
-	user := userMonInit(mon, monRaw)
+	buffs := getAutoAbilityBuffs(autoAbilities)
+	fns.autoAbilityFn(&combatant, buffs)
 
-	return user, monRaw.AutoAbilities, nil
+	return combatant, nil
 }
 
-func GetTargetMonLookup(ml servicetypes.MonsterLookup) (servicetypes.CombatTarget, []string, error) {
-	mon, err := QuickAssembleMonLookup(ml)
+func lookupMonsterCombatant[C, L any](ml L, lookupFn func(L) (apitypes.Monster, error), initFn func(apitypes.Monster, seedtypes.Monster) C) (C, []string, error) {
+	var zero C
+
+	mon, err := lookupFn(ml)
 	if err != nil {
-		return servicetypes.CombatTarget{}, nil, err
+		return zero, nil, err
 	}
 
 	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
-	target := targetMonInit(mon, monRaw)
+	combatant := initFn(mon, monRaw)
 
-	return target, monRaw.AutoAbilities, nil
-}
-
-func GetUserMonLookupDynStats(ml servicetypes.MonsterLookupDynStats) (servicetypes.CombatUser, []string, error) {
-	mon, err := QuickAssembleMonDynStats(ml)
-	if err != nil {
-		return servicetypes.CombatUser{}, nil, err
-	}
-
-	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
-	user := userMonInit(mon, monRaw)
-
-	return user, monRaw.AutoAbilities, nil
-}
-
-func GetTargetMonLookupDynStats(ml servicetypes.MonsterLookupDynStats) (servicetypes.CombatTarget, []string, error) {
-	mon, err := QuickAssembleMonDynStats(ml)
-	if err != nil {
-		return servicetypes.CombatTarget{}, nil, err
-	}
-
-	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
-	target := targetMonInit(mon, monRaw)
-
-	return target, monRaw.AutoAbilities, nil
-}
-
-func GetUserMonLookupDynFull(ml servicetypes.MonsterLookupDynFull) (servicetypes.CombatUser, []string, error) {
-	mon, err := QuickAssembleMonDynFull(ml)
-	if err != nil {
-		return servicetypes.CombatUser{}, nil, err
-	}
-
-	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
-	user := userMonInit(mon, monRaw)
-
-	return user, monRaw.AutoAbilities, nil
-}
-
-func GetTargetMonLookupDynFull(ml servicetypes.MonsterLookupDynFull) (servicetypes.CombatTarget, []string, error) {
-	mon, err := QuickAssembleMonDynFull(ml)
-	if err != nil {
-		return servicetypes.CombatTarget{}, nil, err
-	}
-
-	monRaw, _ := lookup.GetResourceByID(mon.ID, lookup.L.MonstersID)
-	target := targetMonInit(mon, monRaw)
-
-	return target, monRaw.AutoAbilities, nil
+	return combatant, monRaw.AutoAbilities, nil
 }
 
 

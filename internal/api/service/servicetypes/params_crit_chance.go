@@ -62,9 +62,25 @@ type UserCharCritChance struct {
 	UserFieldsCritChance
 }
 
+func (u UserCharCritChance) GetLookup() CharLookup {
+	return u.CharLookup
+}
+
+func (u UserCharCritChance) GetFields() UserFieldsCritChance {
+	return u.UserFieldsCritChance
+}
+
 type UserAeonCritChance struct {
 	AeonLookup
 	UserFieldsCritChance
+}
+
+func (u UserAeonCritChance) GetLookup() AeonLookup {
+	return u.AeonLookup
+}
+
+func (u UserAeonCritChance) GetFields() UserFieldsCritChance {
+	return u.UserFieldsCritChance
 }
 
 type UserCustomCritChance struct {
@@ -103,9 +119,25 @@ type TargetCharCritChance struct {
 	TargetFieldsCritChance
 }
 
+func (t TargetCharCritChance) GetLookup() CharLookup {
+	return t.CharLookup
+}
+
+func (t TargetCharCritChance) GetFields() TargetFieldsCritChance {
+	return t.TargetFieldsCritChance
+}
+
 type TargetAeonCritChance struct {
 	AeonLookup
 	TargetFieldsCritChance
+}
+
+func (t TargetAeonCritChance) GetLookup() AeonLookup {
+	return t.AeonLookup
+}
+
+func (t TargetAeonCritChance) GetFields() TargetFieldsCritChance {
+	return t.TargetFieldsCritChance
 }
 
 type TargetCustomCritChance struct {

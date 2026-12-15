@@ -92,6 +92,18 @@ type UserGlobalsDamage struct {
 
 type UserCharDamage struct {
 	CharLookupAA
+	CharUserFieldsDamage
+}
+
+func (u UserCharDamage) GetLookup() CharLookupAA {
+	return u.CharLookupAA
+}
+
+func (u UserCharDamage) GetFields() CharUserFieldsDamage {
+	return u.CharUserFieldsDamage
+}
+
+type CharUserFieldsDamage struct {
 	UserFieldsDamage
 	UserFieldsDamageChar
 }
@@ -105,6 +117,14 @@ type UserFieldsDamageChar struct {
 type UserAeonDamage struct {
 	AeonLookup
 	UserFieldsDamage
+}
+
+func (u UserAeonDamage) GetLookup() AeonLookup {
+	return u.AeonLookup
+}
+
+func (u UserAeonDamage) GetFields() UserFieldsDamage {
+	return u.UserFieldsDamage
 }
 
 type UserCustomDamage struct {
@@ -174,9 +194,25 @@ type TargetCharDamage struct {
 	TargetFieldsDamage
 }
 
+func (t TargetCharDamage) GetLookup() CharLookupAA {
+	return t.CharLookupAA
+}
+
+func (t TargetCharDamage) GetFields() TargetFieldsDamage {
+	return t.TargetFieldsDamage
+}
+
 type TargetAeonDamage struct {
 	AeonLookup
 	TargetFieldsDamage
+}
+
+func (t TargetAeonDamage) GetLookup() AeonLookup {
+	return t.AeonLookup
+}
+
+func (t TargetAeonDamage) GetFields() TargetFieldsDamage {
+	return t.TargetFieldsDamage
 }
 
 type TargetCustomDamage struct {

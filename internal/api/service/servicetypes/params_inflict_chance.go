@@ -55,8 +55,24 @@ type UserCharInflictChance struct {
 	CharLookupAA
 }
 
+func (u UserCharInflictChance) GetLookup() CharLookupAA {
+	return u.CharLookupAA
+}
+
+func (u UserCharInflictChance) GetFields() struct{} {
+	return struct{}{}
+}
+
 type UserAeonInflictChance struct {
 	AeonLookup
+}
+
+func (u UserAeonInflictChance) GetLookup() AeonLookup {
+	return u.AeonLookup
+}
+
+func (u UserAeonInflictChance) GetFields() struct{} {
+	return struct{}{}
 }
 
 type UserCustomInflictChance struct {
@@ -90,8 +106,24 @@ type TargetCharInflictChance struct {
 	CharLookupAA
 }
 
+func (t TargetCharInflictChance) GetLookup() CharLookupAA {
+	return t.CharLookupAA
+}
+
+func (t TargetCharInflictChance) GetFields() struct{} {
+	return struct{}{}
+}
+
 type TargetAeonInflictChance struct {
 	AeonLookup
+}
+
+func (t TargetAeonInflictChance) GetLookup() AeonLookup {
+	return t.AeonLookup
+}
+
+func (t TargetAeonInflictChance) GetFields() struct{} {
+	return struct{}{}
 }
 
 type TargetCustomInflictChance struct {

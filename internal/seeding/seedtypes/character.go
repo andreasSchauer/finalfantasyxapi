@@ -58,6 +58,14 @@ func (c Character) String() string {
 	return fmt.Sprintf("character %s", c.Name)
 }
 
+func (c Character) GetName() string {
+	return c.Name
+}
+
+func (c Character) GetWpnRange() int32 {
+	return c.WpnRange
+}
+
 type SphereGrid struct {
 	ID   int32                   `json:"id"`
 	Type database.SphereGridType `json:"type"`

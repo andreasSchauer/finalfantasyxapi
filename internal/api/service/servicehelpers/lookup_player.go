@@ -9,31 +9,53 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
-func GetUserAeonLookup(al servicetypes.AeonLookup) (servicetypes.CombatUser, []string) {
-	aeon, _ := lookup.GetResourceByID(al.AeonID, lookup.L.AeonsID)
-	autoAbilities := getAeonAutoAbilities(aeon)
+func getPlayerCombatant[C, L, F any, P servicetypes.PlayerType](pl servicetypes.PlayerLookup[L, F], fns playerLookupFns[C, L, F, P]) C {
+	combatant, autoAbilities := lookupPlayerCombatant(pl.GetLookup(), fns.lookupFn, fns.initFn)
 
-	user := servicetypes.CombatUser{
-		Name:     aeon.Name,
-		Party:    servicetypes.BattlePartyPlayer,
-		Distance: 1,
-		Weapon:   getStdUserWpn(aeon.WpnRange),
+	if fns.fieldsFn != nil {
+		fns.fieldsFn(&combatant, pl.GetFields())
 	}
 
-	return user, autoAbilities
+	if len(autoAbilities) > 0 {
+		buffs := getAutoAbilityBuffs(autoAbilities)
+		fns.autoAbilityFn(&combatant, buffs)
+	}
+
+	return combatant
 }
 
-func GetTargetAeonLookup(al servicetypes.AeonLookup) (servicetypes.CombatTarget, []string) {
+func noFields[C any](*C, struct{}) {}
+
+func lookupPlayerCombatant[C, L any, P servicetypes.PlayerType](pl L, lookupFn func(L) (P, []string), initFn func(P) C) (C, []string) {
+	player, autoAbilities := lookupFn(pl)
+	combatant := initFn(player)
+
+	return combatant, autoAbilities
+}
+
+func getCharFromLookup(cl servicetypes.CharLookup) (seedtypes.Character, []string) {
+	char, _ := lookup.GetResourceByID(cl.CharID, lookup.L.CharactersID)
+
+	return char, nil
+}
+
+func getCharFromLookupAA(cl servicetypes.CharLookupAA) (seedtypes.Character, []string) {
+	char, _ := lookup.GetResourceByID(cl.CharID, lookup.L.CharactersID)
+	var autoAbilities []string
+
+	for _, id := range cl.AutoAbilities {
+		autoAbility, _ := lookup.GetResourceByID(id, lookup.L.AutoAbilitiesID)
+		autoAbilities = append(autoAbilities, autoAbility.Name)
+	}
+
+	return char, autoAbilities
+}
+
+func getAeonFromLookup(al servicetypes.AeonLookup) (seedtypes.Aeon, []string) {
 	aeon, _ := lookup.GetResourceByID(al.AeonID, lookup.L.AeonsID)
 	autoAbilities := getAeonAutoAbilities(aeon)
 
-	target := servicetypes.CombatTarget{
-		Name:     aeon.Name,
-		Party:    servicetypes.BattlePartyPlayer,
-		Distance: 1,
-	}
-
-	return target, autoAbilities
+	return aeon, autoAbilities
 }
 
 func getAeonAutoAbilities(aeon seedtypes.Aeon) []string {
@@ -46,54 +68,18 @@ func getAeonAutoAbilities(aeon seedtypes.Aeon) []string {
 	return autoAbilities
 }
 
-func GetUserCharLookup(cl servicetypes.CharLookup) servicetypes.CombatUser {
-	char, _ := lookup.GetResourceByID(cl.CharID, lookup.L.CharactersID)
-	return userCharInit(char)
-}
-
-func GetUserCharLookupAA(cl servicetypes.CharLookupAA) (servicetypes.CombatUser, []string) {
-	char, autoAbilities := GetCharFromLookupAA(cl)
-	user := userCharInit(char)
-
-	return user, autoAbilities
-}
-
-func GetTargetCharLookup(cl servicetypes.CharLookup) servicetypes.CombatTarget {
-	char, _ := lookup.GetResourceByID(cl.CharID, lookup.L.CharactersID)
-	return targetCharInit(char)
-}
-
-func GetTargetCharLookupAA(cl servicetypes.CharLookupAA) (servicetypes.CombatTarget, []string) {
-	char, autoAbilities := GetCharFromLookupAA(cl)
-	target := targetCharInit(char)
-
-	return target, autoAbilities
-}
-
-func GetCharFromLookupAA(cl servicetypes.CharLookupAA) (seedtypes.Character, []string) {
-	char, _ := lookup.GetResourceByID(cl.CharID, lookup.L.CharactersID)
-	var autoAbilities []string
-
-	for _, id := range cl.AutoAbilities {
-		autoAbility, _ := lookup.GetResourceByID(id, lookup.L.AutoAbilitiesID)
-		autoAbilities = append(autoAbilities, autoAbility.Name)
-	}
-
-	return char, autoAbilities
-}
-
-func userCharInit(char seedtypes.Character) servicetypes.CombatUser {
+func userPlayerInit[P servicetypes.PlayerType](u P) servicetypes.CombatUser {
 	return servicetypes.CombatUser{
-		Name:     char.Name,
+		Name:     u.GetName(),
 		Party:    servicetypes.BattlePartyPlayer,
 		Distance: 1,
-		Weapon:   getStdUserWpn(char.WpnRange),
+		Weapon:   getStdUserWpn(u.GetWpnRange()),
 	}
 }
 
-func targetCharInit(char seedtypes.Character) servicetypes.CombatTarget {
+func targetPlayerInit[P servicetypes.PlayerType](t P) servicetypes.CombatTarget {
 	return servicetypes.CombatTarget{
-		Name:     char.Name,
+		Name:     t.GetName(),
 		Party:    servicetypes.BattlePartyPlayer,
 		Distance: 1,
 	}

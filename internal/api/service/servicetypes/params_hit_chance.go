@@ -74,9 +74,25 @@ type UserCharHitChance struct {
 	UserFieldsHitChance
 }
 
+func (u UserCharHitChance) GetLookup() CharLookup {
+	return u.CharLookup
+}
+
+func (u UserCharHitChance) GetFields() UserFieldsHitChance {
+	return u.UserFieldsHitChance
+}
+
 type UserAeonHitChance struct {
 	AeonLookup
 	UserFieldsHitChance
+}
+
+func (u UserAeonHitChance) GetLookup() AeonLookup {
+	return u.AeonLookup
+}
+
+func (u UserAeonHitChance) GetFields() UserFieldsHitChance {
+	return u.UserFieldsHitChance
 }
 
 type UserCustomHitChance struct {
@@ -124,9 +140,25 @@ type TargetCharHitChance struct {
 	TargetFieldsHitChance
 }
 
+func (t TargetCharHitChance) GetLookup() CharLookup {
+	return t.CharLookup
+}
+
+func (t TargetCharHitChance) GetFields() TargetFieldsHitChance {
+	return t.TargetFieldsHitChance
+}
+
 type TargetAeonHitChance struct {
 	AeonLookup
 	TargetFieldsHitChance
+}
+
+func (t TargetAeonHitChance) GetLookup() AeonLookup {
+	return t.AeonLookup
+}
+
+func (t TargetAeonHitChance) GetFields() TargetFieldsHitChance {
+	return t.TargetFieldsHitChance
 }
 
 type TargetCustomHitChance struct {
