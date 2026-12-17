@@ -38,22 +38,15 @@ func safeDuplicateKey[T NonDuplicable](objPtr *T) string {
 	return obj.GetDuplicateKey()
 }
 
-type AbilityParams[C, O any] interface {
-	GetLookup() *AbilityLookup
+type CombatParams[L, C, O any] interface {
+	GetLookup() *L
 	GetCustom() *C
 	GetOverrides() *O
 }
 
-type CombatantParams[L, C, O any] interface {
-	GetLookup() *L // the struct with mon/char/aeon lookup
-	GetCustom() *C
-	GetOverrides() *O
-}
-
-type CombatantLookup[ML, CL, AL any] interface {
-	GetMonLookup() *ML
-	GetCharLookup() *CL
-	GetAeonLookup() *AL
+type CombatantParams[L, C, O, G any] interface {
+	CombatParams[L, C, O]
+	GetGlobalFields() G
 }
 
 type PlayerLookup[L, F any] interface {

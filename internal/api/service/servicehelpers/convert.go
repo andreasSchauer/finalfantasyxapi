@@ -55,7 +55,7 @@ func inflictedStatusMap(s []seedtypes.InflictedStatus) map[string]int32 {
 	return statuses
 }
 
-func inflictedStatusMapOv(s []servicetypes.InflictedStatus) map[string]int32 {
+func infStatusMapFromInput(s []servicetypes.InflictedStatus) map[string]int32 {
 	statuses := make(map[string]int32, len(s))
 
 	for _, is := range s {
@@ -80,7 +80,7 @@ func statusResistMap(s []apitypes.StatusResist, immunities []apiresource.Named) 
 	return resists
 }
 
-func statusResistMapOv(s []servicetypes.StatusResist) map[string]int32 {
+func statResMapFromInput(s []servicetypes.StatusResist) map[string]int32 {
 	resists := make(map[string]int32, len(s))
 
 	for _, sr := range s {
@@ -91,7 +91,17 @@ func statusResistMapOv(s []servicetypes.StatusResist) map[string]int32 {
 	return resists
 }
 
-func elemResistMap(s []apitypes.ElementalResist) map[string]float64 {
+func elemResistMap(er servicetypes.ElemResists) map[string]float64 {
+	return map[string]float64{
+		"fire":      er.Fire,
+		"lightning": er.Lightning,
+		"water":     er.Water,
+		"ice":       er.Ice,
+		"holy":      er.Holy,
+	}
+}
+
+func elemResistSliceToMap(s []apitypes.ElementalResist) map[string]float64 {
 	resists := make(map[string]float64, len(s))
 
 	for _, er := range s {
@@ -101,7 +111,7 @@ func elemResistMap(s []apitypes.ElementalResist) map[string]float64 {
 	return resists
 }
 
-func elemResistMapOv(s []servicetypes.ElementalResist) map[string]float64 {
+func elemResistSliceToMapOv(s []servicetypes.ElementalResist) map[string]float64 {
 	resists := make(map[string]float64, len(s))
 
 	for _, er := range s {

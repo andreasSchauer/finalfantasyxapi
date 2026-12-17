@@ -8,21 +8,29 @@ import (
 )
 
 func applyUserAutoAbilities(user *servicetypes.CombatUser, buffs AutoAbilityBuffs) {
-	if user.Party == servicetypes.BattlePartyOpponent {
+	switch user.Party {
+	case servicetypes.BattlePartyOpponent :
 		applyUserAutoAbilitiesMon(user, buffs)
 		return
+	case servicetypes.BattlePartyPlayer:
+		applyUserAutoAbilitiesPlayer(user, buffs)
+		return
+	default:
+		return
 	}
-
-	applyUserAutoAbilitiesPlayer(user, buffs)
 }
 
 func applyTargetAutoAbilities(target *servicetypes.CombatTarget, buffs AutoAbilityBuffs) {
-	if target.Party == servicetypes.BattlePartyOpponent {
+	switch target.Party {
+	case servicetypes.BattlePartyOpponent:
 		applyTargetAutoAbilitiesMon(target, buffs)
 		return
+	case servicetypes.BattlePartyPlayer:
+		applyTargetAutoAbilitiesPlayer(target, buffs)
+		return
+	default:
+		return
 	}
-
-	applyTargetAutoAbilitiesPlayer(target, buffs)
 }
 
 func applyUserAutoAbilitiesPlayer(user *servicetypes.CombatUser, buffs AutoAbilityBuffs) {

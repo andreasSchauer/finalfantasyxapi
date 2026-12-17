@@ -127,7 +127,6 @@ func overrideInflictedStatuses(ov []servicetypes.InflictedStatus, a map[string]i
 	return a
 }
 
-
 func OverrideAbilityDamage(a *servicetypes.CombatAbility, ov *servicetypes.AbilityOverridesDamage) {
 	if ov == nil {
 		return	

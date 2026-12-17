@@ -40,7 +40,6 @@ func buffsInit() AutoAbilityBuffs {
 }
 
 
-// after the user/target is received via lookup, this function gets called. custom users/targets don't call it
 func getAutoAbilityBuffs(autoAbilities []string) AutoAbilityBuffs {
 	buffs := buffsInit()
 
@@ -162,8 +161,6 @@ func (buffs *AutoAbilityBuffs) extractStatPlus(mc seedtypes.ModifierChange) {
 			return
 	}
 }
-
-
 
 func ToElemResists(resistMap map[string]float64) servicetypes.ElemResists {
 	return servicetypes.ElemResists{

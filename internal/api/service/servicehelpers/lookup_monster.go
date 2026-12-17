@@ -42,21 +42,20 @@ func lookupMonsterCombatant[C, L any](ml L, lookupFn func(L) (apitypes.Monster, 
 	return combatant, monRaw.AutoAbilities, nil
 }
 
-
 func userMonInit(mon apitypes.Monster, monRaw seedtypes.Monster) servicetypes.CombatUser {
 	user := servicetypes.CombatUser{
-		Name: 			mon.Name,
-		Version: 		mon.Version,
-		Specification: 	mon.Specification,
-		Party: 			servicetypes.BattlePartyOpponent,
-		Distance: 		mon.Distance,
-		MaxHP: 			th.GetBaseStatVal("hp", mon.BaseStats),
-		MaxMP: 			th.GetBaseStatVal("mp", mon.BaseStats),
-		Strength: 		th.GetBaseStatVal("strength", mon.BaseStats),
-		Magic: 			th.GetBaseStatVal("magic", mon.BaseStats),
-		Luck: 			th.GetBaseStatVal("luck", mon.BaseStats),
-		Accuracy: 		th.GetBaseStatVal("accuracy", mon.BaseStats),
-		Properties: 	monRaw.Properties,
+		Name:          mon.Name,
+		Version:       mon.Version,
+		Specification: mon.Specification,
+		Party:         servicetypes.BattlePartyOpponent,
+		Distance:      mon.Distance,
+		MaxHP:         th.GetBaseStatVal("hp", mon.BaseStats),
+		MaxMP:         th.GetBaseStatVal("mp", mon.BaseStats),
+		Strength:      th.GetBaseStatVal("strength", mon.BaseStats),
+		Magic:         th.GetBaseStatVal("magic", mon.BaseStats),
+		Luck:          th.GetBaseStatVal("luck", mon.BaseStats),
+		Accuracy:      th.GetBaseStatVal("accuracy", mon.BaseStats),
+		Properties:    monRaw.Properties,
 	}
 
 	if MonHasAppliedStatus(mon) {
@@ -68,21 +67,21 @@ func userMonInit(mon apitypes.Monster, monRaw seedtypes.Monster) servicetypes.Co
 
 func targetMonInit(mon apitypes.Monster, monRaw seedtypes.Monster) servicetypes.CombatTarget {
 	target := servicetypes.CombatTarget{
-		Name: 				mon.Name,
-		Version: 			mon.Version,
-		Specification: 		mon.Specification,
-		Party: 				servicetypes.BattlePartyOpponent,
-		Distance: 			mon.Distance,
-		MaxHP: 				th.GetBaseStatVal("hp", mon.BaseStats),
-		MaxMP: 				th.GetBaseStatVal("mp", mon.BaseStats),
-		Defense: 			th.GetBaseStatVal("defense", mon.BaseStats),
-		Agility: 			th.GetBaseStatVal("agility", mon.BaseStats),
-		MagicDefense:		th.GetBaseStatVal("magic defense", mon.BaseStats),
-		Luck: 				th.GetBaseStatVal("luck", mon.BaseStats),
-		Evasion: 			th.GetBaseStatVal("evasion", mon.BaseStats),
-		StatusResists:  	statusResistMap(mon.StatusResists, mon.StatusImmunities),
-		ElementalResists:	elemResistMap(mon.ElemResists),
-		Properties: 		monRaw.Properties,
+		Name:             mon.Name,
+		Version:          mon.Version,
+		Specification:    mon.Specification,
+		Party:            servicetypes.BattlePartyOpponent,
+		Distance:         mon.Distance,
+		MaxHP:            th.GetBaseStatVal("hp", mon.BaseStats),
+		MaxMP:            th.GetBaseStatVal("mp", mon.BaseStats),
+		Defense:          th.GetBaseStatVal("defense", mon.BaseStats),
+		Agility:          th.GetBaseStatVal("agility", mon.BaseStats),
+		MagicDefense:     th.GetBaseStatVal("magic defense", mon.BaseStats),
+		Luck:             th.GetBaseStatVal("luck", mon.BaseStats),
+		Evasion:          th.GetBaseStatVal("evasion", mon.BaseStats),
+		StatusResists:    statusResistMap(mon.StatusResists, mon.StatusImmunities),
+		ElementalResists: elemResistSliceToMap(mon.ElemResists),
+		Properties:       monRaw.Properties,
 	}
 
 	if MonHasAppliedStatus(mon) {
@@ -91,7 +90,6 @@ func targetMonInit(mon apitypes.Monster, monRaw seedtypes.Monster) servicetypes.
 
 	return target
 }
-
 
 func QuickAssembleMonLookup(ml servicetypes.MonsterLookup) (apitypes.Monster, error) {
 	return QuickAssembleMon(ml.MonsterID, ml.AltState)
@@ -168,7 +166,6 @@ func applyRonsoStats(mon *apitypes.Monster, kimahriStats *servicetypes.KimahriSt
 	}
 }
 
-
 func applyPossessedAeonStats(mon *apitypes.Monster, yunaStats *servicetypes.YunaStats, battles *int32) {
 	allowedStatIDs := []int32{1, 3, 4, 5, 6, 7, 9, 10}
 
@@ -191,12 +188,11 @@ func applyPossessedAeonStats(mon *apitypes.Monster, yunaStats *servicetypes.Yuna
 	mon.BaseStats = th.ReplaceBaseStats(mon.BaseStats, aeonStatMap, allowedStatIDs)
 }
 
-
 func applyOmnisElements(mon *apitypes.Monster, code *string) error {
 	if code == nil {
 		return nil
 	}
-	
+
 	circleCounts, err := th.GetOmnisCircleCounts(*code)
 	if err != nil {
 		return err
@@ -204,7 +200,6 @@ func applyOmnisElements(mon *apitypes.Monster, code *string) error {
 
 	return th.CalcOmnisElements(mon, circleCounts)
 }
-
 
 func getMonsterAgilityParams(mon *apitypes.Monster, agility int32) {
 	agilityTier := GetTierByAgility(agility)

@@ -66,7 +66,20 @@ func GetResources[T seedtypes.LookupableKey, K any](keys []K, lookup map[string]
 	return objects, nil
 }
 
+func IDsToNames[T seedtypes.IsNamed](ids []int32, lookup map[int32]T) ([]string, error) {
+	names := make([]string, len(ids))
 
+	for i, id := range ids {
+		obj, err := GetResourceByID(id, lookup)
+		if err != nil {
+			return nil, err
+		}
+
+		names[i] = obj.GetResParamsNamed().Name
+	}
+
+	return names, nil
+}
 
 func TypedRefsToResources[T seedtypes.LookupableKey](refs []seedtypes.AbilityReference, lookup map[string]T) ([]T, error) {
 	objects := make([]T, len(refs))

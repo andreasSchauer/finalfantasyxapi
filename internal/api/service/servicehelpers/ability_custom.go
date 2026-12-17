@@ -7,37 +7,47 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 )
 
-func PopulateCustomAbilityCombatFull(ac servicetypes.AbilityCustomCombatFull, a *servicetypes.CombatAbility) {
+func GetCustomAbility[T any](a T, populateFn func(T, *servicetypes.CombatAbility)) servicetypes.CombatAbility {
+	combatAbility := servicetypes.CombatAbility{
+		Name: "custom ability",
+	}
+
+	populateFn(a, &combatAbility)
+
+	return combatAbility
+}
+
+func PopulateCustomAbilityCombatFull(c servicetypes.AbilityCustomCombatFull, a *servicetypes.CombatAbility) {
 	PopulateCustomAbilityDamage(servicetypes.AbilityCustomDamage{
-		UseWpnProps:   ac.UseWpnProps,
-		AttackType:    ac.AttackType,
-		DamageType:    ac.DamageType,
-		HPDamage:      ac.HPDamage,
-		MPDamage:      ac.MPDamage,
-		CTBDamage:     ac.CTBDamage,
-		IsPiercing:    ac.IsPiercing,
-		BreakDmgLimit: ac.BreakDmgLimit,
-		ElementID:     ac.ElementID,
-		HitAmount:     ac.HitAmount,
-		ODTimeMax:     ac.ODTimeMax,
+		UseWpnProps:   c.UseWpnProps,
+		AttackType:    c.AttackType,
+		DamageType:    c.DamageType,
+		HPDamage:      c.HPDamage,
+		MPDamage:      c.MPDamage,
+		CTBDamage:     c.CTBDamage,
+		IsPiercing:    c.IsPiercing,
+		BreakDmgLimit: c.BreakDmgLimit,
+		ElementID:     c.ElementID,
+		HitAmount:     c.HitAmount,
+		ODTimeMax:     c.ODTimeMax,
 	}, a)
 
 	PopulateCustomAbilityCritChance(servicetypes.AbilityCustomCritChance{
-		Critical:        ac.Critical,
-		CriticalPlusVal: ac.CriticalPlusVal,
+		Critical:        c.Critical,
+		CriticalPlusVal: c.CriticalPlusVal,
 	}, a)
 
 	PopulateCustomAbilityHitChance(servicetypes.AbilityCustomHitChance{
-		Range:       ac.Range,
-		AccSource:   ac.AccSource,
-		HitRate:     ac.HitRate,
-		AccModifier: ac.AccModifier,
-		Darkable:    ac.Darkable,
-		Reflectable: ac.Reflectable,
+		Range:       c.Range,
+		AccSource:   c.AccSource,
+		HitRate:     c.HitRate,
+		AccModifier: c.AccModifier,
+		Darkable:    c.Darkable,
+		Reflectable: c.Reflectable,
 	}, a)
 
 	PopulateCustomAbilityInflictChance(servicetypes.AbilityCustomInflictChance{
-		InflictedStatuses: ac.InflictedStatuses,
+		InflictedStatuses: c.InflictedStatuses,
 	}, a)
 }
 
@@ -60,7 +70,7 @@ func PopulateCustomAbilityHitChance(ac servicetypes.AbilityCustomHitChance, a *s
 
 func PopulateCustomAbilityInflictChance(ac servicetypes.AbilityCustomInflictChance, a *servicetypes.CombatAbility) {
 	a.UseWpnProps = ac.UseWpnProps
-	a.InflictedStatuses = inflictedStatusMapOv(ac.InflictedStatuses)
+	a.InflictedStatuses = infStatusMapFromInput(ac.InflictedStatuses)
 }
 
 func PopulateCustomAbilityDamage(ac servicetypes.AbilityCustomDamage, a *servicetypes.CombatAbility) {
