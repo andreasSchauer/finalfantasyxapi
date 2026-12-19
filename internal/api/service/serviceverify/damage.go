@@ -233,6 +233,11 @@ func vfUserDamage(v ParamsVerifyer, item servicetypes.UserDamage) (servicetypes.
 		return servicetypes.UserDamage{}, err
 	}
 
+	item.Statuses, err = v.objPtr(item.Statuses, ts.PfnStatuses, vfUserStatusesDamage)
+	if err != nil {
+		return servicetypes.UserDamage{}, err
+	}
+
 	item.CurrentHP, err = v.int(item.CurrentHP, ts.PfnCurrentHP)
 	if err != nil {
 		return servicetypes.UserDamage{}, err
@@ -252,20 +257,26 @@ func vfUserDamage(v ParamsVerifyer, item servicetypes.UserDamage) (servicetypes.
 	if err != nil {
 		return servicetypes.UserDamage{}, err
 	}
-	
+
+	return item, nil
+}
+
+func vfUserStatusesDamage(v ParamsVerifyer, item servicetypes.UserStatusesDamage) (servicetypes.UserStatusesDamage, error) {
+	var err error
+
 	item.Berserk, err = v.bool(item.Berserk, ts.PfnBerserk)
 	if err != nil {
-		return servicetypes.UserDamage{}, err
+		return servicetypes.UserStatusesDamage{}, err
 	}
 
 	item.PowerBreak, err = v.bool(item.PowerBreak, ts.PfnPowerBreak)
 	if err != nil {
-		return servicetypes.UserDamage{}, err
+		return servicetypes.UserStatusesDamage{}, err
 	}
 
 	item.MagicBreak, err = v.bool(item.MagicBreak, ts.PfnMagicBreak)
 	if err != nil {
-		return servicetypes.UserDamage{}, err
+		return servicetypes.UserStatusesDamage{}, err
 	}
 
 	return item, nil
@@ -809,27 +820,27 @@ func vfTargetStatusesDamage(v ParamsVerifyer, item servicetypes.TargetStatusesDa
 func vfElemResists(v ParamsVerifyer, item servicetypes.ElemResists) (servicetypes.ElemResists, error) {
 	var err error
 
-	item.Fire, err = v.float(item.Fire, ts.PfnFire)
+	item.Fire, err = v.enum(item.Fire, ts.PfnFire)
 	if err != nil {
 		return servicetypes.ElemResists{}, err
 	}
 
-	item.Lightning, err = v.float(item.Lightning, ts.PfnLightning)
+	item.Lightning, err = v.enum(item.Lightning, ts.PfnLightning)
 	if err != nil {
 		return servicetypes.ElemResists{}, err
 	}
 
-	item.Water, err = v.float(item.Water, ts.PfnWater)
+	item.Water, err = v.enum(item.Water, ts.PfnWater)
 	if err != nil {
 		return servicetypes.ElemResists{}, err
 	}
 
-	item.Ice, err = v.float(item.Ice, ts.PfnIce)
+	item.Ice, err = v.enum(item.Ice, ts.PfnIce)
 	if err != nil {
 		return servicetypes.ElemResists{}, err
 	}
 
-	item.Holy, err = v.float(item.Holy, ts.PfnHoly)
+	item.Holy, err = v.enum(item.Holy, ts.PfnHoly)
 	if err != nil {
 		return servicetypes.ElemResists{}, err
 	}
@@ -841,27 +852,27 @@ func vfElemResists(v ParamsVerifyer, item servicetypes.ElemResists) (servicetype
 func vfElemResistsOV(v ParamsVerifyer, item servicetypes.ElemResistsOV) (servicetypes.ElemResistsOV, error) {
 	var err error
 
-	item.Fire, err = v.floatPtr(item.Fire, ts.PfnFire)
+	item.Fire, err = v.enumPtr(item.Fire, ts.PfnFire)
 	if err != nil {
 		return servicetypes.ElemResistsOV{}, err
 	}
 
-	item.Lightning, err = v.floatPtr(item.Lightning, ts.PfnLightning)
+	item.Lightning, err = v.enumPtr(item.Lightning, ts.PfnLightning)
 	if err != nil {
 		return servicetypes.ElemResistsOV{}, err
 	}
 
-	item.Water, err = v.floatPtr(item.Water, ts.PfnWater)
+	item.Water, err = v.enumPtr(item.Water, ts.PfnWater)
 	if err != nil {
 		return servicetypes.ElemResistsOV{}, err
 	}
 
-	item.Ice, err = v.floatPtr(item.Ice, ts.PfnIce)
+	item.Ice, err = v.enumPtr(item.Ice, ts.PfnIce)
 	if err != nil {
 		return servicetypes.ElemResistsOV{}, err
 	}
 
-	item.Holy, err = v.floatPtr(item.Holy, ts.PfnHoly)
+	item.Holy, err = v.enumPtr(item.Holy, ts.PfnHoly)
 	if err != nil {
 		return servicetypes.ElemResistsOV{}, err
 	}

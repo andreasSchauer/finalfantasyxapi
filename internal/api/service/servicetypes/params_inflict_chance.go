@@ -45,6 +45,26 @@ type UserInflictChance struct {
 	Overrides *UserOverridesInflictChance `json:"overrides,omitempty"`
 }
 
+func (u UserInflictChance) GetLookup() *UserLookupInflictChance {
+	return u.Lookup
+}
+
+func (u UserInflictChance) GetCustom() *UserCustomInflictChance {
+	return u.Custom
+}
+
+func (u UserInflictChance) GetOverrides() *UserOverridesInflictChance {
+	return u.Overrides
+}
+
+func (u UserInflictChance) GetStatuses() struct{} {
+	return struct{}{}
+}
+
+func (u UserInflictChance) GetGlobalFields() struct{} {
+	return struct{}{}
+}
+
 type UserLookupInflictChance struct {
 	Monster *MonsterLookup         `json:"monster,omitempty"`
 	Char    *UserCharInflictChance `json:"char,omitempty"`
@@ -89,7 +109,27 @@ type TargetInflictChance struct {
 	Lookup    *TargetLookupInflictChance    `json:"lookup,omitempty"`
 	Custom    *TargetCustomInflictChance    `json:"custom,omitempty"`
 	Overrides *TargetOverridesInflictChance `json:"overrides,omitempty"`
-	TargetGlobalsInflictChance
+	Statuses  *TargetStatusesInflictChance	`json:"statuses"`
+}
+
+func (t TargetInflictChance) GetLookup() *TargetLookupInflictChance {
+	return t.Lookup
+}
+
+func (t TargetInflictChance) GetCustom() *TargetCustomInflictChance {
+	return t.Custom
+}
+
+func (t TargetInflictChance) GetOverrides() *TargetOverridesInflictChance {
+	return t.Overrides
+}
+
+func (t TargetInflictChance) GetStatuses() *TargetStatusesInflictChance {
+	return t.Statuses
+}
+
+func (t TargetInflictChance) GetGlobalFields() struct{} {
+	return struct{}{}
 }
 
 type TargetLookupInflictChance struct {
@@ -98,8 +138,9 @@ type TargetLookupInflictChance struct {
 	Aeon    *TargetAeonInflictChance `json:"aeon,omitempty"`
 }
 
-type TargetGlobalsInflictChance struct {
-	Threaten bool `json:"threaten"`
+type TargetStatusesInflictChance struct {
+	Threaten 	bool 	`json:"threaten"`
+	AutoHaste	bool	`json:"auto_haste"`
 }
 
 type TargetCharInflictChance struct {

@@ -157,6 +157,11 @@ func vfUserHitChance(v ParamsVerifyer, item servicetypes.UserHitChance) (service
 		return servicetypes.UserHitChance{}, err
 	}
 
+	item.Statuses, err = v.objPtr(item.Statuses, ts.PfnStatuses, vfUserStatusesHitChance)
+	if err != nil {
+		return servicetypes.UserHitChance{}, err
+	}
+
 	item.AimStacks, err = v.int(item.AimStacks, ts.PfnAimStacks)
 	if err != nil {
 		return servicetypes.UserHitChance{}, err
@@ -166,12 +171,18 @@ func vfUserHitChance(v ParamsVerifyer, item servicetypes.UserHitChance) (service
 	if err != nil {
 		return servicetypes.UserHitChance{}, err
 	}
+	
+	return item, nil
+}
+
+func vfUserStatusesHitChance(v ParamsVerifyer, item servicetypes.UserStatusesHitChance) (servicetypes.UserStatusesHitChance, error) {
+	var err error
 
 	item.Darkness, err = v.bool(item.Darkness, ts.PfnDarkness)
 	if err != nil {
-		return servicetypes.UserHitChance{}, err
+		return servicetypes.UserStatusesHitChance{}, err
 	}
-
+	
 	return item, nil
 }
 
@@ -309,6 +320,11 @@ func vfTargetHitChance(v ParamsVerifyer, item servicetypes.TargetHitChance) (ser
 		return servicetypes.TargetHitChance{}, err
 	}
 
+	item.Statuses, err = v.objPtr(item.Statuses, ts.PfnStatuses, vfTargetStatusesHitChance)
+	if err != nil {
+		return servicetypes.TargetHitChance{}, err
+	}
+
 	item.ReflexStacks, err = v.int(item.ReflexStacks, ts.PfnReflexStacks)
 	if err != nil {
 		return servicetypes.TargetHitChance{}, err
@@ -318,17 +334,24 @@ func vfTargetHitChance(v ParamsVerifyer, item servicetypes.TargetHitChance) (ser
 	if err != nil {
 		return servicetypes.TargetHitChance{}, err
 	}
+	
+	return item, nil
+}
+
+
+func vfTargetStatusesHitChance(v ParamsVerifyer, item servicetypes.TargetStatusesHitChance) (servicetypes.TargetStatusesHitChance, error) {
+	var err error
 
 	item.Reflect, err = v.bool(item.Reflect, ts.PfnReflect)
 	if err != nil {
-		return servicetypes.TargetHitChance{}, err
+		return servicetypes.TargetStatusesHitChance{}, err
 	}
 
 	item.Sleep, err = v.bool(item.Sleep, ts.PfnSleep)
 	if err != nil {
-		return servicetypes.TargetHitChance{}, err
+		return servicetypes.TargetStatusesHitChance{}, err
 	}
-
+	
 	return item, nil
 }
 

@@ -44,9 +44,10 @@ type CombatParams[L, C, O any] interface {
 	GetOverrides() *O
 }
 
-type CombatantParams[L, C, O, G any] interface {
+type CombatantParams[L, C, O, G, S any] interface {
 	CombatParams[L, C, O]
 	GetGlobalFields() G
+	GetStatuses() S
 }
 
 type PlayerLookup[L, F any] interface {

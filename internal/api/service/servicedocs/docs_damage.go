@@ -243,12 +243,13 @@ func getFieldDocClassDamage() []FieldDoc{
 
 func getFieldDocUserDamage() []FieldDoc {
 	return slices.Concat(
-		getFieldDocUserObjects(docObjParams{
+		getFieldDocUserObjectsStatuses(docObjParams{
 			monster:   getFieldDocMonsterLookupDynFull,
 			char:      getFieldDocUserCharDamage,
 			aeon:      getFieldDocUserAeonDamage,
 			custom:    getFieldDocUserCustomDamage,
 			overrides: getFieldDocUserOverridesDamage,
+			statuses:  getFieldDocUserStatusesDamage,
 			endpoint:  "Damage",
 			monLookup: "monsterLookupDynFull",
 		}),
@@ -290,6 +291,10 @@ func getFieldDocUserGlobalsDamage() []FieldDoc {
 			MaxVal:      h.GetInt32Ptr(5),
 			Description: "Specify how many stacks of 'focus' were applied to the user. Each stack raises the user's magic stat by 1. This increase can even go beyond the cap of 255.",
 		},
+	}
+}
+func getFieldDocUserStatusesDamage() []FieldDoc {
+	return []FieldDoc{
 		{
 			Field:       ts.PfnBerserk,
 			Type:        "bool",
@@ -549,12 +554,13 @@ func getFieldDocUserOverridesDamage() []FieldDoc {
 
 func getFieldDocTargetDamage() []FieldDoc {
 	return slices.Concat(
-		getFieldDocTargetObjects(docObjParams{
+		getFieldDocTargetObjectsStatuses(docObjParams{
 			monster:   getFieldDocMonsterLookupDynFull,
 			char:      getFieldDocTargetCharDamage,
 			aeon:      getFieldDocTargetAeonDamage,
 			custom:    getFieldDocTargetCustomDamage,
 			overrides: getFieldDocTargetOverridesDamage,
+			statuses:  getFieldDocTargetStatusesDamage,
 			endpoint:  "Damage",
 			monLookup: "monsterLookupDynFull",
 		}),
@@ -602,12 +608,6 @@ func getFieldDocTargetGlobalsDamage() []FieldDoc {
 			MinVal:      h.GetInt32Ptr(0),
 			MaxVal:      h.GetInt32Ptr(5),
 			Description: "Specify how many stacks of 'focus' were applied to the target. Each stack reduces magical damage that doesn't ignore the target's defense by 1/15.",
-		},
-		{
-			Field:       ts.PfnStatuses,
-			Type:        "obj (targetStatusesDamage)",
-			Description: "Specify the calculation-relevant statuses the user is bearing.",
-			ChildProps:  getFieldDocTargetStatusesDamage(),
 		},
 	}
 }

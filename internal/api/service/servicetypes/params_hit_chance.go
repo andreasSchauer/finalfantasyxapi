@@ -54,7 +54,28 @@ type UserHitChance struct {
 	Lookup     *UserLookupHitChance    `json:"lookup,omitempty"`
 	Custom     *UserCustomHitChance    `json:"custom,omitempty"`
 	Overrides  *UserOverridesHitChance `json:"overrides,omitempty"`
+	Statuses   *UserStatusesHitChance  `json:"statuses"`
 	UserGlobalsHitChance
+}
+
+func (u UserHitChance) GetLookup() *UserLookupHitChance {
+	return u.Lookup
+}
+
+func (u UserHitChance) GetCustom() *UserCustomHitChance {
+	return u.Custom
+}
+
+func (u UserHitChance) GetOverrides() *UserOverridesHitChance {
+	return u.Overrides
+}
+
+func (u UserHitChance) GetStatuses() *UserStatusesHitChance {
+	return u.Statuses
+}
+
+func (u UserHitChance) GetGlobalFields() UserGlobalsHitChance {
+	return u.UserGlobalsHitChance
 }
 
 type UserLookupHitChance struct {
@@ -66,6 +87,9 @@ type UserLookupHitChance struct {
 type UserGlobalsHitChance struct {
 	AimStacks  int32                   `json:"aim_stacks"`
 	LuckStacks int32                   `json:"luck_stacks"`
+}
+
+type UserStatusesHitChance struct {
 	Darkness   bool                    `json:"darkness"`
 }
 
@@ -119,7 +143,28 @@ type TargetHitChance struct {
 	Lookup     		*TargetLookupHitChance    `json:"lookup,omitempty"`
 	Custom          *TargetCustomHitChance    `json:"custom,omitempty"`
 	Overrides       *TargetOverridesHitChance `json:"overrides,omitempty"`
+	Statuses		*TargetStatusesHitChance  `json:"statuses"`
 	TargetGlobalsHitChance
+}
+
+func (t TargetHitChance) GetLookup() *TargetLookupHitChance {
+	return t.Lookup
+}
+
+func (t TargetHitChance) GetCustom() *TargetCustomHitChance {
+	return t.Custom
+}
+
+func (t TargetHitChance) GetOverrides() *TargetOverridesHitChance {
+	return t.Overrides
+}
+
+func (t TargetHitChance) GetStatuses() *TargetStatusesHitChance {
+	return t.Statuses
+}
+
+func (t TargetHitChance) GetGlobalFields() TargetGlobalsHitChance {
+	return t.TargetGlobalsHitChance
 }
 
 type TargetLookupHitChance struct {
@@ -131,6 +176,9 @@ type TargetLookupHitChance struct {
 type TargetGlobalsHitChance struct {
 	ReflexStacks    int32                     `json:"reflex_stacks"`
 	JinxStacks      int32                     `json:"jinx_stacks"`
+}
+
+type TargetStatusesHitChance struct {
 	Reflect         bool                      `json:"reflect"`
 	Sleep           bool                      `json:"sleep"`
 }

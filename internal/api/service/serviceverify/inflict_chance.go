@@ -184,9 +184,26 @@ func vfTargetInflictChance(v ParamsVerifyer, item servicetypes.TargetInflictChan
 		return servicetypes.TargetInflictChance{}, err
 	}
 
-	item.Threaten, err = v.bool(item.Threaten, ts.PfnThreaten)
+	item.Statuses, err = v.objPtr(item.Statuses, ts.PfnStatuses, vfTargetStatusesInflictChance)
 	if err != nil {
 		return servicetypes.TargetInflictChance{}, err
+	}
+	
+	return item, nil
+}
+
+
+func vfTargetStatusesInflictChance(v ParamsVerifyer, item servicetypes.TargetStatusesInflictChance) (servicetypes.TargetStatusesInflictChance, error) {
+	var err error
+
+	item.Threaten, err = v.bool(item.Threaten, ts.PfnThreaten)
+	if err != nil {
+		return servicetypes.TargetStatusesInflictChance{}, err
+	}
+
+	item.AutoHaste, err = v.bool(item.AutoHaste, ts.PfnAutoHaste)
+	if err != nil {
+		return servicetypes.TargetStatusesInflictChance{}, err
 	}
 
 	return item, nil

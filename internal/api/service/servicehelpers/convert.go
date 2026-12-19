@@ -93,11 +93,11 @@ func statResMapFromInput(s []servicetypes.StatusResist) map[string]int32 {
 
 func elemResistMap(er servicetypes.ElemResists) map[string]float64 {
 	return map[string]float64{
-		"fire":      er.Fire,
-		"lightning": er.Lightning,
-		"water":     er.Water,
-		"ice":       er.Ice,
-		"holy":      er.Holy,
+		"fire":      affinityToFactor(er.Fire),
+		"lightning": affinityToFactor(er.Lightning),
+		"water":     affinityToFactor(er.Water),
+		"ice":       affinityToFactor(er.Ice),
+		"holy":      affinityToFactor(er.Holy),
 	}
 }
 
@@ -124,17 +124,11 @@ func elemResistSliceToMapOv(s []servicetypes.ElementalResist) map[string]float64
 
 func affinityToFactor(affinity string) float64 {
 	switch affinity {
-	case string(database.ElementalAffinityWeak):
-		return 1.5
-	case string(database.ElementalAffinityNeutral):
-		return 1
-	case string(database.ElementalAffinityHalved):
-		return 0.5
-	case string(database.ElementalAffinityImmune):
-		return 0
-	case string(database.ElementalAffinityAbsorb):
-		return -1
-	default:
-		return 0
+		case string(database.ElementalAffinityWeak): return 1.5
+		case string(database.ElementalAffinityNeutral): return 1
+		case string(database.ElementalAffinityHalved): return 0.5
+		case string(database.ElementalAffinityImmune): return 0
+		case string(database.ElementalAffinityAbsorb): return -1
+		default: return 0
 	}
 }

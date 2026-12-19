@@ -71,7 +71,28 @@ type UserDamage struct {
 	Lookup    *UserLookupDamage    `json:"lookup,omitempty"`
 	Custom    *UserCustomDamage    `json:"custom,omitempty"`
 	Overrides *UserOverridesDamage `json:"overrides,omitempty"`
+	Statuses  *UserStatusesDamage  `json:"statuses"`
 	UserGlobalsDamage
+}
+
+func (u UserDamage) GetLookup() *UserLookupDamage {
+	return u.Lookup
+}
+
+func (u UserDamage) GetCustom() *UserCustomDamage {
+	return u.Custom
+}
+
+func (u UserDamage) GetOverrides() *UserOverridesDamage {
+	return u.Overrides
+}
+
+func (u UserDamage) GetStatuses() *UserStatusesDamage {
+	return u.Statuses
+}
+
+func (u UserDamage) GetGlobalFields() UserGlobalsDamage {
+	return u.UserGlobalsDamage
 }
 
 type UserLookupDamage struct {
@@ -85,6 +106,9 @@ type UserGlobalsDamage struct {
 	CurrentMP   int32 `json:"current_mp"`
 	CheerStacks int32 `json:"cheer_stacks"`
 	FocusStacks int32 `json:"focus_stacks"`
+}
+
+type UserStatusesDamage struct {
 	Berserk     bool  `json:"berserk"`
 	PowerBreak  bool  `json:"power_break"`
 	MagicBreak  bool  `json:"magic_break"`
@@ -171,7 +195,28 @@ type TargetDamage struct {
 	Lookup    *TargetLookupDamage    `json:"lookup,omitempty"`
 	Custom    *TargetCustomDamage    `json:"custom,omitempty"`
 	Overrides *TargetOverridesDamage `json:"overrides,omitempty"`
+	Statuses  *TargetStatusesDamage  `json:"statuses"`
 	TargetGlobalsDamage
+}
+
+func (t TargetDamage) GetLookup() *TargetLookupDamage {
+	return t.Lookup
+}
+
+func (t TargetDamage) GetCustom() *TargetCustomDamage {
+	return t.Custom
+}
+
+func (t TargetDamage) GetOverrides() *TargetOverridesDamage {
+	return t.Overrides
+}
+
+func (t TargetDamage) GetStatuses() *TargetStatusesDamage {
+	return t.Statuses
+}
+
+func (t TargetDamage) GetGlobalFields() TargetGlobalsDamage {
+	return t.TargetGlobalsDamage
 }
 
 type TargetLookupDamage struct {
@@ -186,7 +231,6 @@ type TargetGlobalsDamage struct {
 	CurrentTick *int32                `json:"current_tick"`
 	CheerStacks int32                 `json:"cheer_stacks"`
 	FocusStacks int32                 `json:"focus_stacks"`
-	Statuses    *TargetStatusesDamage `json:"statuses"`
 }
 
 type TargetCharDamage struct {
@@ -224,19 +268,19 @@ type TargetCustomDamage struct {
 }
 
 type ElemResists struct {
-	Fire      float64
-	Lightning float64
-	Water     float64
-	Ice       float64
-	Holy      float64
+	Fire      string
+	Lightning string
+	Water     string
+	Ice       string
+	Holy      string
 }
 
 type ElemResistsOV struct {
-	Fire      *float64
-	Lightning *float64
-	Water     *float64
-	Ice       *float64
-	Holy      *float64
+	Fire      *string
+	Lightning *string
+	Water     *string
+	Ice       *string
+	Holy      *string
 }
 
 type TargetFieldsDamage struct {

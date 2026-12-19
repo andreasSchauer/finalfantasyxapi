@@ -46,6 +46,26 @@ type UserCritChance struct {
 	UserGlobalsCritChance
 }
 
+func (u UserCritChance) GetLookup() *UserLookupCritChance {
+	return u.Lookup
+}
+
+func (u UserCritChance) GetCustom() *UserCustomCritChance {
+	return u.Custom
+}
+
+func (u UserCritChance) GetOverrides() *UserOverridesCritChance {
+	return u.Overrides
+}
+
+func (u UserCritChance) GetStatuses() struct{} {
+	return struct{}{}
+}
+
+func (u UserCritChance) GetGlobalFields() UserGlobalsCritChance {
+	return u.UserGlobalsCritChance
+}
+
 type UserLookupCritChance struct {
 	Monster         *MonsterLookup		     `json:"monster,omitempty"`
 	Char            *UserCharCritChance      `json:"char,omitempty"`
@@ -102,6 +122,26 @@ type TargetCritChance struct {
 	Custom     *TargetCustomCritChance    `json:"custom,omitempty"`
 	Overrides  *TargetOverridesCritChance `json:"overrides,omitempty"`
 	TargetGlobalsCritChance
+}
+
+func (t TargetCritChance) GetLookup() *TargetLookupCritChance {
+	return t.Lookup
+}
+
+func (t TargetCritChance) GetCustom() *TargetCustomCritChance {
+	return t.Custom
+}
+
+func (t TargetCritChance) GetOverrides() *TargetOverridesCritChance {
+	return t.Overrides
+}
+
+func (t TargetCritChance) GetStatuses() struct{} {
+	return struct{}{}
+}
+
+func (t TargetCritChance) GetGlobalFields() TargetGlobalsCritChance {
+	return t.TargetGlobalsCritChance
 }
 
 type TargetLookupCritChance struct {

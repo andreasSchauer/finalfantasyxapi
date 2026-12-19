@@ -126,6 +126,7 @@ const (
 	PfnWpnRange          FieldName = "wpn_range"
 	PfnYunaStats         FieldName = "yuna_stats"
 
+	PfnAutoHaste		 FieldName = "auto_haste"
 	PfnBerserk			 FieldName = "berserk"
 	PfnPowerBreak		 FieldName = "power_break"
 	PfnMagicBreak		 FieldName = "magic_break"

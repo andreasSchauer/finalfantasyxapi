@@ -114,25 +114,30 @@ func getFieldDocUserOverridesInflictChance() []FieldDoc {
 
 func getFieldDocTargetInflictChance() []FieldDoc {
 	return slices.Concat(
-		getFieldDocTargetObjects(docObjParams{
+		getFieldDocTargetObjectsStatuses(docObjParams{
 			monster:   getFieldDocMonsterLookup,
 			char:      getFieldDocTargetCharInflictChance,
 			aeon:      getFieldDocTargetAeonInflictChance,
 			custom:    getFieldDocTargetCustomInflictChance,
 			overrides: getFieldDocTargetOverridesInflictChance,
+			statuses:  getFieldDocTargetStatusesInflictChance,
 			endpoint:  "InflictChance",
 			monLookup: "monsterLookup",
 		}),
-		getFieldDocTargetGlobalsInflictChance(),
 	)
 }
 
-func getFieldDocTargetGlobalsInflictChance() []FieldDoc {
+func getFieldDocTargetStatusesInflictChance() []FieldDoc {
 	return []FieldDoc{
 		{
 			Field:       ts.PfnThreaten,
 			Type:        "bool",
 			Description: "Specify, whether the target is threatening or threatened. During that timeframe (until the user's next turn), it is impossible to inflict haste, slow, or another threaten on either unit. They also both become delayproof.",
+		},
+		{
+			Field:       ts.PfnAutoHaste,
+			Type:        "bool",
+			Description: "Specify, whether the target has auto-haste (or sos-haste active). If that is the case, it is impossible to inflict the target with slow.",
 		},
 	}
 }

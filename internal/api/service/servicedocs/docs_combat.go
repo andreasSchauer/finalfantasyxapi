@@ -197,6 +197,7 @@ type docObjParams struct {
 	aeon      func() []FieldDoc
 	custom    func() []FieldDoc
 	overrides func() []FieldDoc
+	statuses  func() []FieldDoc
 	endpoint  string
 	monLookup string
 }
@@ -205,8 +206,16 @@ func getFieldDocUserObjects(p docObjParams) []FieldDoc {
 	return getFieldDocCombatObjects(p, "user")
 }
 
+func getFieldDocUserObjectsStatuses(p docObjParams) []FieldDoc {
+	return getFieldDocCombatObjectsStatuses(p, "user")
+}
+
 func getFieldDocTargetObjects(p docObjParams) []FieldDoc {
 	return getFieldDocCombatObjects(p, "target")
+}
+
+func getFieldDocTargetObjectsStatuses(p docObjParams) []FieldDoc {
+	return getFieldDocCombatObjectsStatuses(p, "target")
 }
 
 func getFieldDocCombatObjects(p docObjParams, participantType string) []FieldDoc {
@@ -235,6 +244,21 @@ func getFieldDocCombatObjects(p docObjParams, participantType string) []FieldDoc
 			ChildProps:  p.overrides(),
 		},
 	}
+}
+
+func getFieldDocCombatObjectsStatuses(p docObjParams, participantType string) []FieldDoc {
+	return slices.Concat(
+		getFieldDocCombatObjects(p, participantType),
+		[]FieldDoc{
+			{
+				Field:       ts.PfnStatuses,
+				Type:        fmt.Sprintf("obj (%sStatuses%s)", participantType, p.endpoint),
+				RequiresOne: []ts.FieldName{ts.PfnLookup, ts.PfnCustom},
+				Description: fmt.Sprintf("Specify the calculation-relevant statuses the %s is bearing.", participantType),
+				ChildProps:  p.statuses(),
+			},
+		},
+	)
 }
 
 func getFieldDocLookupObjects(p docObjParams, participantType string) []FieldDoc {

@@ -10,6 +10,7 @@ import (
 	th "github.com/andreasSchauer/finalfantasyxapi/internal/api/endpoints/typehelpers"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/handlerinput"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
+	"github.com/andreasSchauer/finalfantasyxapi/internal/database"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
@@ -58,9 +59,7 @@ func userMonInit(mon apitypes.Monster, monRaw seedtypes.Monster) servicetypes.Co
 		Properties:    monRaw.Properties,
 	}
 
-	if MonHasAppliedStatus(mon) {
-		user.Statuses = append(user.Statuses, mon.AppliedState.AppliedStatus.StatusCondition.Name)
-	}
+	initUserMonStatuses(&user, mon)
 
 	return user
 }
@@ -84,11 +83,45 @@ func targetMonInit(mon apitypes.Monster, monRaw seedtypes.Monster) servicetypes.
 		Properties:       monRaw.Properties,
 	}
 
-	if MonHasAppliedStatus(mon) {
-		target.Statuses = append(target.Statuses, mon.AppliedState.AppliedStatus.StatusCondition.Name)
-	}
+	initTargetMonStatuses(&target, mon)
 
 	return target
+}
+
+
+func initUserMonStatuses(user *servicetypes.CombatUser, mon apitypes.Monster) {
+	statusHaste := string(database.HasteStatusHaste)
+
+	if !MonHasAppliedStatus(mon) {
+		return
+	}
+
+	status := mon.AppliedState.AppliedStatus.StatusCondition.Name
+
+	if status == statusHaste {
+		user.HasteStatus = &statusHaste
+		return
+	}
+
+	user.Statuses = append(user.Statuses, status)
+}
+
+
+func initTargetMonStatuses(target *servicetypes.CombatTarget, mon apitypes.Monster) {
+	statusHaste := string(database.HasteStatusHaste)
+
+	if !MonHasAppliedStatus(mon) {
+		return
+	}
+
+	status := mon.AppliedState.AppliedStatus.StatusCondition.Name
+
+	if status == statusHaste {
+		target.HasteStatus = &statusHaste
+		return
+	}
+
+	target.Statuses = append(target.Statuses, status)
 }
 
 func QuickAssembleMonLookup(ml servicetypes.MonsterLookup) (apitypes.Monster, error) {

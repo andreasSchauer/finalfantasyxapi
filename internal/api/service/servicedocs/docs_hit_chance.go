@@ -144,12 +144,13 @@ func getFieldDocAbilityOverridesHitChance() []FieldDoc {
 
 func getFieldDocUserHitChance() []FieldDoc {
 	return slices.Concat(
-		getFieldDocUserObjects(docObjParams{
+		getFieldDocUserObjectsStatuses(docObjParams{
 			monster:   getFieldDocMonsterLookupDynStats,
 			char:      getFieldDocUserCharHitChance,
 			aeon:      getFieldDocUserAeonHitChance,
 			custom:    getFieldDocUserCustomHitChance,
 			overrides: getFieldDocUserOverridesHitChance,
+			statuses:  getFieldDocUserStatusesHitChance,
 			endpoint:  "HitChance",
 			monLookup: "monsterLookupDynStats",
 		}),
@@ -175,6 +176,11 @@ func getFieldDocUserGlobalsHitChance() []FieldDoc {
 			MaxVal:      h.GetInt32Ptr(5),
 			Description: "Specify how many stacks of 'luck' were applied to the user. Each stack raises the final hit rate after the initial accuracy calculation by 1%. So if there is an initial 75% chance of hitting the attack, with 5 stacks of 'luck', this chance increases to 80%.",
 		},
+	}
+}
+
+func getFieldDocUserStatusesHitChance() []FieldDoc {
+	return []FieldDoc{
 		{
 			Field:       ts.PfnDarkness,
 			Type:        "bool",
@@ -268,12 +274,13 @@ func getFieldDocUserOverridesHitChance() []FieldDoc {
 
 func getFieldDocTargetHitChance() []FieldDoc {
 	return slices.Concat(
-		getFieldDocTargetObjects(docObjParams{
+		getFieldDocTargetObjectsStatuses(docObjParams{
 			monster:   getFieldDocMonsterLookupDynStats,
 			char:      getFieldDocTargetCharHitChance,
 			aeon:      getFieldDocTargetAeonHitChance,
 			custom:    getFieldDocTargetCustomHitChance,
 			overrides: getFieldDocTargetOverridesHitChance,
+			statuses:  getFieldDocTargetStatusesHitChance,
 			endpoint:  "HitChance",
 			monLookup: "monsterLookupDynStats",
 		}),
@@ -299,6 +306,11 @@ func getFieldDocTargetGlobalsHitChance() []FieldDoc {
 			MaxVal:      h.GetInt32Ptr(5),
 			Description: "Specify how many stacks of 'jinx' were applied to the target. Each stack lowers the final evasion rate after the initial accuracy calculation by 1%. So if there is an initial 75% chance of being hit, with 5 stacks of 'jinx', this chance increases to 80%.",
 		},
+	}
+}
+
+func getFieldDocTargetStatusesHitChance() []FieldDoc {
+	return []FieldDoc{
 		{
 			Field:       ts.PfnReflect,
 			Type:        "bool",
@@ -311,6 +323,8 @@ func getFieldDocTargetGlobalsHitChance() []FieldDoc {
 		},
 	}
 }
+
+
 
 func getFieldDocTargetCharHitChance() []FieldDoc {
 	return getFieldDocTargetChar(getFieldDocTargetFieldsHitChance)

@@ -21,6 +21,7 @@ type AutoAbilityBuffs struct {
 	ElemResists			map[string]float64		// char/aeon
 	StatusResists		map[string]int32		// char/aeon
 	Properties      	[]string				// char
+	HasteStatus			*string
 	Statuses        	[]string				// char/monster
 	SosStatuses        	[]string				// char
 }
@@ -49,6 +50,13 @@ func getAutoAbilityBuffs(autoAbilities []string) AutoAbilityBuffs {
 
 	for _, name := range autoAbilities {
 		aa, _ := lookup.GetResource(name, lookup.L.AutoAbilities)
+
+		categorySosStatus := string(database.AutoAbilityCategorySosStatus)
+
+		if aa.Category == categorySosStatus {
+			buffs.SosStatuses = append(buffs.SosStatuses, aa.AddedStatuses...)
+			continue
+		}
 		
 		buffs.namedAbilities(aa)
 		buffs.addedProp(aa)
@@ -93,15 +101,15 @@ func (buffs *AutoAbilityBuffs) onHitElement(aa seedtypes.AutoAbility) {
 
 func (buffs *AutoAbilityBuffs) addedStatuses(aa seedtypes.AutoAbility) {
 	conditionAlways := string(database.AaActivationConditionAlways)
-	conditionHpCritical := string(database.AaActivationConditionHpCritical)
+	statusHaste := string(database.HasteStatusHaste)
 
 	for _, status := range aa.AddedStatuses {
 		if aa.ActivationCondition == conditionAlways {
+			if status == statusHaste {
+				buffs.HasteStatus = &statusHaste
+				continue
+			}
 			buffs.Statuses = append(buffs.Statuses, status)
-		}
-
-		if aa.ActivationCondition == conditionHpCritical {
-			buffs.SosStatuses = append(buffs.SosStatuses, status)
 		}
 	}
 }
@@ -159,16 +167,6 @@ func (buffs *AutoAbilityBuffs) extractStatPlus(mc seedtypes.ModifierChange) {
 
 		default:
 			return
-	}
-}
-
-func ToElemResists(resistMap map[string]float64) servicetypes.ElemResists {
-	return servicetypes.ElemResists{
-		Fire: 		resistMap["fire"],
-		Lightning: 	resistMap["lightning"],
-		Water: 		resistMap["water"],
-		Ice: 		resistMap["ice"],
-		Holy: 		resistMap["holy"],
 	}
 }
 

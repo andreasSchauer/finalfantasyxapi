@@ -4,29 +4,43 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 )
 
-func getUserDamage(p servicetypes.UserDamage) (servicetypes.CombatUser, error) {
-	var user servicetypes.CombatUser
-	var err error
-	
-	if p.Lookup != nil {
-		user, err = getUserLookupDamage(*p.Lookup)
-		if err != nil {
-			return servicetypes.CombatUser{}, err
-		}
-	}
 
-	if p.Custom != nil {
-		user = GetCustomUser(*p.Custom, populateCustomUserDamage)
-	}
-		
-	/*
-	- apply global fields, calc hpCritical, apply sos-statuses, and deal with status paradoxes)
-	- if protect is false, but the user has sos-protect, what gets priority?
+func getUserDamage(p servicetypes.UserDamage, ignImmunities bool) (servicetypes.CombatUser, error) {
+	return getCombatant(p, ignImmunities, newUserFns(
+		getUserLookupDamage,
+		populateCustomUserDamage,
+		applyUserGlobalsDamage,
+		applyUserStatusesDamage,
+		OverrideUserDamage,
+	))
+}
 
-	if p.Overrides != nil {
-		applyUserOverridesDamage
-	}
-	*/
+func getUserCritChance(p servicetypes.UserCritChance, ignImmunities bool) (servicetypes.CombatUser, error) {
+	return getCombatant(p, ignImmunities, newUserFns(
+		getUserLookupCritChance,
+		populateCustomUserCritChance,
+		applyUserGlobalsCritChance,
+		noStatuses,
+		OverrideUserCritChance,
+	))
+}
 
-	return user, nil
+func getUserHitChance(p servicetypes.UserHitChance, ignImmunities bool) (servicetypes.CombatUser, error) {
+	return getCombatant(p, ignImmunities, newUserFns(
+		getUserLookupHitChance,
+		populateCustomUserHitChance,
+		applyUserGlobalsHitChance,
+		applyUserStatusesHitChance,
+		OverrideUserHitChance,
+	))
+}
+
+func getUserInflictChance(p servicetypes.UserInflictChance, ignImmunities bool) (servicetypes.CombatUser, error) {
+	return getCombatant(p, ignImmunities, newUserFns(
+		getUserLookupInflictChance,
+		populateCustomUserInflictChance,
+		noGlobals,
+		noStatuses,
+		OverrideUserInflictChance,
+	))
 }

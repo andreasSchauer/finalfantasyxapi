@@ -85,9 +85,11 @@ type CombatUser struct {
 	QuartetOf9      bool        		  // D
 	CriticalPlusVal int32       		  // CC
 	Weapon          *CombatUserWpn
+	StatusResists   map[string]int32	  // used internally
 	OnHitStatuses   map[string]int32	  // IC
 	OnHitElements   []string              // D
 	Properties      []string              // auto-fill
+	HasteStatus		*string
 	Statuses        []string              // auto-fill
 	SosStatuses     []string              // auto-fill
 }
@@ -125,6 +127,7 @@ type CombatTarget struct {
 	StatusResists    map[string]int32      // IC
 	ElementalResists map[string]float64    // D
 	Properties       []string              // auto-fill
+	HasteStatus		 *string
 	Statuses         []string              // auto-fill
 	SosStatuses      []string              // auto-fill
 }
