@@ -34,6 +34,26 @@ func applyUserStatusesHitChance(u *servicetypes.CombatUser, statuses *servicetyp
 	return nil
 }
 
+func applyUserStatusesCombatFull(u *servicetypes.CombatUser, statuses *servicetypes.UserStatusesCombatFull) error {
+	err := applyUserStatusesDamage(u, &servicetypes.UserStatusesDamage{
+		Berserk: 	statuses.Berserk,
+		PowerBreak: statuses.PowerBreak,
+		MagicBreak: statuses.MagicBreak,
+	})
+	if err != nil {
+		return err
+	}
+
+	err = applyUserStatusesHitChance(u, &servicetypes.UserStatusesHitChance{
+		Darkness: 	statuses.Darkness,
+	})
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func applyTargetStatusesDamage(t *servicetypes.CombatTarget, statuses *servicetypes.TargetStatusesDamage) error {
 	if statuses.SlowHaste != nil {
 		if t.HasteStatus != nil && *statuses.SlowHaste != *t.HasteStatus {
@@ -43,7 +63,7 @@ func applyTargetStatusesDamage(t *servicetypes.CombatTarget, statuses *servicety
 	}
 
 	if statuses.Threaten {
-		applyTargetStatus(t, "threaten")
+		applyThreatenTarget(t)
 	}
 
 	if statuses.Zombie {
@@ -111,9 +131,9 @@ func applyTargetStatusesHitChance(t *servicetypes.CombatTarget, statuses *servic
 
 func applyTargetStatusesInflictChance(t *servicetypes.CombatTarget, statuses *servicetypes.TargetStatusesInflictChance) error {
 	if statuses.Threaten {
-		applyTargetStatus(t, "threaten")
+		applyThreatenTarget(t)
 	}
-
+	
 	if statuses.AutoHaste {
 		statusHaste := string(database.HasteStatusHaste)
 		t.HasteStatus = &statusHaste
@@ -121,6 +141,58 @@ func applyTargetStatusesInflictChance(t *servicetypes.CombatTarget, statuses *se
 	}
 
 	return nil
+}
+
+func applyTargetStatusesCombatFull(t *servicetypes.CombatTarget, statuses *servicetypes.TargetStatusesCombatFull) error {
+	err := applyTargetStatusesDamage(t, &servicetypes.TargetStatusesDamage{
+		SlowHaste: statuses.SlowHaste,
+		Threaten: statuses.Threaten,
+		Zombie: statuses.Zombie,
+		ArmorBreak: statuses.ArmorBreak,
+		MentalBreak: statuses.MentalBreak,
+		NulBlaze: statuses.NulBlaze,
+		NulShock: statuses.NulShock,
+		NulTide: statuses.NulTide,
+		NulFrost: statuses.NulFrost,
+		Protect: statuses.Protect,
+		Shell: statuses.Shell,
+		Boost: statuses.Boost,
+		Defend: statuses.Defend,
+		Shield: statuses.Shield,
+	})
+	if err != nil {
+		return err
+	}
+
+	err = applyTargetStatusesHitChance(t, &servicetypes.TargetStatusesHitChance{
+		Reflect: statuses.Reflect,
+		Sleep: statuses.Sleep,
+	})
+	if err != nil {
+		return err
+	}
+
+	err = applyTargetStatusesInflictChance(t, &servicetypes.TargetStatusesInflictChance{
+		Threaten: statuses.Threaten,
+		AutoHaste: statuses.AutoHaste,
+	})
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func applyThreatenTarget(t *servicetypes.CombatTarget) {
+	applyTargetStatus(t, "threaten")
+	t.StatusResists["haste"] = 255
+	t.StatusResists["slow"] = 255
+	t.StatusResists["threaten"] = 255
+
+	delayproof := "delayproof"
+	if !slices.Contains(t.Properties, delayproof) {
+		t.Properties = append(t.Properties, delayproof)
+	}
 }
 
 func applyUserStatus(u *servicetypes.CombatUser, status string) {
@@ -174,7 +246,7 @@ func checkTargetStatusImmunities(t *servicetypes.CombatTarget, ignImmunities boo
 	slices.Sort(t.Statuses)
 
 	for _, status := range t.Statuses {
-		err := checkUserImmunity(t.StatusResists, status)
+		err := checkTargetImmunity(t.StatusResists, status)
 		if err != nil {
 			return err
 		}

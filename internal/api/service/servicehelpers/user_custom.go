@@ -53,3 +53,37 @@ func populateCustomUserHitChance(c servicetypes.UserCustomHitChance, u *servicet
 func populateCustomUserInflictChance(c servicetypes.UserCustomInflictChance, u *servicetypes.CombatUser) {
 	u.OnHitStatuses = infStatusMapFromInput(c.OnHitStatuses)
 }
+
+func populateCustomUserCombatFull(c servicetypes.UserCustomCombatFull, u *servicetypes.CombatUser) {
+	populateCustomUserDamage(servicetypes.UserCustomDamage{
+		MaxHP: 			c.MaxHP,
+		MaxMP: 			c.MaxMP,
+		Strength: 		c.Strength,
+		Magic: 			c.Magic,
+		StrengthPlus: 	c.StrengthPlus,
+		MagicPlus: 		c.MagicPlus,
+		BreakDmgLimit: 	c.BreakDmgLimit,
+		Alchemy: 		c.Alchemy,
+		MagicBooster: 	c.MagicBooster,
+		QuartetOf9:	 	c.QuartetOf9,
+		WpnFormula: 	c.WpnFormula,
+		WpnDmgConst: 	c.WpnDmgConst,
+		OnHitElements: 	c.OnHitElements,
+		Properties: 	c.Properties,
+	}, u)
+
+	populateCustomUserCritChance(servicetypes.UserCustomCritChance{
+		Luck: 			c.Luck,
+	}, u)
+
+	populateCustomUserHitChance(servicetypes.UserCustomHitChance{
+		Luck: 			c.Luck,
+		Accuracy: 		c.Accuracy,
+		WpnRange: 		c.WpnRange,
+		Distance: 		c.Distance,
+	}, u)
+
+	populateCustomUserInflictChance(servicetypes.UserCustomInflictChance{
+		OnHitStatuses: 	c.OnHitStatuses,
+	}, u)
+}

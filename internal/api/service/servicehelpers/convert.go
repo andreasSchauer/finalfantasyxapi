@@ -111,17 +111,6 @@ func elemResistSliceToMap(s []apitypes.ElementalResist) map[string]float64 {
 	return resists
 }
 
-func elemResistSliceToMapOv(s []servicetypes.ElementalResist) map[string]float64 {
-	resists := make(map[string]float64, len(s))
-
-	for _, er := range s {
-		e, _ := lookup.GetResourceByID(er.ElementID, lookup.L.ElementsID)
-		resists[e.Name] = affinityToFactor(er.Affinity)
-	}
-
-	return resists
-}
-
 func affinityToFactor(affinity string) float64 {
 	switch affinity {
 		case string(database.ElementalAffinityWeak): return 1.5

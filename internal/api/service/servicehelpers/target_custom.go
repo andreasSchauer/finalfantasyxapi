@@ -43,3 +43,32 @@ func populateCustomTargetHitChance(c servicetypes.TargetCustomHitChance, t *serv
 func populateCustomTargetInflictChance(c servicetypes.TargetCustomInflictChance, t *servicetypes.CombatTarget) {
 	t.StatusResists = statResMapFromInput(c.StatusResists)
 }
+
+func populateCustomTargetCombatFull(c servicetypes.TargetCustomCombatFull, t *servicetypes.CombatTarget) {
+	populateCustomTargetDamage(servicetypes.TargetCustomDamage{
+		MaxHP: 				c.MaxHP,
+		MaxMP: 				c.MaxMP,
+		Defense: 			c.Defense,
+		MagicDefense: 		c.MagicDefense,
+		Agility: 			c.Agility,
+		DefensePlus: 		c.DefensePlus,
+		MagDefPlus: 		c.MagDefPlus,
+		ElementalResists: 	c.ElementalResists,
+		Properties: 		c.Properties,
+	}, t)
+
+	populateCustomTargetCritChance(servicetypes.TargetCustomCritChance{
+		Luck: 				c.Luck,
+	}, t)
+
+	populateCustomTargetHitChance(servicetypes.TargetCustomHitChance{
+		Luck: 				c.Luck,
+		Evasion: 			c.Evasion,
+		Distance: 			c.Distance,
+		EvadeAndCounter: 	c.EvadeAndCounter,
+	}, t)
+
+	populateCustomTargetInflictChance(servicetypes.TargetCustomInflictChance{
+		StatusResists: 		c.StatusResists,
+	}, t)
+}

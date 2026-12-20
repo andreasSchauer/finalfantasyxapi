@@ -1,11 +1,11 @@
 package servicetypes
 
 type HitChanceParams struct {
-	Ability 		AbilityHitChance 	`json:"ability"`
-	User    		UserHitChance    	`json:"user"`
-	Target  		TargetHitChance  	`json:"target"`
-	IgnRestrictions bool          		`json:"ign_restrictions"`
-	IgnImmunities   bool          		`json:"ign_immunities"`
+	Ability         AbilityHitChance `json:"ability"`
+	User            UserHitChance    `json:"user"`
+	Target          TargetHitChance  `json:"target"`
+	IgnRestrictions bool             `json:"ign_restrictions"`
+	IgnImmunities   bool             `json:"ign_immunities"`
 }
 
 // ======== ability ========
@@ -51,10 +51,10 @@ type AbilityOverridesHitChance struct {
 // ======== user ========
 
 type UserHitChance struct {
-	Lookup     *UserLookupHitChance    `json:"lookup,omitempty"`
-	Custom     *UserCustomHitChance    `json:"custom,omitempty"`
-	Overrides  *UserOverridesHitChance `json:"overrides,omitempty"`
-	Statuses   *UserStatusesHitChance  `json:"statuses"`
+	Lookup    *UserLookupHitChance    `json:"lookup,omitempty"`
+	Custom    *UserCustomHitChance    `json:"custom,omitempty"`
+	Overrides *UserOverridesHitChance `json:"overrides,omitempty"`
+	Statuses  *UserStatusesHitChance  `json:"statuses,omitempty"`
 	UserGlobalsHitChance
 }
 
@@ -78,19 +78,19 @@ func (u UserHitChance) GetGlobalFields() UserGlobalsHitChance {
 	return u.UserGlobalsHitChance
 }
 
-type UserLookupHitChance struct {
-	Monster    *MonsterLookupDynStats  `json:"monster,omitempty"`
-	Char       *UserCharHitChance      `json:"char,omitempty"`
-	Aeon       *UserAeonHitChance      `json:"aeon,omitempty"`
-}
-
 type UserGlobalsHitChance struct {
-	AimStacks  int32                   `json:"aim_stacks"`
-	LuckStacks int32                   `json:"luck_stacks"`
+	AimStacks  int32 `json:"aim_stacks"`
+	LuckStacks int32 `json:"luck_stacks"`
 }
 
 type UserStatusesHitChance struct {
-	Darkness   bool                    `json:"darkness"`
+	Darkness bool `json:"darkness"`
+}
+
+type UserLookupHitChance struct {
+	Monster *MonsterLookupDynStats `json:"monster,omitempty"`
+	Char    *UserCharHitChance     `json:"char,omitempty"`
+	Aeon    *UserAeonHitChance     `json:"aeon,omitempty"`
 }
 
 type UserCharHitChance struct {
@@ -120,9 +120,9 @@ func (u UserAeonHitChance) GetFields() UserFieldsHitChance {
 }
 
 type UserCustomHitChance struct {
+	UserFieldsHitChance
 	WpnRange int32 `json:"wpn_range"`
 	Distance int32 `json:"distance"`
-	UserFieldsHitChance
 }
 
 type UserFieldsHitChance struct {
@@ -140,10 +140,10 @@ type UserOverridesHitChance struct {
 // ======== target ========
 
 type TargetHitChance struct {
-	Lookup     		*TargetLookupHitChance    `json:"lookup,omitempty"`
-	Custom          *TargetCustomHitChance    `json:"custom,omitempty"`
-	Overrides       *TargetOverridesHitChance `json:"overrides,omitempty"`
-	Statuses		*TargetStatusesHitChance  `json:"statuses"`
+	Lookup    *TargetLookupHitChance    `json:"lookup,omitempty"`
+	Custom    *TargetCustomHitChance    `json:"custom,omitempty"`
+	Overrides *TargetOverridesHitChance `json:"overrides,omitempty"`
+	Statuses  *TargetStatusesHitChance  `json:"statuses,omitempty"`
 	TargetGlobalsHitChance
 }
 
@@ -168,19 +168,19 @@ func (t TargetHitChance) GetGlobalFields() TargetGlobalsHitChance {
 }
 
 type TargetLookupHitChance struct {
-	Monster         *MonsterLookupDynStats    `json:"monster,omitempty"`
-	Char            *TargetCharHitChance      `json:"char,omitempty"`
-	Aeon            *TargetAeonHitChance      `json:"aeon,omitempty"`
+	Monster *MonsterLookupDynStats `json:"monster,omitempty"`
+	Char    *TargetCharHitChance   `json:"char,omitempty"`
+	Aeon    *TargetAeonHitChance   `json:"aeon,omitempty"`
 }
 
 type TargetGlobalsHitChance struct {
-	ReflexStacks    int32                     `json:"reflex_stacks"`
-	JinxStacks      int32                     `json:"jinx_stacks"`
+	ReflexStacks int32 `json:"reflex_stacks"`
+	JinxStacks   int32 `json:"jinx_stacks"`
 }
 
 type TargetStatusesHitChance struct {
-	Reflect         bool                      `json:"reflect"`
-	Sleep           bool                      `json:"sleep"`
+	Reflect bool `json:"reflect"`
+	Sleep   bool `json:"sleep"`
 }
 
 type TargetCharHitChance struct {
@@ -210,8 +210,8 @@ func (t TargetAeonHitChance) GetFields() TargetFieldsHitChance {
 }
 
 type TargetCustomHitChance struct {
-	Distance 		int32 	`json:"distance"`
-	EvadeAndCounter bool	`json:"evade_and_counter"`
+	Distance        int32 `json:"distance"`
+	EvadeAndCounter bool  `json:"evade_and_counter"`
 	TargetFieldsHitChance
 }
 
@@ -221,8 +221,8 @@ type TargetFieldsHitChance struct {
 }
 
 type TargetOverridesHitChance struct {
-	Distance 		*int32 	`json:"distance,omitempty"`
-	EvadeAndCounter *bool	`json:"evade_and_counter"`
-	Luck     		*int32 	`json:"luck,omitempty"`
-	Evasion  		*int32 	`json:"evasion,omitempty"`
+	Distance        *int32 `json:"distance,omitempty"`
+	EvadeAndCounter *bool  `json:"evade_and_counter"`
+	Luck            *int32 `json:"luck,omitempty"`
+	Evasion         *int32 `json:"evasion,omitempty"`
 }

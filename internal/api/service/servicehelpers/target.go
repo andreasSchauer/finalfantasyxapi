@@ -44,3 +44,13 @@ func getTargetInflictChance(p servicetypes.TargetInflictChance, ignImmunities bo
 		OverrideTargetInflictChance,
 	))
 }
+
+func getTargetCombatFull(p servicetypes.TargetCombatFull, ignImmunities bool) (servicetypes.CombatTarget, error) {
+	return getCombatant(p, ignImmunities, newTargetFns(
+		getTargetLookupCombatFull,
+		populateCustomTargetCombatFull,
+		applyTargetGlobalsCombatFull,
+		applyTargetStatusesCombatFull,
+		OverrideTargetCombatFull,
+	))
+}

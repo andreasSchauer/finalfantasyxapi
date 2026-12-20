@@ -55,3 +55,16 @@ func getUserLookupInflictChance(l servicetypes.UserLookupInflictChance) (service
 		return servicetypes.CombatUser{}, nil
 	}
 }
+
+func getUserLookupCombatFull(l servicetypes.UserLookupCombatFull) (servicetypes.CombatUser, error) {
+	switch {
+	case l.Monster != nil:
+		return userMonDynFull(*l.Monster)
+	case l.Char != nil:
+		return userCharLookupAA(*l.Char, applyCharUserFieldsCombatFull), nil
+	case l.Aeon != nil:
+		return userAeonLookup(*l.Aeon, applyUserFieldsCombatFull), nil
+	default:
+		return servicetypes.CombatUser{}, nil
+	}
+}

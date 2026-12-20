@@ -74,3 +74,41 @@ func OverrideUserDamage(u *servicetypes.CombatUser, ov *servicetypes.UserOverrid
 		u.Properties = properties
 	}
 }
+
+func OverrideUserCombatFull(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesCombatFull) {
+	if ov == nil {
+		return
+	}
+
+	OverrideUserDamage(u, &servicetypes.UserOverridesDamage{
+		MaxHP: 			ov.MaxHP,
+		MaxMP: 			ov.MaxMP,
+		Strength: 		ov.Strength,
+		Magic: 			ov.Magic,
+		StrengthPlus: 	ov.StrengthPlus,
+		MagicPlus: 		ov.MagicPlus,
+		BreakDmgLimit: 	ov.BreakDmgLimit,
+		Alchemy: 		ov.Alchemy,
+		MagicBooster: 	ov.MagicBooster,
+		QuartetOf9: 	ov.QuartetOf9,
+		WpnFormula: 	ov.WpnFormula,
+		WpnDmgConst: 	ov.WpnDmgConst,
+		OnHitElements: 	ov.OnHitElements,
+		Properties: 	ov.Properties,
+	})
+
+	OverrideUserCritChance(u, &servicetypes.UserOverridesCritChance{
+		Luck: 			ov.Luck,
+	})
+
+	OverrideUserHitChance(u, &servicetypes.UserOverridesHitChance{
+		WpnRange: 		ov.WpnRange,
+		Distance: 		ov.Distance,
+		Luck: 			ov.Luck,
+		Accuracy: 		ov.Accuracy,
+	})
+
+	OverrideUserInflictChance(u, &servicetypes.UserOverridesInflictChance{
+		OnHitStatuses: 	ov.OnHitStatuses,
+	})
+}

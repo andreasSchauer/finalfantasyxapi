@@ -66,15 +66,15 @@ func (u UserCritChance) GetGlobalFields() UserGlobalsCritChance {
 	return u.UserGlobalsCritChance
 }
 
+type UserGlobalsCritChance struct {
+	CriticalPlusVal int32	`json:"critical_plus_val"`
+	LuckStacks      int32	`json:"luck_stacks"`
+}
+
 type UserLookupCritChance struct {
 	Monster         *MonsterLookup		     `json:"monster,omitempty"`
 	Char            *UserCharCritChance      `json:"char,omitempty"`
 	Aeon            *UserAeonCritChance      `json:"aeon,omitempty"`
-}
-
-type UserGlobalsCritChance struct {
-	CriticalPlusVal int32	`json:"critical_plus_val"`
-	LuckStacks      int32	`json:"luck_stacks"`
 }
 
 type UserCharCritChance struct {

@@ -60,6 +60,39 @@ func OverrideTargetDamage(t *servicetypes.CombatTarget, ov *servicetypes.TargetO
 	}
 }
 
+func OverrideTargetCombatFull(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesCombatFull) {
+	if ov == nil {
+		return
+	}
+
+	OverrideTargetDamage(t, &servicetypes.TargetOverridesDamage{
+		MaxHP: 				ov.MaxHP,
+		MaxMP: 				ov.MaxMP,
+		Defense: 			ov.Defense,
+		MagicDefense: 		ov.MagicDefense,
+		Agility: 			ov.Agility,
+		DefensePlus: 		ov.DefensePlus,
+		MagDefPlus: 		ov.MagDefPlus,
+		ElementalResists: 	ov.ElementalResists,
+		Properties: 		ov.Properties,
+	})
+
+	OverrideTargetCritChance(t, &servicetypes.TargetOverridesCritChance{
+		Luck: 				ov.Luck,
+	})
+
+	OverrideTargetHitChance(t, &servicetypes.TargetOverridesHitChance{
+		Distance: 			ov.Distance,
+		EvadeAndCounter: 	ov.EvadeAndCounter,
+		Luck: 				ov.Luck,
+		Evasion: 			ov.Evasion,
+	})
+
+	OverrideTargetInflictChance(t, &servicetypes.TargetOverridesInflictChance{
+		StatusResists: 		ov.StatusResists,
+	})
+}
+
 func overrideElemResists(er map[string]float64, ov *servicetypes.ElemResistsOV) map[string]float64 {
 	if ov == nil {
 		return er

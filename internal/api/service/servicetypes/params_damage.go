@@ -71,7 +71,7 @@ type UserDamage struct {
 	Lookup    *UserLookupDamage    `json:"lookup,omitempty"`
 	Custom    *UserCustomDamage    `json:"custom,omitempty"`
 	Overrides *UserOverridesDamage `json:"overrides,omitempty"`
-	Statuses  *UserStatusesDamage  `json:"statuses"`
+	Statuses  *UserStatusesDamage  `json:"statuses,omitempty"`
 	UserGlobalsDamage
 }
 
@@ -95,12 +95,6 @@ func (u UserDamage) GetGlobalFields() UserGlobalsDamage {
 	return u.UserGlobalsDamage
 }
 
-type UserLookupDamage struct {
-	Monster *MonsterLookupDynFull `json:"monster,omitempty"`
-	Char    *UserCharDamage       `json:"char,omitempty"`
-	Aeon    *UserAeonDamage       `json:"aeon,omitempty"`
-}
-
 type UserGlobalsDamage struct {
 	CurrentHP   int32 `json:"current_hp"`
 	CurrentMP   int32 `json:"current_mp"`
@@ -109,9 +103,15 @@ type UserGlobalsDamage struct {
 }
 
 type UserStatusesDamage struct {
-	Berserk     bool  `json:"berserk"`
-	PowerBreak  bool  `json:"power_break"`
-	MagicBreak  bool  `json:"magic_break"`
+	Berserk    bool `json:"berserk"`
+	PowerBreak bool `json:"power_break"`
+	MagicBreak bool `json:"magic_break"`
+}
+
+type UserLookupDamage struct {
+	Monster *MonsterLookupDynFull `json:"monster,omitempty"`
+	Char    *UserCharDamage       `json:"char,omitempty"`
+	Aeon    *UserAeonDamage       `json:"aeon,omitempty"`
 }
 
 type UserCharDamage struct {
@@ -195,7 +195,7 @@ type TargetDamage struct {
 	Lookup    *TargetLookupDamage    `json:"lookup,omitempty"`
 	Custom    *TargetCustomDamage    `json:"custom,omitempty"`
 	Overrides *TargetOverridesDamage `json:"overrides,omitempty"`
-	Statuses  *TargetStatusesDamage  `json:"statuses"`
+	Statuses  *TargetStatusesDamage  `json:"statuses,omitempty"`
 	TargetGlobalsDamage
 }
 
@@ -226,11 +226,28 @@ type TargetLookupDamage struct {
 }
 
 type TargetGlobalsDamage struct {
-	CurrentHP   int32                 `json:"current_hp"`
-	CurrentMP   int32                 `json:"current_mp"`
-	CurrentTick *int32                `json:"current_tick"`
-	CheerStacks int32                 `json:"cheer_stacks"`
-	FocusStacks int32                 `json:"focus_stacks"`
+	CurrentHP   int32  `json:"current_hp"`
+	CurrentMP   int32  `json:"current_mp"`
+	CurrentTick *int32 `json:"current_tick"`
+	CheerStacks int32  `json:"cheer_stacks"`
+	FocusStacks int32  `json:"focus_stacks"`
+}
+
+type TargetStatusesDamage struct {
+	SlowHaste   *string `json:"slow_haste"`
+	Threaten    bool    `json:"threaten"`
+	Zombie      bool    `json:"zombie"`
+	ArmorBreak  bool    `json:"armbor_break"`
+	MentalBreak bool    `json:"mental_break"`
+	NulBlaze    bool    `json:"nul_blaze"`
+	NulShock    bool    `json:"nul_shock"`
+	NulTide     bool    `json:"nul_tide"`
+	NulFrost    bool    `json:"nul_frost"`
+	Protect     bool    `json:"protect"`
+	Shell       bool    `json:"shell"`
+	Boost       bool    `json:"boost"`
+	Defend      bool    `json:"defend"`
+	Shield      bool    `json:"shield"`
 }
 
 type TargetCharDamage struct {
@@ -301,54 +318,4 @@ type TargetOverridesDamage struct {
 	MagDefPlus       *int32         `json:"mag_def_plus,omitempty"`
 	ElementalResists *ElemResistsOV `json:"elemental_resists,omitempty"`
 	Properties       []int32        `json:"properties,omitempty"`
-}
-
-type TargetStatusesDamage struct {
-	SlowHaste   *string `json:"slow_haste"`
-	Threaten    bool    `json:"threaten"`
-	Zombie      bool    `json:"zombie"`
-	ArmorBreak  bool    `json:"armbor_break"`
-	MentalBreak bool    `json:"mental_break"`
-	NulBlaze    bool    `json:"nul_blaze"`
-	NulShock    bool    `json:"nul_shock"`
-	NulTide     bool    `json:"nul_tide"`
-	NulFrost    bool    `json:"nul_frost"`
-	Protect     bool    `json:"protect"`
-	Shell       bool    `json:"shell"`
-	Boost       bool    `json:"boost"`
-	Defend      bool    `json:"defend"`
-	Shield      bool    `json:"shield"`
-}
-
-type ElementalResist struct {
-	ElementID int32  `json:"element_id"`
-	Affinity  string `json:"affinity"`
-}
-
-// ======== other ========
-
-type StatTable struct {
-	HP           int32
-	MP           int32
-	Strength     int32
-	Defense      int32
-	Magic        int32
-	MagicDefense int32
-	Agility      int32
-	Luck         int32
-	Evasion      int32
-	Accuracy     int32
-}
-
-type StatsOverride struct {
-	HP           *int32 `json:"hp,omitempty"`
-	MP           *int32 `json:"mp,omitempty"`
-	Strength     *int32 `json:"strength,omitempty"`
-	Defense      *int32 `json:"defense,omitempty"`
-	Magic        *int32 `json:"magic,omitempty"`
-	MagicDefense *int32 `json:"magic_defense,omitempty"`
-	Agility      *int32 `json:"agility,omitempty"`
-	Luck         *int32 `json:"luck,omitempty"`
-	Evasion      *int32 `json:"evasion,omitempty"`
-	Accuracy     *int32 `json:"accuracy,omitempty"`
 }

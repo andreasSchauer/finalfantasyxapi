@@ -55,3 +55,16 @@ func getTargetLookupInflictChance(l servicetypes.TargetLookupInflictChance) (ser
 		return servicetypes.CombatTarget{}, nil
 	}
 }
+
+func getTargetLookupCombatFull(l servicetypes.TargetLookupCombatFull) (servicetypes.CombatTarget, error) {
+	switch {
+	case l.Monster != nil:
+		return targetMonDynFull(*l.Monster)
+	case l.Char != nil:
+		return targetCharLookupAA(*l.Char, applyTargetFieldsCombatFull), nil
+	case l.Aeon != nil:
+		return targetAeonLookup(*l.Aeon, applyTargetFieldsCombatFull), nil
+	default:
+		return servicetypes.CombatTarget{}, nil
+	}
+}

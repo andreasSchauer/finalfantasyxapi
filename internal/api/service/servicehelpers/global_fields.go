@@ -21,6 +21,25 @@ func applyUserGlobalsHitChance(u *servicetypes.CombatUser, fields servicetypes.U
 	u.LuckStacks = fields.LuckStacks
 }
 
+func applyUserGlobalsCombatFull(u *servicetypes.CombatUser, fields servicetypes.UserGlobalsCombatFull) {
+	applyUserGlobalsDamage(u, servicetypes.UserGlobalsDamage{
+		CurrentHP: 			fields.CurrentHP,
+		CurrentMP: 			fields.CurrentMP,
+		CheerStacks: 		fields.CheerStacks,
+		FocusStacks: 		fields.FocusStacks,
+	})
+
+	applyUserGlobalsCritChance(u, servicetypes.UserGlobalsCritChance{
+		CriticalPlusVal: 	fields.CriticalPlusVal,
+		LuckStacks: 		fields.LuckStacks,
+	})
+
+	applyUserGlobalsHitChance(u, servicetypes.UserGlobalsHitChance{
+		AimStacks: 			fields.AimStacks,
+		LuckStacks: 		fields.LuckStacks,
+	})
+}
+
 func applyTargetGlobalsDamage(t *servicetypes.CombatTarget, fields servicetypes.TargetGlobalsDamage) {
 	t.CurrentHP = fields.CurrentHP
 	t.CurrentMP = fields.CurrentMP
@@ -36,4 +55,23 @@ func applyTargetGlobalsCritChance(t *servicetypes.CombatTarget, fields servicety
 func applyTargetGlobalsHitChance(t *servicetypes.CombatTarget, fields servicetypes.TargetGlobalsHitChance) {
 	t.ReflexStacks = fields.ReflexStacks
 	t.JinxStacks = fields.JinxStacks
+}
+
+func applyTargetGlobalsCombatFull(t *servicetypes.CombatTarget, fields servicetypes.TargetGlobalsCombatFull) {
+	applyTargetGlobalsDamage(t, servicetypes.TargetGlobalsDamage{
+		CurrentHP: 			fields.CurrentHP,
+		CurrentMP: 			fields.CurrentMP,
+		CurrentTick: 		fields.CurrentTick,
+		CheerStacks: 		fields.CheerStacks,
+		FocusStacks: 		fields.FocusStacks,
+	})
+
+	applyTargetGlobalsCritChance(t, servicetypes.TargetGlobalsCritChance{
+		JinxStacks: 		fields.JinxStacks,
+	})
+
+	applyTargetGlobalsHitChance(t, servicetypes.TargetGlobalsHitChance{
+		ReflexStacks: 		fields.ReflexStacks,
+		JinxStacks: 		fields.JinxStacks,
+	})
 }

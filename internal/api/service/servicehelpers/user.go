@@ -44,3 +44,13 @@ func getUserInflictChance(p servicetypes.UserInflictChance, ignImmunities bool) 
 		OverrideUserInflictChance,
 	))
 }
+
+func getUserCombatFull(p servicetypes.UserCombatFull, ignImmunities bool) (servicetypes.CombatUser, error) {
+	return getCombatant(p, ignImmunities, newUserFns(
+		getUserLookupCombatFull,
+		populateCustomUserCombatFull,
+		applyUserGlobalsCombatFull,
+		applyUserStatusesCombatFull,
+		OverrideUserCombatFull,
+	))
+}

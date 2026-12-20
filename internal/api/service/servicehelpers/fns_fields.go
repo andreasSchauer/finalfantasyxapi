@@ -18,14 +18,21 @@ func applyUserFieldsDamage(user *servicetypes.CombatUser, fields servicetypes.Us
 }
 
 func applyUserFieldsDamageChar(user *servicetypes.CombatUser, fields servicetypes.UserFieldsDamageChar) {
+	createUserWpn := func() *servicetypes.CombatUserWpn {
+		if user.Weapon == nil {
+			user.Weapon = &servicetypes.CombatUserWpn{}
+		}
+		return user.Weapon
+	}
+
 	user.QuartetOf9 = fields.QuartetOf9
 
 	if fields.ClstlWpn {
-		user.Weapon.WpnFormula = getCelestialFormula(user.Name)
+		createUserWpn().WpnFormula = getCelestialFormula(user.Name)
 	}
 
 	if fields.BombWpn {
-		user.Weapon.WpnDmgConst = 18
+		createUserWpn().WpnDmgConst = 18
 	}
 }
 
@@ -49,6 +56,29 @@ func applyUserFieldsCritChance(user *servicetypes.CombatUser, fields servicetype
 	user.Luck = fields.Luck
 }
 
+func applyUserFieldsCombatFull(user *servicetypes.CombatUser, fields servicetypes.UserFieldsCombatFull) {
+	applyUserFieldsDamage(user, servicetypes.UserFieldsDamage{
+		MaxHP: 		fields.MaxHP,
+		MaxMP: 		fields.MaxMP,
+		Strength: 	fields.Strength,
+		Magic: 		fields.Magic,
+	})
+
+	applyUserFieldsCritChance(user, servicetypes.UserFieldsCritChance{
+		Luck: 		fields.Luck,
+	})
+
+	applyUserFieldsHitChance(user, servicetypes.UserFieldsHitChance{
+		Luck: 		fields.Luck,
+		Accuracy: 	fields.Accuracy,
+	})
+}
+
+func applyCharUserFieldsCombatFull(user *servicetypes.CombatUser, fields servicetypes.CharUserFieldsCombatFull) {
+	applyUserFieldsCombatFull(user, fields.UserFieldsCombatFull)
+	applyUserFieldsDamageChar(user, fields.UserFieldsDamageChar)
+}
+
 func applyTargetFieldsDamage(target *servicetypes.CombatTarget, fields servicetypes.TargetFieldsDamage) {
 	target.MaxHP = fields.MaxHP
 	target.MaxMP = fields.MaxMP
@@ -64,4 +94,22 @@ func applyTargetFieldsHitChance(target *servicetypes.CombatTarget, fields servic
 
 func applyTargetFieldsCritChance(target *servicetypes.CombatTarget, fields servicetypes.TargetFieldsCritChance) {
 	target.Luck = fields.Luck
+}
+
+func applyTargetFieldsCombatFull(target *servicetypes.CombatTarget, fields servicetypes.TargetFieldsCombatFull) {
+	applyTargetFieldsDamage(target, servicetypes.TargetFieldsDamage{
+		MaxHP: 			fields.MaxHP,
+		MaxMP: 			fields.MaxMP,
+		Defense: 		fields.Defense,
+		MagicDefense: 	fields.MagicDefense,
+	})
+
+	applyTargetFieldsCritChance(target, servicetypes.TargetFieldsCritChance{
+		Luck: 			fields.Luck,
+	})
+
+	applyTargetFieldsHitChance(target, servicetypes.TargetFieldsHitChance{
+		Luck: 			fields.Luck,
+		Evasion: 		fields.Evasion,
+	})
 }

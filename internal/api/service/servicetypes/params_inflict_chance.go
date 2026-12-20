@@ -109,7 +109,7 @@ type TargetInflictChance struct {
 	Lookup    *TargetLookupInflictChance    `json:"lookup,omitempty"`
 	Custom    *TargetCustomInflictChance    `json:"custom,omitempty"`
 	Overrides *TargetOverridesInflictChance `json:"overrides,omitempty"`
-	Statuses  *TargetStatusesInflictChance	`json:"statuses"`
+	Statuses  *TargetStatusesInflictChance  `json:"statuses,omitempty"`
 }
 
 func (t TargetInflictChance) GetLookup() *TargetLookupInflictChance {
@@ -139,8 +139,8 @@ type TargetLookupInflictChance struct {
 }
 
 type TargetStatusesInflictChance struct {
-	Threaten 	bool 	`json:"threaten"`
-	AutoHaste	bool	`json:"auto_haste"`
+	Threaten  bool `json:"threaten"`
+	AutoHaste bool `json:"auto_haste"`
 }
 
 type TargetCharInflictChance struct {
