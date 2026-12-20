@@ -28,13 +28,9 @@ func GetDamageParamsDoc() ParamsDoc {
 				{
 					Field:       ts.PfnRmvDmgCap,
 					Type:        "bool",
-					Description: "If this field is set to true, all damage caps are removed from all abilities. This way, every ability has the potential to deal more than 99,999 damage.",
+					Description: "If this field is set to true, all damage caps are removed. This way, every ability has the potential to deal more than 99,999 damage, even without the user being able to break the damage limit.",
 				},
-				{
-					Field:       ts.PfnIgnImmunities,
-					Type:        "bool",
-					Description: "Normally, the calculator checks, if the given statuses of a unit conflict with its status immunities. If this field is set to true, every unit can bear any status without an error being thrown.",
-				},
+				getFieldDocIgnStatusImmunities(),
 			},
 		),
 	}

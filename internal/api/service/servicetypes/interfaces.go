@@ -38,14 +38,14 @@ func safeDuplicateKey[T NonDuplicable](objPtr *T) string {
 	return obj.GetDuplicateKey()
 }
 
-type CombatParams[L, C, O any] interface {
+type CombatPieceParams[L, C, O any] interface {
 	GetLookup() *L
 	GetCustom() *C
 	GetOverrides() *O
 }
 
 type CombatantParams[L, C, O, G, S any] interface {
-	CombatParams[L, C, O]
+	CombatPieceParams[L, C, O]
 	GetGlobalFields() G
 	GetStatuses() S
 }

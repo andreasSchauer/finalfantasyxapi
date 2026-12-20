@@ -3,6 +3,10 @@ package servicetypes
 type CombatFullParams struct {
 	Ability AbilityCombatFull 	`json:"ability"`
 	User	UserCombatFull		`json:"user"`
+	Target	TargetCombatFull	`json:"target"`
+	RmvDmgCap       bool        `json:"rmv_dmg_cap"`
+	IgnRestrictions bool        `json:"ign_restrictions"`
+	IgnImmunities   bool        `json:"ign_immunities"`
 }
 
 // ======== ability ========

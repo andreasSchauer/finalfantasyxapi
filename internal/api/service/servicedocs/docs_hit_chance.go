@@ -23,11 +23,7 @@ func GetHitChanceParamsDoc() ParamsDoc {
 				},
 			),
 			[]FieldDoc{
-				{
-					Field:       ts.PfnIgnImmunities,
-					Type:        "bool",
-					Description: "Normally, the calculator checks, if the given statuses of a unit conflict with its status immunities. If this field is set to true, every unit can bear any status without an error being thrown.",
-				},
+				getFieldDocIgnStatusImmunities(),
 			},
 		),
 	}
@@ -202,6 +198,7 @@ func getFieldDocUserCustomHitChance() []FieldDoc {
 		{
 			Field:       ts.PfnWpnRange,
 			Type:        "int",
+			DefaultVal:  int32(1),
 			MinVal:      h.GetInt32Ptr(1),
 			MaxVal:      h.GetInt32Ptr(4),
 			Description: "The user's weapon's range. This range is used instead of the ability's range, if the ability uses the user's weapon's properties. If the range is equal or higher than the calculation distance (user vs. target), the ability will connect.",
@@ -209,6 +206,7 @@ func getFieldDocUserCustomHitChance() []FieldDoc {
 		{
 			Field:       ts.PfnDistance,
 			Type:        "int",
+			DefaultVal:  int32(1),
 			MinVal:      h.GetInt32Ptr(1),
 			MaxVal:      h.GetInt32Ptr(4),
 			Description: "The user's base distance. The distance that is being used for calculation is the higher value among the user's distance and the target's. If the calculation distance is higher than the range of the ability being used, the ability won't connect.",
