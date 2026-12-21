@@ -5,15 +5,17 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 )
 
-func OverrideUserCritChance(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesCritChance) {
+func overrideUserCritChance(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesCritChance) {
 	if ov == nil {
 		return
 	}
 
-	if ov.Luck != nil { u.Luck = *ov.Luck }
+	if ov.Luck != nil {
+		u.Luck = *ov.Luck
+	}
 }
 
-func OverrideUserHitChance(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesHitChance) {
+func overrideUserHitChance(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesHitChance) {
 	if ov == nil {
 		return
 	}
@@ -25,13 +27,21 @@ func OverrideUserHitChance(u *servicetypes.CombatUser, ov *servicetypes.UserOver
 		return u.Weapon
 	}
 
-	if ov.WpnRange != nil { createUserWpn().WpnRange = *ov.WpnRange }
-	if ov.Distance != nil { u.Distance = *ov.Distance }
-	if ov.Luck != nil { u.Luck = *ov.Luck }
-	if ov.Accuracy != nil { u.Accuracy = *ov.Accuracy }
+	if ov.WpnRange != nil {
+		createUserWpn().WpnRange = *ov.WpnRange
+	}
+	if ov.Distance != nil {
+		u.Distance = *ov.Distance
+	}
+	if ov.Luck != nil {
+		u.Luck = *ov.Luck
+	}
+	if ov.Accuracy != nil {
+		u.Accuracy = *ov.Accuracy
+	}
 }
 
-func OverrideUserInflictChance(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesInflictChance) {
+func overrideUserInflictChance(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesInflictChance) {
 	if ov == nil {
 		return
 	}
@@ -39,7 +49,7 @@ func OverrideUserInflictChance(u *servicetypes.CombatUser, ov *servicetypes.User
 	overrideInflictedStatuses(u.OnHitStatuses, ov.OnHitStatuses)
 }
 
-func OverrideUserDamage(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesDamage) {
+func overrideUserDamage(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesDamage) {
 	if ov == nil {
 		return
 	}
@@ -51,64 +61,88 @@ func OverrideUserDamage(u *servicetypes.CombatUser, ov *servicetypes.UserOverrid
 		return u.Weapon
 	}
 
-	if ov.MaxHP != nil { u.MaxHP = *ov.MaxHP }
-	if ov.MaxMP != nil { u.MaxMP = *ov.MaxMP }
-	if ov.Strength != nil { u.Strength = *ov.Strength }
-	if ov.Magic != nil { u.Magic = *ov.Magic }
-	if ov.StrengthPlus != nil { u.StrengthPlus = *ov.StrengthPlus }
-	if ov.MagicPlus != nil { u.MagicPlus = *ov.MagicPlus }
-	if ov.BreakDmgLimit != nil { u.BreakDmgLimit = *ov.BreakDmgLimit }
-	if ov.Alchemy != nil { u.Alchemy = *ov.Alchemy }
-	if ov.MagicBooster != nil { u.MagicBooster = *ov.MagicBooster }
-	if ov.QuartetOf9 != nil { u.QuartetOf9 = *ov.QuartetOf9 }
-	if ov.WpnFormula != nil { createUserWpn().WpnFormula = *ov.WpnFormula }
-	if ov.WpnDmgConst != nil { createUserWpn().WpnDmgConst = *ov.WpnDmgConst }
+	if ov.MaxHP != nil {
+		u.MaxHP = *ov.MaxHP
+	}
+	if ov.MaxMP != nil {
+		u.MaxMP = *ov.MaxMP
+	}
+	if ov.Strength != nil {
+		u.Strength = *ov.Strength
+	}
+	if ov.Magic != nil {
+		u.Magic = *ov.Magic
+	}
+	if ov.StrengthPlus != nil {
+		u.StrengthPlus = *ov.StrengthPlus
+	}
+	if ov.MagicPlus != nil {
+		u.MagicPlus = *ov.MagicPlus
+	}
+	if ov.BreakDmgLimit != nil {
+		u.BreakDmgLimit = *ov.BreakDmgLimit
+	}
+	if ov.Alchemy != nil {
+		u.Alchemy = *ov.Alchemy
+	}
+	if ov.MagicBooster != nil {
+		u.MagicBooster = *ov.MagicBooster
+	}
+	if ov.QuartetOf9 != nil {
+		u.QuartetOf9 = *ov.QuartetOf9
+	}
+	if ov.WpnFormula != nil {
+		createUserWpn().WpnFormula = *ov.WpnFormula
+	}
+	if ov.WpnDmgConst != nil {
+		createUserWpn().WpnDmgConst = *ov.WpnDmgConst
+	}
 
-	if ov.OnHitElements != nil { 
+	if ov.OnHitElements != nil {
 		onHitElements, _ := lookup.IDsToNames(ov.OnHitElements, lookup.L.ElementsID)
 		u.OnHitElements = onHitElements
 	}
-	
+
 	if ov.Properties != nil {
 		properties, _ := lookup.IDsToNames(ov.Properties, lookup.L.PropertiesID)
 		u.Properties = properties
 	}
 }
 
-func OverrideUserCombatFull(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesCombatFull) {
+func overrideUserCombatFull(u *servicetypes.CombatUser, ov *servicetypes.UserOverridesCombatFull) {
 	if ov == nil {
 		return
 	}
 
-	OverrideUserDamage(u, &servicetypes.UserOverridesDamage{
-		MaxHP: 			ov.MaxHP,
-		MaxMP: 			ov.MaxMP,
-		Strength: 		ov.Strength,
-		Magic: 			ov.Magic,
-		StrengthPlus: 	ov.StrengthPlus,
-		MagicPlus: 		ov.MagicPlus,
-		BreakDmgLimit: 	ov.BreakDmgLimit,
-		Alchemy: 		ov.Alchemy,
-		MagicBooster: 	ov.MagicBooster,
-		QuartetOf9: 	ov.QuartetOf9,
-		WpnFormula: 	ov.WpnFormula,
-		WpnDmgConst: 	ov.WpnDmgConst,
-		OnHitElements: 	ov.OnHitElements,
-		Properties: 	ov.Properties,
+	overrideUserDamage(u, &servicetypes.UserOverridesDamage{
+		MaxHP:         ov.MaxHP,
+		MaxMP:         ov.MaxMP,
+		Strength:      ov.Strength,
+		Magic:         ov.Magic,
+		StrengthPlus:  ov.StrengthPlus,
+		MagicPlus:     ov.MagicPlus,
+		BreakDmgLimit: ov.BreakDmgLimit,
+		Alchemy:       ov.Alchemy,
+		MagicBooster:  ov.MagicBooster,
+		QuartetOf9:    ov.QuartetOf9,
+		WpnFormula:    ov.WpnFormula,
+		WpnDmgConst:   ov.WpnDmgConst,
+		OnHitElements: ov.OnHitElements,
+		Properties:    ov.Properties,
 	})
 
-	OverrideUserCritChance(u, &servicetypes.UserOverridesCritChance{
-		Luck: 			ov.Luck,
+	overrideUserCritChance(u, &servicetypes.UserOverridesCritChance{
+		Luck: ov.Luck,
 	})
 
-	OverrideUserHitChance(u, &servicetypes.UserOverridesHitChance{
-		WpnRange: 		ov.WpnRange,
-		Distance: 		ov.Distance,
-		Luck: 			ov.Luck,
-		Accuracy: 		ov.Accuracy,
+	overrideUserHitChance(u, &servicetypes.UserOverridesHitChance{
+		WpnRange: ov.WpnRange,
+		Distance: ov.Distance,
+		Luck:     ov.Luck,
+		Accuracy: ov.Accuracy,
 	})
 
-	OverrideUserInflictChance(u, &servicetypes.UserOverridesInflictChance{
-		OnHitStatuses: 	ov.OnHitStatuses,
+	overrideUserInflictChance(u, &servicetypes.UserOverridesInflictChance{
+		OnHitStatuses: ov.OnHitStatuses,
 	})
 }

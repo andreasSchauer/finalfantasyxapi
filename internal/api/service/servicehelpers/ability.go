@@ -5,9 +5,8 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 )
 
-
-func GetAbilityCombatFull(a servicetypes.AbilityCombatFull) (servicetypes.CombatAbility, error) {
-	combatAbility, err := getAbility(a, PopulateCustomAbilityCombatFull, OverrideAbilityCombatFull)
+func getAbilityCombatFull(a servicetypes.AbilityCombatFull) (servicetypes.CombatAbility, error) {
+	combatAbility, err := getAbility(a, populateCustomAbilityCombatFull, overrideAbilityCombatFull)
 	if err != nil {
 		return servicetypes.CombatAbility{}, err
 	}
@@ -17,8 +16,8 @@ func GetAbilityCombatFull(a servicetypes.AbilityCombatFull) (servicetypes.Combat
 	return combatAbility, nil
 }
 
-func GetAbilityDamage(a servicetypes.AbilityDamage) (servicetypes.CombatAbility, error) {
-	combatAbility, err := getAbility(a, PopulateCustomAbilityDamage, OverrideAbilityDamage)
+func getAbilityDamage(a servicetypes.AbilityDamage) (servicetypes.CombatAbility, error) {
+	combatAbility, err := getAbility(a, populateCustomAbilityDamage, overrideAbilityDamage)
 	if err != nil {
 		return servicetypes.CombatAbility{}, err
 	}
@@ -28,18 +27,17 @@ func GetAbilityDamage(a servicetypes.AbilityDamage) (servicetypes.CombatAbility,
 	return combatAbility, nil
 }
 
-func GetAbilityCritChance(a servicetypes.AbilityCritChance) (servicetypes.CombatAbility, error) {
-	return getAbility(a, PopulateCustomAbilityCritChance, OverrideAbilityCritChance)
+func getAbilityCritChance(a servicetypes.AbilityCritChance) (servicetypes.CombatAbility, error) {
+	return getAbility(a, populateCustomAbilityCritChance, overrideAbilityCritChance)
 }
 
-func GetAbilityHitChance(a servicetypes.AbilityHitChance) (servicetypes.CombatAbility, error) {
-	return getAbility(a, PopulateCustomAbilityHitChance, OverrideAbilityHitChance)
+func getAbilityHitChance(a servicetypes.AbilityHitChance) (servicetypes.CombatAbility, error) {
+	return getAbility(a, populateCustomAbilityHitChance, overrideAbilityHitChance)
 }
 
-func GetAbilityInflictChance(a servicetypes.AbilityInflictChance) (servicetypes.CombatAbility, error) {
-	return getAbility(a, PopulateCustomAbilityInflictChance, OverrideAbilityInflictChance)
+func getAbilityInflictChance(a servicetypes.AbilityInflictChance) (servicetypes.CombatAbility, error) {
+	return getAbility(a, populateCustomAbilityInflictChance, overrideAbilityInflictChance)
 }
-
 
 func getAbility[C, O any](a servicetypes.CombatPieceParams[servicetypes.AbilityLookup, C, O], customFn func(C, *servicetypes.CombatAbility), overrideFn func(*servicetypes.CombatAbility, *O)) (servicetypes.CombatAbility, error) {
 	var combatAbility servicetypes.CombatAbility
@@ -53,7 +51,7 @@ func getAbility[C, O any](a servicetypes.CombatPieceParams[servicetypes.AbilityL
 	}
 
 	if a.GetCustom() != nil {
-		combatAbility = GetCustomAbility(*a.GetCustom(), customFn)
+		combatAbility = getCustomAbility(*a.GetCustom(), customFn)
 	}
 
 	if a.GetOverrides() != nil {

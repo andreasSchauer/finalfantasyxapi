@@ -9,8 +9,10 @@ type HitChanceResponse struct {
 }
 
 type RespAbilityHitChance struct {
-	Name 			string 		`json:"name"`
+	Info
+	UseWpnProps 	bool    	`json:"use_wpn_props"`
 	Range			int32		`json:"range"`
+	AccSource   	string  	`json:"acc_source"`
 	HitChance		*int32		`json:"hit_chance,omitempty"`
 	AccModifier		*float64	`json:"acc_modifier,omitempty"`
 	Darkable		bool		`json:"darkable"`
@@ -18,8 +20,9 @@ type RespAbilityHitChance struct {
 }
 
 type RespUserHitChance struct {
-	Name 			string 		`json:"name"`
-	Party   		BattleParty `json:"party"`
+	CombatantInfo
+	Distance        int32 		`json:"distance"`
+	WpnRange 		int32 		`json:"wpn_range"`
 	Luck			int32		`json:"luck"`
 	Accuracy		int32		`json:"accuracy"`
 	AimStacks		int32		`json:"aim_stacks"`
@@ -28,8 +31,8 @@ type RespUserHitChance struct {
 }
 
 type RespTargetHitChance struct {
-	Name 			string 		`json:"name"`
-	Party   		BattleParty `json:"party"`
+	CombatantInfo
+	Distance        int32 		`json:"distance"`
 	Luck			int32		`json:"luck"`
 	Evasion			int32		`json:"evasion"`
 	ReflexStacks	int32		`json:"reflex_stacks"`

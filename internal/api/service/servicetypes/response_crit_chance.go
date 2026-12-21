@@ -9,22 +9,20 @@ type CritChanceResponse struct {
 }
 
 type RespAbilityCritChance struct {
-	Name 			string 		`json:"name"`
+	Info
 	Critical        string 		`json:"critical"`
 	CriticalPlusVal int32  		`json:"critical_plus_val"`
 }
 
 type RespUserCritChance struct {
-	Name 			string 		`json:"name"`
-	Party   		BattleParty `json:"party"`
+	CombatantInfo
 	Luck 			int32 		`json:"luck"`
-	CriticalPlusVal int32		`json:"critical_plus_val"`
 	LuckStacks      int32		`json:"luck_stacks"`
+	CriticalPlusVal int32		`json:"critical_plus_val"`
 }
 
 type RespTargetCritChance struct {
-	Name 			string 		`json:"name"`
-	Party   		BattleParty `json:"party"`
+	CombatantInfo
 	Luck 			int32 		`json:"luck"`
 	JinxStacks 		int32		`json:"jinx_stacks"`
 }

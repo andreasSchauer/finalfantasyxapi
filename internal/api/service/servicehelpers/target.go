@@ -1,6 +1,5 @@
 package servicehelpers
 
-
 import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 )
@@ -11,7 +10,7 @@ func getTargetDamage(p servicetypes.TargetDamage, ignImmunities bool) (servicety
 		populateCustomTargetDamage,
 		applyTargetGlobalsDamage,
 		applyTargetStatusesDamage,
-		OverrideTargetDamage,
+		overrideTargetDamage,
 	))
 }
 
@@ -21,7 +20,7 @@ func getTargetCritChance(p servicetypes.TargetCritChance, ignImmunities bool) (s
 		populateCustomTargetCritChance,
 		applyTargetGlobalsCritChance,
 		noStatuses,
-		OverrideTargetCritChance,
+		overrideTargetCritChance,
 	))
 }
 
@@ -31,7 +30,7 @@ func getTargetHitChance(p servicetypes.TargetHitChance, ignImmunities bool) (ser
 		populateCustomTargetHitChance,
 		applyTargetGlobalsHitChance,
 		applyTargetStatusesHitChance,
-		OverrideTargetHitChance,
+		overrideTargetHitChance,
 	))
 }
 
@@ -41,7 +40,7 @@ func getTargetInflictChance(p servicetypes.TargetInflictChance, ignImmunities bo
 		populateCustomTargetInflictChance,
 		noGlobals,
 		applyTargetStatusesInflictChance,
-		OverrideTargetInflictChance,
+		overrideTargetInflictChance,
 	))
 }
 
@@ -51,6 +50,6 @@ func getTargetCombatFull(p servicetypes.TargetCombatFull, ignImmunities bool) (s
 		populateCustomTargetCombatFull,
 		applyTargetGlobalsCombatFull,
 		applyTargetStatusesCombatFull,
-		OverrideTargetCombatFull,
+		overrideTargetCombatFull,
 	))
 }

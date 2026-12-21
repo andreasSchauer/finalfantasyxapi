@@ -8,30 +8,37 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 )
 
-
-func OverrideTargetCritChance(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesCritChance) {
+func overrideTargetCritChance(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesCritChance) {
 	if ov == nil {
 		return
 	}
 
-	if ov.Luck != nil { t.Luck = *ov.Luck }
+	if ov.Luck != nil {
+		t.Luck = *ov.Luck
+	}
 }
 
-func OverrideTargetHitChance(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesHitChance) {
+func overrideTargetHitChance(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesHitChance) {
 	if ov == nil {
 		return
 	}
 
-	if ov.Distance != nil { t.Distance = *ov.Distance }
-	if ov.Luck != nil { t.Luck = *ov.Luck }
-	if ov.Evasion != nil { t.Evasion = *ov.Evasion }
+	if ov.Distance != nil {
+		t.Distance = *ov.Distance
+	}
+	if ov.Luck != nil {
+		t.Luck = *ov.Luck
+	}
+	if ov.Evasion != nil {
+		t.Evasion = *ov.Evasion
+	}
 
 	if ov.EvadeAndCounter != nil && !slices.Contains(t.Properties, "auto-evade") {
 		t.Properties = append(t.Properties, "auto-evade")
 	}
 }
 
-func OverrideTargetInflictChance(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesInflictChance) {
+func overrideTargetInflictChance(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesInflictChance) {
 	if ov == nil {
 		return
 	}
@@ -39,19 +46,32 @@ func OverrideTargetInflictChance(t *servicetypes.CombatTarget, ov *servicetypes.
 	t.StatusResists = overrideStatusResists(t.StatusResists, ov.StatusResists)
 }
 
-
-func OverrideTargetDamage(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesDamage) {
+func overrideTargetDamage(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesDamage) {
 	if ov == nil {
 		return
 	}
 
-	if ov.MaxHP != nil { t.MaxHP = *ov.MaxHP }
-	if ov.MaxMP != nil { t.MaxMP = *ov.MaxMP }
-	if ov.Defense != nil { t.Defense = *ov.Defense }
-	if ov.MagicDefense != nil { t.MagicDefense = *ov.MagicDefense }
-	if ov.Agility != nil { t.Agility = *ov.Agility }
-	if ov.DefensePlus != nil { t.DefensePlus = *ov.DefensePlus }
-	if ov.MagDefPlus != nil { t.MagDefensePlus = *ov.MagDefPlus }
+	if ov.MaxHP != nil {
+		t.MaxHP = *ov.MaxHP
+	}
+	if ov.MaxMP != nil {
+		t.MaxMP = *ov.MaxMP
+	}
+	if ov.Defense != nil {
+		t.Defense = *ov.Defense
+	}
+	if ov.MagicDefense != nil {
+		t.MagicDefense = *ov.MagicDefense
+	}
+	if ov.Agility != nil {
+		t.Agility = *ov.Agility
+	}
+	if ov.DefensePlus != nil {
+		t.DefensePlus = *ov.DefensePlus
+	}
+	if ov.MagDefPlus != nil {
+		t.MagDefensePlus = *ov.MagDefPlus
+	}
 	t.ElementalResists = overrideElemResists(t.ElementalResists, ov.ElementalResists)
 
 	if ov.Properties != nil {
@@ -60,36 +80,36 @@ func OverrideTargetDamage(t *servicetypes.CombatTarget, ov *servicetypes.TargetO
 	}
 }
 
-func OverrideTargetCombatFull(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesCombatFull) {
+func overrideTargetCombatFull(t *servicetypes.CombatTarget, ov *servicetypes.TargetOverridesCombatFull) {
 	if ov == nil {
 		return
 	}
 
-	OverrideTargetDamage(t, &servicetypes.TargetOverridesDamage{
-		MaxHP: 				ov.MaxHP,
-		MaxMP: 				ov.MaxMP,
-		Defense: 			ov.Defense,
-		MagicDefense: 		ov.MagicDefense,
-		Agility: 			ov.Agility,
-		DefensePlus: 		ov.DefensePlus,
-		MagDefPlus: 		ov.MagDefPlus,
-		ElementalResists: 	ov.ElementalResists,
-		Properties: 		ov.Properties,
+	overrideTargetDamage(t, &servicetypes.TargetOverridesDamage{
+		MaxHP:            ov.MaxHP,
+		MaxMP:            ov.MaxMP,
+		Defense:          ov.Defense,
+		MagicDefense:     ov.MagicDefense,
+		Agility:          ov.Agility,
+		DefensePlus:      ov.DefensePlus,
+		MagDefPlus:       ov.MagDefPlus,
+		ElementalResists: ov.ElementalResists,
+		Properties:       ov.Properties,
 	})
 
-	OverrideTargetCritChance(t, &servicetypes.TargetOverridesCritChance{
-		Luck: 				ov.Luck,
+	overrideTargetCritChance(t, &servicetypes.TargetOverridesCritChance{
+		Luck: ov.Luck,
 	})
 
-	OverrideTargetHitChance(t, &servicetypes.TargetOverridesHitChance{
-		Distance: 			ov.Distance,
-		EvadeAndCounter: 	ov.EvadeAndCounter,
-		Luck: 				ov.Luck,
-		Evasion: 			ov.Evasion,
+	overrideTargetHitChance(t, &servicetypes.TargetOverridesHitChance{
+		Distance:        ov.Distance,
+		EvadeAndCounter: ov.EvadeAndCounter,
+		Luck:            ov.Luck,
+		Evasion:         ov.Evasion,
 	})
 
-	OverrideTargetInflictChance(t, &servicetypes.TargetOverridesInflictChance{
-		StatusResists: 		ov.StatusResists,
+	overrideTargetInflictChance(t, &servicetypes.TargetOverridesInflictChance{
+		StatusResists: ov.StatusResists,
 	})
 }
 
@@ -98,11 +118,21 @@ func overrideElemResists(er map[string]float64, ov *servicetypes.ElemResistsOV) 
 		return er
 	}
 
-	if ov.Fire != nil { er["fire"] = affinityToFactor(*ov.Fire) }
-	if ov.Lightning != nil { er["lightning"] = affinityToFactor(*ov.Lightning) }
-	if ov.Water != nil { er["water"] = affinityToFactor(*ov.Water) }
-	if ov.Ice != nil { er["ice"] = affinityToFactor(*ov.Ice) }
-	if ov.Holy != nil { er["holy"] = affinityToFactor(*ov.Holy) }
+	if ov.Fire != nil {
+		er["fire"] = affinityToFactor(*ov.Fire)
+	}
+	if ov.Lightning != nil {
+		er["lightning"] = affinityToFactor(*ov.Lightning)
+	}
+	if ov.Water != nil {
+		er["water"] = affinityToFactor(*ov.Water)
+	}
+	if ov.Ice != nil {
+		er["ice"] = affinityToFactor(*ov.Ice)
+	}
+	if ov.Holy != nil {
+		er["holy"] = affinityToFactor(*ov.Holy)
+	}
 
 	return er
 }

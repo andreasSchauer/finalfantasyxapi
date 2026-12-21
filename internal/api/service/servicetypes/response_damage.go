@@ -8,35 +8,16 @@ type DamageResponse struct {
 }
 
 type RespAbilityDamage struct {
-	Name              string                 `json:"name"`
-	BasedOnUserAtk    bool                   `json:"based_on_user_atk"`
+	Info
+	UseWpnProps    	  bool                   `json:"use_wpn_props"`
 	DamageData        *RespAbilityDamageData `json:"damage_data"`
 	HitAmount         int32                  `json:"hit_amount"`
 	OverdriveMaxTime  *float64               `json:"overdrive_max_time,omitempty"`
 	OverdriveTimeLeft *float64               `json:"overdrive_time_left,omitempty"`
 }
 
-type RespAbilityDamageData struct {
-	AttackType    string           `json:"attack_type"`
-	DamageType    string           `json:"damage_type"`
-	HPDamage      *RespClassDamage `json:"hp_damage"`
-	MPDamage      *RespClassDamage `json:"mp_damage"`
-	CTBDamage     *RespClassDamage `json:"ctb_damage"`
-	CanCrit       bool             `json:"can_crit"`
-	IsPiercing    bool             `json:"is_piercing"`
-	BreakDmgLimit bool             `json:"break_dmg_limit"`
-	Element       *string          `json:"element"`
-}
-
-type RespClassDamage struct {
-	Condition      *string `json:"condition,omitempty"`
-	DamageFormula  string  `json:"damage_formula"`
-	DamageConstant int32   `json:"damage_constant"`
-}
-
 type RespUserDamage struct {
-	Name          string      `json:"name"`
-	Party         BattleParty `json:"party"`
+	CombatantInfo
 	MaxHP         int32       `json:"max_hp"`
 	MaxMP         int32       `json:"max_mp"`
 	CurrentHP     int32       `json:"current_hp"`
@@ -57,8 +38,7 @@ type RespUserDamage struct {
 }
 
 type RespTargetDamage struct {
-	Name             string                `json:"name"`
-	Party            BattleParty           `json:"party"`
+	CombatantInfo
 	MaxHP            int32                 `json:"max_hp"`
 	MaxMP            int32                 `json:"max_mp"`
 	CurrentHP        int32                 `json:"current_hp"`
@@ -74,9 +54,4 @@ type RespTargetDamage struct {
 	ElementalResists []RespElementalResist `json:"elemental_resists"`
 	Properties       []string              `json:"properties"`
 	Statuses         []string              `json:"statuses"`
-}
-
-type RespElementalResist struct {
-	Element  string  `json:"element"`
-	Affinity string `json:"affinity"`
 }

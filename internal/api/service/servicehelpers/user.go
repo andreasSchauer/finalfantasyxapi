@@ -4,14 +4,13 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 )
 
-
 func getUserDamage(p servicetypes.UserDamage, ignImmunities bool) (servicetypes.CombatUser, error) {
 	return getCombatant(p, ignImmunities, newUserFns(
 		getUserLookupDamage,
 		populateCustomUserDamage,
 		applyUserGlobalsDamage,
 		applyUserStatusesDamage,
-		OverrideUserDamage,
+		overrideUserDamage,
 	))
 }
 
@@ -21,7 +20,7 @@ func getUserCritChance(p servicetypes.UserCritChance, ignImmunities bool) (servi
 		populateCustomUserCritChance,
 		applyUserGlobalsCritChance,
 		noStatuses,
-		OverrideUserCritChance,
+		overrideUserCritChance,
 	))
 }
 
@@ -31,7 +30,7 @@ func getUserHitChance(p servicetypes.UserHitChance, ignImmunities bool) (service
 		populateCustomUserHitChance,
 		applyUserGlobalsHitChance,
 		applyUserStatusesHitChance,
-		OverrideUserHitChance,
+		overrideUserHitChance,
 	))
 }
 
@@ -41,7 +40,7 @@ func getUserInflictChance(p servicetypes.UserInflictChance, ignImmunities bool) 
 		populateCustomUserInflictChance,
 		noGlobals,
 		noStatuses,
-		OverrideUserInflictChance,
+		overrideUserInflictChance,
 	))
 }
 
@@ -51,6 +50,6 @@ func getUserCombatFull(p servicetypes.UserCombatFull, ignImmunities bool) (servi
 		populateCustomUserCombatFull,
 		applyUserGlobalsCombatFull,
 		applyUserStatusesCombatFull,
-		OverrideUserCombatFull,
+		overrideUserCombatFull,
 	))
 }
