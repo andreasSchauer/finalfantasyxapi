@@ -43,7 +43,7 @@ type RespTargetDamage struct {
 	MaxMP            int32                 `json:"max_mp"`
 	CurrentHP        int32                 `json:"current_hp"`
 	CurrentMP        int32                 `json:"current_mp"`
-	CurrentTick      int32                 `json:"current_tick"`
+	CurrentTick      *int32                `json:"current_tick"`
 	Defense          int32                 `json:"defense"`
 	MagicDefense     int32                 `json:"magic_defense"`
 	Agility          int32                 `json:"agility"`

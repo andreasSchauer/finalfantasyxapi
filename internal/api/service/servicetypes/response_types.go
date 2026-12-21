@@ -47,6 +47,6 @@ type RespAbilityDamageData struct {
 	Critical        *string 			`json:"critical"`
 	CriticalPlusVal *int32  			`json:"critical_plus_val,omitempty"`
 	IsPiercing   	bool             	`json:"is_piercing"`
-	BreakDmgLimit	bool             	`json:"break_dmg_limit"`
+	BreakDmgLimit	*string             `json:"break_dmg_limit"`
 	Element      	*string          	`json:"element"`
 }

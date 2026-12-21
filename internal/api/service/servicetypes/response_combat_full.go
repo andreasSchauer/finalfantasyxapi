@@ -10,9 +10,10 @@ type CombatFullResponse struct {
 type RespAbilityCombatFull struct {
 	Info
 	UseWpnProps    	  	bool                    `json:"use_wpn_props"`
-	Range				int32					`json:"range"`
-	HitChance			*int32					`json:"hit_chance,omitempty"`
-	AccModifier			*float64				`json:"acc_modifier,omitempty"`
+	Range				*int32					`json:"range"`
+	AccSource   		string   				`json:"acc_source"`
+	HitRate				*int32					`json:"hit_rate,omitempty"`
+	AccModifier			*float32				`json:"acc_modifier,omitempty"`
 	DamageData        	*RespAbilityDamageData 	`json:"damage_data"`
 	Darkable			bool					`json:"darkable"`
 	Reflectable			bool					`json:"reflectable"`
@@ -57,7 +58,7 @@ type RespTargetCombatFull struct {
 	MaxMP            	int32                 	`json:"max_mp"`
 	CurrentHP        	int32                 	`json:"current_hp"`
 	CurrentMP        	int32                 	`json:"current_mp"`
-	CurrentTick      	int32                 	`json:"current_tick"`
+	CurrentTick      	*int32                 	`json:"current_tick"`
 	Defense          	int32                 	`json:"defense"`
 	MagicDefense     	int32                 	`json:"magic_defense"`
 	Agility          	int32                 	`json:"agility"`

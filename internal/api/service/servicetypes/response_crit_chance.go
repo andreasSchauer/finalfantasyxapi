@@ -10,8 +10,8 @@ type CritChanceResponse struct {
 
 type RespAbilityCritChance struct {
 	Info
-	Critical        string 		`json:"critical"`
-	CriticalPlusVal int32  		`json:"critical_plus_val"`
+	Critical        *string 	`json:"critical"`
+	CriticalPlusVal *int32  	`json:"critical_plus_val"`
 }
 
 type RespUserCritChance struct {

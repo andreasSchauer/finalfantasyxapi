@@ -1,11 +1,14 @@
 package servicehelpers
 
 import (
+	"slices"
+
 	ah "github.com/andreasSchauer/finalfantasyxapi/internal/api/apihelpers"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/apiresource"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/endpoints/apitypes"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/database"
+	h "github.com/andreasSchauer/finalfantasyxapi/internal/general/helpers"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/lookup"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
@@ -29,9 +32,12 @@ func getAbilityDamageDataLookup(d *seedtypes.Damage) *servicetypes.AbilityDamage
 	}
 }
 
+func convertDamageData(d servicetypes.AbilityDamageData) servicetypes.RespAbilityDamageData {
+	return servicetypes.RespAbilityDamageData(d)
+}
+
 func convertClassDamage(cd servicetypes.ClassDamage) servicetypes.RespClassDamage {
 	return servicetypes.RespClassDamage{
-		Condition:      new("custom"),
 		DamageFormula:  cd.DamageFormula,
 		DamageConstant: cd.DamageConstant,
 	}
@@ -53,6 +59,28 @@ func inflictedStatusMap(s []seedtypes.InflictedStatus) map[string]int32 {
 	}
 
 	return statuses
+}
+
+func inflictedStatusSlice(m map[string]int32) []servicetypes.RespInflictedStatus {
+	var s []servicetypes.RespInflictedStatus
+
+	for status, prob := range m {
+		is := servicetypes.RespInflictedStatus{
+			StatusCondition: 	status,
+			Probability: 		prob,
+		}
+
+		s = append(s, is)
+	}
+
+	slices.SortStableFunc(s, func(a, b servicetypes.RespInflictedStatus) int{
+		aLookup, _ := lookup.GetResource(a.StatusCondition, lookup.L.StatusConditions)
+		bLookup, _ := lookup.GetResource(b.StatusCondition, lookup.L.StatusConditions)
+
+		return h.SortOnID(aLookup, bLookup)
+	})
+
+	return s
 }
 
 func infStatusMapFromInput(s []servicetypes.InflictedStatus) map[string]int32 {
@@ -78,6 +106,29 @@ func statusResistMap(s []apitypes.StatusResist, immunities []apiresource.Named) 
 	}
 
 	return resists
+}
+
+
+func statusResistSlice(m map[string]int32) []servicetypes.RespStatusResist {
+	var s []servicetypes.RespStatusResist
+
+	for status, res := range m {
+		sr := servicetypes.RespStatusResist{
+			StatusCondition: 	status,
+			Resistance: 		res,
+		}
+
+		s = append(s, sr)
+	}
+
+	slices.SortStableFunc(s, func(a, b servicetypes.RespStatusResist) int{
+		aLookup, _ := lookup.GetResource(a.StatusCondition, lookup.L.StatusConditions)
+		bLookup, _ := lookup.GetResource(b.StatusCondition, lookup.L.StatusConditions)
+
+		return h.SortOnID(aLookup, bLookup)
+	})
+
+	return s
 }
 
 func statResMapFromInput(s []servicetypes.StatusResist) map[string]int32 {
@@ -111,6 +162,29 @@ func elemResistSliceToMap(s []apitypes.ElementalResist) map[string]float64 {
 	return resists
 }
 
+func elemResistSlice(m map[string]float64) []servicetypes.RespElementalResist {
+	var s []servicetypes.RespElementalResist
+
+	for element, res := range m {
+		er := servicetypes.RespElementalResist{
+			Element: 	element,
+			Affinity: 	factorToAffinity(res),
+		}
+
+		s = append(s, er)
+	}
+
+	slices.SortStableFunc(s, func(a, b servicetypes.RespElementalResist) int{
+		aLookup, _ := lookup.GetResource(a.Element, lookup.L.Elements)
+		bLookup, _ := lookup.GetResource(b.Element, lookup.L.Elements)
+
+		return h.SortOnID(aLookup, bLookup)
+	})
+
+	return s
+}
+
+
 func affinityToFactor(affinity string) float64 {
 	switch affinity {
 		case string(database.ElementalAffinityWeak): return 1.5
@@ -118,6 +192,18 @@ func affinityToFactor(affinity string) float64 {
 		case string(database.ElementalAffinityHalved): return 0.5
 		case string(database.ElementalAffinityImmune): return 0
 		case string(database.ElementalAffinityAbsorb): return -1
+		case string(database.ElementalAffinityVaries): return -2
 		default: return 0
+	}
+}
+
+func factorToAffinity(factor float64) string {
+	switch factor {
+		case 1.5: return string(database.ElementalAffinityWeak)
+		case 1: return string(database.ElementalAffinityNeutral)
+		case 0.5: return string(database.ElementalAffinityHalved)
+		case 0: return string(database.ElementalAffinityImmune)
+		case -1: return string(database.ElementalAffinityAbsorb)
+		default: return ""
 	}
 }
