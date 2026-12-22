@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
@@ -7,39 +7,37 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
-
 type AutoAbilityBuffs struct {
-	StrengthPlus		int32					// char
-	DefensePlus      	int32					// char
-	MagicPlus			int32					// char
-	MagDefensePlus   	int32					// char
-	BreakDmgLimit   	bool					// char/aeon
-	Alchemy         	bool					// char
-	MagicBooster    	bool					// char
-	OnHitElements   	[]string				// char
-	OnHitStatuses 		map[string]int32		// char
-	ElemResists			map[string]float64		// char/aeon
-	StatusResists		map[string]int32		// char/aeon
-	Properties      	[]string				// char
-	HasteStatus			*string
-	Statuses        	[]string				// char/monster
-	SosStatuses        	[]string				// char
+	StrengthPlus   int32              // char
+	DefensePlus    int32              // char
+	MagicPlus      int32              // char
+	MagDefensePlus int32              // char
+	BreakDmgLimit  bool               // char/aeon
+	Alchemy        bool               // char
+	MagicBooster   bool               // char
+	OnHitElements  []string           // char
+	OnHitStatuses  map[string]int32   // char
+	ElemResists    map[string]float64 // char/aeon
+	StatusResists  map[string]int32   // char/aeon
+	Properties     []string           // char
+	HasteStatus    *string
+	Statuses       []string // char/monster
+	SosStatuses    []string // char
 }
 
 func buffsInit() AutoAbilityBuffs {
 	return AutoAbilityBuffs{
 		ElemResists: map[string]float64{
-			"fire": 		1,
-			"lightning": 	1,
-			"water": 		1,
-			"ice": 			1,
-			"holy": 		1,
+			"fire":      1,
+			"lightning": 1,
+			"water":     1,
+			"ice":       1,
+			"holy":      1,
 		},
 		OnHitStatuses: make(map[string]int32),
 		StatusResists: make(map[string]int32),
 	}
 }
-
 
 func getAutoAbilityBuffs(autoAbilities []string) AutoAbilityBuffs {
 	buffs := buffsInit()
@@ -57,7 +55,7 @@ func getAutoAbilityBuffs(autoAbilities []string) AutoAbilityBuffs {
 			buffs.SosStatuses = append(buffs.SosStatuses, aa.AddedStatuses...)
 			continue
 		}
-		
+
 		buffs.namedAbilities(aa)
 		buffs.addedProp(aa)
 		buffs.onHitElement(aa)
@@ -114,7 +112,6 @@ func (buffs *AutoAbilityBuffs) addedStatuses(aa seedtypes.AutoAbility) {
 	}
 }
 
-
 func (buffs *AutoAbilityBuffs) addedElemResist(aa seedtypes.AutoAbility) {
 	if aa.AddedElemResist == nil {
 		return
@@ -147,36 +144,36 @@ func (buffs *AutoAbilityBuffs) statPlus(aa seedtypes.AutoAbility) {
 	if aa.Category != string(database.AutoAbilityCategoryStatX) || len(aa.ModifierChanges) != 1 {
 		return
 	}
-	
+
 	buffs.extractStatPlus(aa.ModifierChanges[0])
 }
 
 func (buffs *AutoAbilityBuffs) extractStatPlus(mc seedtypes.ModifierChange) {
 	switch mc.ModifierName {
-		case "physical-damage-dealt":
-			buffs.StrengthPlus += int32(mc.Value)
+	case "physical-damage-dealt":
+		buffs.StrengthPlus += int32(mc.Value)
 
-		case "physical-damage-taken":
-			buffs.DefensePlus += int32(mc.Value) * -1
+	case "physical-damage-taken":
+		buffs.DefensePlus += int32(mc.Value) * -1
 
-		case "magical-damage-dealt":
-			buffs.MagicPlus += int32(mc.Value)
+	case "magical-damage-dealt":
+		buffs.MagicPlus += int32(mc.Value)
 
-		case "magical-damage-taken":
-			buffs.MagDefensePlus += int32(mc.Value) * -1
+	case "magical-damage-taken":
+		buffs.MagDefensePlus += int32(mc.Value) * -1
 
-		default:
-			return
+	default:
+		return
 	}
 }
 
 func OnHitStatusSlice(statusMap map[string]int32) []servicetypes.RespInflictedStatus {
 	var statuses []servicetypes.RespInflictedStatus
-	
+
 	for status, probability := range statusMap {
 		ohs := servicetypes.RespInflictedStatus{
 			StatusCondition: status,
-			Probability: 	 probability,
+			Probability:     probability,
 		}
 
 		statuses = append(statuses, ohs)
@@ -187,11 +184,11 @@ func OnHitStatusSlice(statusMap map[string]int32) []servicetypes.RespInflictedSt
 
 func StatusResistSlice(resistMap map[string]int32) []servicetypes.RespStatusResist {
 	var statusResists []servicetypes.RespStatusResist
-	
+
 	for status, resistance := range resistMap {
 		sr := servicetypes.RespStatusResist{
 			StatusCondition: status,
-			Resistance: 	 resistance,
+			Resistance:      resistance,
 		}
 
 		statusResists = append(statusResists, sr)

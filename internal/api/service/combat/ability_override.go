@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	ah "github.com/andreasSchauer/finalfantasyxapi/internal/api/apihelpers"

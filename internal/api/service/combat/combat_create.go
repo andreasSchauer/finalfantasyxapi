@@ -1,8 +1,9 @@
-package servicehelpers
+// Package combat ajsdoadjdj
+package combat
 
 import "github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 
-func CombatInitCombatFull(p servicetypes.CombatFullParams) (servicetypes.Combat, error) {
+func InitCombatFull(p servicetypes.CombatFullParams) (servicetypes.Combat, error) {
 	ability, err := getAbilityCombatFull(p.Ability)
 	if err != nil {
 		return servicetypes.Combat{}, err
@@ -27,7 +28,7 @@ func CombatInitCombatFull(p servicetypes.CombatFullParams) (servicetypes.Combat,
 	return combat, nil
 }
 
-func CombatInitDamage(p servicetypes.DamageParams) (servicetypes.Combat, error) {
+func InitDamage(p servicetypes.DamageParams) (servicetypes.Combat, error) {
 	ability, err := getAbilityDamage(p.Ability)
 	if err != nil {
 		return servicetypes.Combat{}, err
@@ -52,7 +53,7 @@ func CombatInitDamage(p servicetypes.DamageParams) (servicetypes.Combat, error) 
 	return combat, nil
 }
 
-func CombatInitCritChance(p servicetypes.CritChanceParams) (servicetypes.Combat, error) {
+func InitCritChance(p servicetypes.CritChanceParams) (servicetypes.Combat, error) {
 	ability, err := getAbilityCritChance(p.Ability)
 	if err != nil {
 		return servicetypes.Combat{}, err
@@ -77,7 +78,7 @@ func CombatInitCritChance(p servicetypes.CritChanceParams) (servicetypes.Combat,
 	return combat, nil
 }
 
-func CombatInitHitChance(p servicetypes.HitChanceParams) (servicetypes.Combat, error) {
+func InitHitChance(p servicetypes.HitChanceParams) (servicetypes.Combat, error) {
 	ability, err := getAbilityHitChance(p.Ability)
 	if err != nil {
 		return servicetypes.Combat{}, err
@@ -102,7 +103,7 @@ func CombatInitHitChance(p servicetypes.HitChanceParams) (servicetypes.Combat, e
 	return combat, nil
 }
 
-func CombatInitInflictChance(p servicetypes.InflictChanceParams) (servicetypes.Combat, error) {
+func InitInflictChance(p servicetypes.InflictChanceParams) (servicetypes.Combat, error) {
 	ability, err := getAbilityInflictChance(p.Ability)
 	if err != nil {
 		return servicetypes.Combat{}, err

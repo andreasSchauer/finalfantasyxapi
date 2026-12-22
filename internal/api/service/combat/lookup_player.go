@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	"slices"
@@ -9,7 +9,7 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
 
-func getPlayerCombatant[C, L, F any, P servicetypes.PlayerType](pl servicetypes.PlayerLookup[L, F], fns playerLookupFns[C, L, F, P]) C {
+func getPlayerCombatant[C, L, F any, P PlayerType](pl PlayerLookup[L, F], fns playerLookupFns[C, L, F, P]) C {
 	combatant, autoAbilities := lookupPlayerCombatant(pl.GetLookup(), fns.lookupFn, fns.initFn)
 
 	if fns.fieldsFn != nil {
@@ -26,7 +26,7 @@ func getPlayerCombatant[C, L, F any, P servicetypes.PlayerType](pl servicetypes.
 
 func noFields[C any](*C, struct{}) {}
 
-func lookupPlayerCombatant[C, L any, P servicetypes.PlayerType](pl L, lookupFn func(L) (P, []string), initFn func(P) C) (C, []string) {
+func lookupPlayerCombatant[C, L any, P PlayerType](pl L, lookupFn func(L) (P, []string), initFn func(P) C) (C, []string) {
 	player, autoAbilities := lookupFn(pl)
 	combatant := initFn(player)
 
@@ -68,7 +68,7 @@ func getAeonAutoAbilities(aeon seedtypes.Aeon) []string {
 	return autoAbilities
 }
 
-func userPlayerInit[P servicetypes.PlayerType](u P) servicetypes.CombatUser {
+func userPlayerInit[P PlayerType](u P) servicetypes.CombatUser {
 	return servicetypes.CombatUser{
 		Name:     u.GetName(),
 		Party:    servicetypes.BattlePartyPlayer,
@@ -77,7 +77,7 @@ func userPlayerInit[P servicetypes.PlayerType](u P) servicetypes.CombatUser {
 	}
 }
 
-func targetPlayerInit[P servicetypes.PlayerType](t P) servicetypes.CombatTarget {
+func targetPlayerInit[P PlayerType](t P) servicetypes.CombatTarget {
 	return servicetypes.CombatTarget{
 		Name:     t.GetName(),
 		Party:    servicetypes.BattlePartyPlayer,

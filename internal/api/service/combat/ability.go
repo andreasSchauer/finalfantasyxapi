@@ -1,5 +1,4 @@
-// Package servicehelpers asjdasd
-package servicehelpers
+package combat
 
 import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
@@ -39,7 +38,7 @@ func getAbilityInflictChance(a servicetypes.AbilityInflictChance) (servicetypes.
 	return getAbility(a, populateCustomAbilityInflictChance, overrideAbilityInflictChance)
 }
 
-func getAbility[C, O any](a servicetypes.CombatPieceParams[servicetypes.AbilityLookup, C, O], customFn func(C, *servicetypes.CombatAbility), overrideFn func(*servicetypes.CombatAbility, *O)) (servicetypes.CombatAbility, error) {
+func getAbility[C, O any](a CombatPieceParams[servicetypes.AbilityLookup, C, O], customFn func(C, *servicetypes.CombatAbility), overrideFn func(*servicetypes.CombatAbility, *O)) (servicetypes.CombatAbility, error) {
 	var combatAbility servicetypes.CombatAbility
 	var err error
 

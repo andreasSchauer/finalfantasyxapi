@@ -11,8 +11,12 @@ import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/enums"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/handlerinput"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/endpoints/albhed"
+	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/endpoints/combatfull"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/endpoints/critchance"
+	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/endpoints/damage"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/endpoints/dropchance"
+	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/endpoints/hitchance"
+	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/endpoints/inflictchance"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/endpoints/turnorder"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicedocs"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
@@ -966,12 +970,44 @@ func Endpoints() {
 		Samples:   servicetypes.DropChanceParamsSamples,
 	}
 
+	apilookups.E.CombatFull = handlerinput.Service[servicetypes.CombatFullParams, servicetypes.CombatFullResponse]{
+		Endpoint:  ts.EpCombatFull,
+		VerifyFn:  serviceverify.CombatFullParams,
+		ExecuteFn: combatfull.Handle,
+		Docs:      servicedocs.CombatFull,
+		Samples:   nil,
+	}
+
+	apilookups.E.Damage = handlerinput.Service[servicetypes.DamageParams, servicetypes.DamageResponse]{
+		Endpoint:  ts.EpDamage,
+		VerifyFn:  serviceverify.DamageParams,
+		ExecuteFn: damage.Handle,
+		Docs:      servicedocs.Damage,
+		Samples:   nil,
+	}
+
 	apilookups.E.CritChance = handlerinput.Service[servicetypes.CritChanceParams, servicetypes.CritChanceResponse]{
 		Endpoint:  ts.EpCritChance,
 		VerifyFn:  serviceverify.CritChanceParams,
 		ExecuteFn: critchance.Handle,
 		Docs:      servicedocs.CritChance,
 		Samples:   servicetypes.CritChanceParamsSamples,
+	}
+
+	apilookups.E.HitChance = handlerinput.Service[servicetypes.HitChanceParams, servicetypes.HitChanceResponse]{
+		Endpoint:  ts.EpHitChance,
+		VerifyFn:  serviceverify.HitChanceParams,
+		ExecuteFn: hitchance.Handle,
+		Docs:      servicedocs.HitChance,
+		Samples:   nil,
+	}
+
+	apilookups.E.InflictChance = handlerinput.Service[servicetypes.InflictChanceParams, servicetypes.InflictChanceResponse]{
+		Endpoint:  ts.EpInflictChance,
+		VerifyFn:  serviceverify.InflictChanceParams,
+		ExecuteFn: inflictchance.Handle,
+		Docs:      servicedocs.InflictChance,
+		Samples:   nil,
 	}
 
 	apilookups.E.InitializeEndpointSlice()

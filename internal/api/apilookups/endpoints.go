@@ -68,7 +68,11 @@ type Endpoints struct {
 	AlBhed             handlerinput.Service[servicetypes.AlBhedParams, servicetypes.AlBhedResponse]
 	TurnOrder          handlerinput.Service[servicetypes.TurnOrderParams, servicetypes.TurnOrderResponse]
 	DropChance         handlerinput.Service[servicetypes.DropChanceParams, servicetypes.DropChanceResponse]
+	CombatFull         handlerinput.Service[servicetypes.CombatFullParams, servicetypes.CombatFullResponse]
+	Damage         	   handlerinput.Service[servicetypes.DamageParams, servicetypes.DamageResponse]
 	CritChance         handlerinput.Service[servicetypes.CritChanceParams, servicetypes.CritChanceResponse]
+	HitChance          handlerinput.Service[servicetypes.HitChanceParams, servicetypes.HitChanceResponse]
+	InflictChance      handlerinput.Service[servicetypes.InflictChanceParams, servicetypes.InflictChanceResponse]
 }
 
 func (E *Endpoints) InitializeEndpointSlice() {
@@ -126,7 +130,11 @@ func (E *Endpoints) InitializeEndpointSlice() {
 		E.AlBhed.Endpoint,
 		E.TurnOrder.Endpoint,
 		E.DropChance.Endpoint,
+		E.CombatFull.Endpoint,
+		E.Damage.Endpoint,
 		E.CritChance.Endpoint,
+		E.HitChance.Endpoint,
+		E.InflictChance.Endpoint,
 	}
 
 	slices.Sort(E.Endpoints.Slice)

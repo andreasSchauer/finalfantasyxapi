@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	"fmt"

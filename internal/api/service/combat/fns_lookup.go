@@ -1,7 +1,8 @@
-package servicehelpers
+package combat
 
 import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/endpoints/apitypes"
+	sh "github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicehelpers"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
 	"github.com/andreasSchauer/finalfantasyxapi/internal/seeding/seedtypes"
 )
@@ -12,7 +13,7 @@ type monLookupFns[C, L any] struct {
 	autoAbilityFn func(*C, AutoAbilityBuffs)
 }
 
-type playerLookupFns[C, L, F any, P servicetypes.PlayerType] struct {
+type playerLookupFns[C, L, F any, P PlayerType] struct {
 	lookupFn      func(L) (P, []string)
 	initFn        func(P) C
 	fieldsFn      func(*C, F)
@@ -35,7 +36,7 @@ func newTargetMonFns[L any](lookupFn func(L) (apitypes.Monster, error)) monLooku
 	}
 }
 
-func newUserPlayerFns[L, F any, P servicetypes.PlayerType](lookupFn func(L) (P, []string), fieldsFn func(*servicetypes.CombatUser, F)) playerLookupFns[servicetypes.CombatUser, L, F, P] {
+func newUserPlayerFns[L, F any, P PlayerType](lookupFn func(L) (P, []string), fieldsFn func(*servicetypes.CombatUser, F)) playerLookupFns[servicetypes.CombatUser, L, F, P] {
 	return playerLookupFns[servicetypes.CombatUser, L, F, P]{
 		lookupFn:      lookupFn,
 		initFn:        userPlayerInit,
@@ -44,7 +45,7 @@ func newUserPlayerFns[L, F any, P servicetypes.PlayerType](lookupFn func(L) (P, 
 	}
 }
 
-func newTargetPlayerFns[L, F any, P servicetypes.PlayerType](lookupFn func(L) (P, []string), fieldsFn func(*servicetypes.CombatTarget, F)) playerLookupFns[servicetypes.CombatTarget, L, F, P] {
+func newTargetPlayerFns[L, F any, P PlayerType](lookupFn func(L) (P, []string), fieldsFn func(*servicetypes.CombatTarget, F)) playerLookupFns[servicetypes.CombatTarget, L, F, P] {
 	return playerLookupFns[servicetypes.CombatTarget, L, F, P]{
 		lookupFn:      lookupFn,
 		initFn:        targetPlayerInit,
@@ -54,49 +55,49 @@ func newTargetPlayerFns[L, F any, P servicetypes.PlayerType](lookupFn func(L) (P
 }
 
 func userMonLookup(l servicetypes.MonsterLookup) (servicetypes.CombatUser, error) {
-	return getMonsterCombatant(l, newUserMonFns(QuickAssembleMonLookup))
+	return getMonsterCombatant(l, newUserMonFns(sh.QuickAssembleMonLookup))
 }
 
 func targetMonLookup(l servicetypes.MonsterLookup) (servicetypes.CombatTarget, error) {
-	return getMonsterCombatant(l, newTargetMonFns(QuickAssembleMonLookup))
+	return getMonsterCombatant(l, newTargetMonFns(sh.QuickAssembleMonLookup))
 }
 
 func userMonDynStats(l servicetypes.MonsterLookupDynStats) (servicetypes.CombatUser, error) {
-	return getMonsterCombatant(l, newUserMonFns(QuickAssembleMonDynStats))
+	return getMonsterCombatant(l, newUserMonFns(sh.QuickAssembleMonDynStats))
 }
 
 func targetMonDynStats(l servicetypes.MonsterLookupDynStats) (servicetypes.CombatTarget, error) {
-	return getMonsterCombatant(l, newTargetMonFns(QuickAssembleMonDynStats))
+	return getMonsterCombatant(l, newTargetMonFns(sh.QuickAssembleMonDynStats))
 }
 
 func userMonDynFull(l servicetypes.MonsterLookupDynFull) (servicetypes.CombatUser, error) {
-	return getMonsterCombatant(l, newUserMonFns(QuickAssembleMonDynFull))
+	return getMonsterCombatant(l, newUserMonFns(sh.QuickAssembleMonDynFull))
 }
 
 func targetMonDynFull(l servicetypes.MonsterLookupDynFull) (servicetypes.CombatTarget, error) {
-	return getMonsterCombatant(l, newTargetMonFns(QuickAssembleMonDynFull))
+	return getMonsterCombatant(l, newTargetMonFns(sh.QuickAssembleMonDynFull))
 }
 
-func userCharLookup[PL servicetypes.PlayerLookup[servicetypes.CharLookup, F], F any](l PL, fieldsFn func(*servicetypes.CombatUser, F)) servicetypes.CombatUser {
+func userCharLookup[PL PlayerLookup[servicetypes.CharLookup, F], F any](l PL, fieldsFn func(*servicetypes.CombatUser, F)) servicetypes.CombatUser {
 	return getPlayerCombatant(l, newUserPlayerFns(getCharFromLookup, fieldsFn))
 }
 
-func targetCharLookup[PL servicetypes.PlayerLookup[servicetypes.CharLookup, F], F any](l PL, fieldsFn func(*servicetypes.CombatTarget, F)) servicetypes.CombatTarget {
+func targetCharLookup[PL PlayerLookup[servicetypes.CharLookup, F], F any](l PL, fieldsFn func(*servicetypes.CombatTarget, F)) servicetypes.CombatTarget {
 	return getPlayerCombatant(l, newTargetPlayerFns(getCharFromLookup, fieldsFn))
 }
 
-func userCharLookupAA[PL servicetypes.PlayerLookup[servicetypes.CharLookupAA, F], F any](l PL, fieldsFn func(*servicetypes.CombatUser, F)) servicetypes.CombatUser {
+func userCharLookupAA[PL PlayerLookup[servicetypes.CharLookupAA, F], F any](l PL, fieldsFn func(*servicetypes.CombatUser, F)) servicetypes.CombatUser {
 	return getPlayerCombatant(l, newUserPlayerFns(getCharFromLookupAA, fieldsFn))
 }
 
-func targetCharLookupAA[PL servicetypes.PlayerLookup[servicetypes.CharLookupAA, F], F any](l PL, fieldsFn func(*servicetypes.CombatTarget, F)) servicetypes.CombatTarget {
+func targetCharLookupAA[PL PlayerLookup[servicetypes.CharLookupAA, F], F any](l PL, fieldsFn func(*servicetypes.CombatTarget, F)) servicetypes.CombatTarget {
 	return getPlayerCombatant(l, newTargetPlayerFns(getCharFromLookupAA, fieldsFn))
 }
 
-func userAeonLookup[PL servicetypes.PlayerLookup[servicetypes.AeonLookup, F], F any](l PL, fieldsFn func(*servicetypes.CombatUser, F)) servicetypes.CombatUser {
+func userAeonLookup[PL PlayerLookup[servicetypes.AeonLookup, F], F any](l PL, fieldsFn func(*servicetypes.CombatUser, F)) servicetypes.CombatUser {
 	return getPlayerCombatant(l, newUserPlayerFns(getAeonFromLookup, fieldsFn))
 }
 
-func targetAeonLookup[PL servicetypes.PlayerLookup[servicetypes.AeonLookup, F], F any](l PL, fieldsFn func(*servicetypes.CombatTarget, F)) servicetypes.CombatTarget {
+func targetAeonLookup[PL PlayerLookup[servicetypes.AeonLookup, F], F any](l PL, fieldsFn func(*servicetypes.CombatTarget, F)) servicetypes.CombatTarget {
 	return getPlayerCombatant(l, newTargetPlayerFns(getAeonFromLookup, fieldsFn))
 }

@@ -55,8 +55,12 @@ const (
 	EpEnums					   EndpointName = "enums"
 	EpEndpoints				   EndpointName = "endpoints"
 	EpAlBhed				   EndpointName = "al-bhed"
+	EpCombatFull			   EndpointName = "combat-full"
 	EpCritChance			   EndpointName = "crit-chance"
+	EpDamage			   	   EndpointName = "damage"
 	EpDropChance			   EndpointName = "drop-chance"
+	EpHitChance				   EndpointName = "hit-chance"
+	EpInflictChance			   EndpointName = "inflict-chance"
 	EpTurnOrder				   EndpointName = "turn-order"
 )
 

@@ -230,10 +230,42 @@ func (srv *Server) HandleDropChancePost(w http.ResponseWriter, r *http.Request) 
 	routeServicePost(w, r, apilookups.E.DropChance)
 }
 
+func (srv *Server) HandleCombatFullGet(w http.ResponseWriter, r *http.Request) {
+	routeServiceGet(w, r, apilookups.E.CombatFull)
+}
+
+func (srv *Server) HandleCombatFullPost(w http.ResponseWriter, r *http.Request) {
+	routeServicePost(w, r, apilookups.E.CombatFull)
+}
+
+func (srv *Server) HandleDamageGet(w http.ResponseWriter, r *http.Request) {
+	routeServiceGet(w, r, apilookups.E.Damage)
+}
+
 func (srv *Server) HandleCritChanceGet(w http.ResponseWriter, r *http.Request) {
 	routeServiceGet(w, r, apilookups.E.CritChance)
 }
 
 func (srv *Server) HandleCritChancePost(w http.ResponseWriter, r *http.Request) {
 	routeServicePost(w, r, apilookups.E.CritChance)
+}
+
+func (srv *Server) HandleDamagePost(w http.ResponseWriter, r *http.Request) {
+	routeServicePost(w, r, apilookups.E.Damage)
+}
+
+func (srv *Server) HandleHitChanceGet(w http.ResponseWriter, r *http.Request) {
+	routeServiceGet(w, r, apilookups.E.HitChance)
+}
+
+func (srv *Server) HandleHitChancePost(w http.ResponseWriter, r *http.Request) {
+	routeServicePost(w, r, apilookups.E.HitChance)
+}
+
+func (srv *Server) HandleInflictChanceGet(w http.ResponseWriter, r *http.Request) {
+	routeServiceGet(w, r, apilookups.E.InflictChance)
+}
+
+func (srv *Server) HandleInflictChancePost(w http.ResponseWriter, r *http.Request) {
+	routeServicePost(w, r, apilookups.E.InflictChance)
 }

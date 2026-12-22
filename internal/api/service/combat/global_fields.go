@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
@@ -23,20 +23,20 @@ func applyUserGlobalsHitChance(u *servicetypes.CombatUser, fields servicetypes.U
 
 func applyUserGlobalsCombatFull(u *servicetypes.CombatUser, fields servicetypes.UserGlobalsCombatFull) {
 	applyUserGlobalsDamage(u, servicetypes.UserGlobalsDamage{
-		CurrentHP: 			fields.CurrentHP,
-		CurrentMP: 			fields.CurrentMP,
-		CheerStacks: 		fields.CheerStacks,
-		FocusStacks: 		fields.FocusStacks,
+		CurrentHP:   fields.CurrentHP,
+		CurrentMP:   fields.CurrentMP,
+		CheerStacks: fields.CheerStacks,
+		FocusStacks: fields.FocusStacks,
 	})
 
 	applyUserGlobalsCritChance(u, servicetypes.UserGlobalsCritChance{
-		CriticalPlusVal: 	fields.CriticalPlusVal,
-		LuckStacks: 		fields.LuckStacks,
+		CriticalPlusVal: fields.CriticalPlusVal,
+		LuckStacks:      fields.LuckStacks,
 	})
 
 	applyUserGlobalsHitChance(u, servicetypes.UserGlobalsHitChance{
-		AimStacks: 			fields.AimStacks,
-		LuckStacks: 		fields.LuckStacks,
+		AimStacks:  fields.AimStacks,
+		LuckStacks: fields.LuckStacks,
 	})
 }
 
@@ -59,19 +59,19 @@ func applyTargetGlobalsHitChance(t *servicetypes.CombatTarget, fields servicetyp
 
 func applyTargetGlobalsCombatFull(t *servicetypes.CombatTarget, fields servicetypes.TargetGlobalsCombatFull) {
 	applyTargetGlobalsDamage(t, servicetypes.TargetGlobalsDamage{
-		CurrentHP: 			fields.CurrentHP,
-		CurrentMP: 			fields.CurrentMP,
-		CurrentTick: 		fields.CurrentTick,
-		CheerStacks: 		fields.CheerStacks,
-		FocusStacks: 		fields.FocusStacks,
+		CurrentHP:   fields.CurrentHP,
+		CurrentMP:   fields.CurrentMP,
+		CurrentTick: fields.CurrentTick,
+		CheerStacks: fields.CheerStacks,
+		FocusStacks: fields.FocusStacks,
 	})
 
 	applyTargetGlobalsCritChance(t, servicetypes.TargetGlobalsCritChance{
-		JinxStacks: 		fields.JinxStacks,
+		JinxStacks: fields.JinxStacks,
 	})
 
 	applyTargetGlobalsHitChance(t, servicetypes.TargetGlobalsHitChance{
-		ReflexStacks: 		fields.ReflexStacks,
-		JinxStacks: 		fields.JinxStacks,
+		ReflexStacks: fields.ReflexStacks,
+		JinxStacks:   fields.JinxStacks,
 	})
 }

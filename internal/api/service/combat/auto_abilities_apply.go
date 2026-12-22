@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	"slices"
@@ -8,7 +8,7 @@ import (
 
 func applyUserAutoAbilities(user *servicetypes.CombatUser, buffs AutoAbilityBuffs) {
 	switch user.Party {
-	case servicetypes.BattlePartyOpponent :
+	case servicetypes.BattlePartyOpponent:
 		applyUserAutoAbilitiesMon(user, buffs)
 		return
 	case servicetypes.BattlePartyPlayer:
@@ -34,7 +34,7 @@ func applyTargetAutoAbilities(target *servicetypes.CombatTarget, buffs AutoAbili
 
 func applyUserAutoAbilitiesMon(user *servicetypes.CombatUser, buffs AutoAbilityBuffs) {
 	user.HasteStatus = buffs.HasteStatus
-	
+
 	for _, status := range buffs.Statuses {
 		if !slices.Contains(user.Statuses, status) {
 			user.Statuses = append(user.Statuses, status)

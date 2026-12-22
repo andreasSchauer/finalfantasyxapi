@@ -101,10 +101,30 @@ func main() {
 	mux.HandleFunc("POST /api/drop-chance", server.HandleDropChancePost)
 	mux.HandleFunc("POST /api/drop-chance/", server.HandleDropChancePost)
 
+	mux.HandleFunc("GET /api/combat-full", server.HandleCombatFullGet)
+	mux.HandleFunc("GET /api/combat-full/", server.HandleCombatFullGet)
+	mux.HandleFunc("POST /api/combat-full", server.HandleCombatFullPost)
+	mux.HandleFunc("POST /api/combat-full/", server.HandleCombatFullPost)
+
+	mux.HandleFunc("GET /api/damage", server.HandleDamageGet)
+	mux.HandleFunc("GET /api/damage/", server.HandleDamageGet)
+	mux.HandleFunc("POST /api/damage", server.HandleDamagePost)
+	mux.HandleFunc("POST /api/damage/", server.HandleDamagePost)
+
 	mux.HandleFunc("GET /api/crit-chance", server.HandleCritChanceGet)
 	mux.HandleFunc("GET /api/crit-chance/", server.HandleCritChanceGet)
 	mux.HandleFunc("POST /api/crit-chance", server.HandleCritChancePost)
 	mux.HandleFunc("POST /api/crit-chance/", server.HandleCritChancePost)
+
+	mux.HandleFunc("GET /api/hit-chance", server.HandleHitChanceGet)
+	mux.HandleFunc("GET /api/hit-chance/", server.HandleHitChanceGet)
+	mux.HandleFunc("POST /api/hit-chance", server.HandleHitChancePost)
+	mux.HandleFunc("POST /api/hit-chance/", server.HandleHitChancePost)
+
+	mux.HandleFunc("GET /api/inflict-chance", server.HandleInflictChanceGet)
+	mux.HandleFunc("GET /api/inflict-chance/", server.HandleInflictChanceGet)
+	mux.HandleFunc("POST /api/inflict-chance", server.HandleInflictChancePost)
+	mux.HandleFunc("POST /api/inflict-chance/", server.HandleInflictChancePost)
 
 	srv := &http.Server{
 		Addr:    ":" + port,

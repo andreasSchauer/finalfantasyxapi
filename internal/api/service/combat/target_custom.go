@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
@@ -21,7 +21,7 @@ func populateCustomTargetDamage(c servicetypes.TargetCustomDamage, t *servicetyp
 	t.DefensePlus = c.DefensePlus
 	t.MagDefensePlus = c.MagDefPlus
 	t.ElementalResists = elemResistMap(c.ElementalResists)
-	
+
 	properties, _ := lookup.IDsToNames(c.Properties, lookup.L.PropertiesID)
 	t.Properties = properties
 }
@@ -46,29 +46,29 @@ func populateCustomTargetInflictChance(c servicetypes.TargetCustomInflictChance,
 
 func populateCustomTargetCombatFull(c servicetypes.TargetCustomCombatFull, t *servicetypes.CombatTarget) {
 	populateCustomTargetDamage(servicetypes.TargetCustomDamage{
-		MaxHP: 				c.MaxHP,
-		MaxMP: 				c.MaxMP,
-		Defense: 			c.Defense,
-		MagicDefense: 		c.MagicDefense,
-		Agility: 			c.Agility,
-		DefensePlus: 		c.DefensePlus,
-		MagDefPlus: 		c.MagDefPlus,
-		ElementalResists: 	c.ElementalResists,
-		Properties: 		c.Properties,
+		MaxHP:            c.MaxHP,
+		MaxMP:            c.MaxMP,
+		Defense:          c.Defense,
+		MagicDefense:     c.MagicDefense,
+		Agility:          c.Agility,
+		DefensePlus:      c.DefensePlus,
+		MagDefPlus:       c.MagDefPlus,
+		ElementalResists: c.ElementalResists,
+		Properties:       c.Properties,
 	}, t)
 
 	populateCustomTargetCritChance(servicetypes.TargetCustomCritChance{
-		Luck: 				c.Luck,
+		Luck: c.Luck,
 	}, t)
 
 	populateCustomTargetHitChance(servicetypes.TargetCustomHitChance{
-		Luck: 				c.Luck,
-		Evasion: 			c.Evasion,
-		Distance: 			c.Distance,
-		EvadeAndCounter: 	c.EvadeAndCounter,
+		Luck:            c.Luck,
+		Evasion:         c.Evasion,
+		Distance:        c.Distance,
+		EvadeAndCounter: c.EvadeAndCounter,
 	}, t)
 
 	populateCustomTargetInflictChance(servicetypes.TargetCustomInflictChance{
-		StatusResists: 		c.StatusResists,
+		StatusResists: c.StatusResists,
 	}, t)
 }

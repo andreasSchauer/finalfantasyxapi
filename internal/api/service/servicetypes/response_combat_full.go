@@ -2,9 +2,9 @@ package servicetypes
 
 type CombatFullResponse struct {
 	// lots of fields missing
-	Ability RespAbilityDamage `json:"ability"`
-	User    RespUserDamage    `json:"user"`
-	Target  RespTargetDamage  `json:"target"`
+	Ability RespAbilityCombatFull `json:"ability"`
+	User    RespUserCombatFull    `json:"user"`
+	Target  RespTargetCombatFull  `json:"target"`
 }
 
 type RespAbilityCombatFull struct {

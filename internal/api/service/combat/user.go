@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"

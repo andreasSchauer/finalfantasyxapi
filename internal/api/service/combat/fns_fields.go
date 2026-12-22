@@ -1,4 +1,4 @@
-package servicehelpers
+package combat
 
 import (
 	"github.com/andreasSchauer/finalfantasyxapi/internal/api/service/servicetypes"
@@ -58,19 +58,19 @@ func applyUserFieldsCritChance(user *servicetypes.CombatUser, fields servicetype
 
 func applyUserFieldsCombatFull(user *servicetypes.CombatUser, fields servicetypes.UserFieldsCombatFull) {
 	applyUserFieldsDamage(user, servicetypes.UserFieldsDamage{
-		MaxHP: 		fields.MaxHP,
-		MaxMP: 		fields.MaxMP,
-		Strength: 	fields.Strength,
-		Magic: 		fields.Magic,
+		MaxHP:    fields.MaxHP,
+		MaxMP:    fields.MaxMP,
+		Strength: fields.Strength,
+		Magic:    fields.Magic,
 	})
 
 	applyUserFieldsCritChance(user, servicetypes.UserFieldsCritChance{
-		Luck: 		fields.Luck,
+		Luck: fields.Luck,
 	})
 
 	applyUserFieldsHitChance(user, servicetypes.UserFieldsHitChance{
-		Luck: 		fields.Luck,
-		Accuracy: 	fields.Accuracy,
+		Luck:     fields.Luck,
+		Accuracy: fields.Accuracy,
 	})
 }
 
@@ -98,18 +98,18 @@ func applyTargetFieldsCritChance(target *servicetypes.CombatTarget, fields servi
 
 func applyTargetFieldsCombatFull(target *servicetypes.CombatTarget, fields servicetypes.TargetFieldsCombatFull) {
 	applyTargetFieldsDamage(target, servicetypes.TargetFieldsDamage{
-		MaxHP: 			fields.MaxHP,
-		MaxMP: 			fields.MaxMP,
-		Defense: 		fields.Defense,
-		MagicDefense: 	fields.MagicDefense,
+		MaxHP:        fields.MaxHP,
+		MaxMP:        fields.MaxMP,
+		Defense:      fields.Defense,
+		MagicDefense: fields.MagicDefense,
 	})
 
 	applyTargetFieldsCritChance(target, servicetypes.TargetFieldsCritChance{
-		Luck: 			fields.Luck,
+		Luck: fields.Luck,
 	})
 
 	applyTargetFieldsHitChance(target, servicetypes.TargetFieldsHitChance{
-		Luck: 			fields.Luck,
-		Evasion: 		fields.Evasion,
+		Luck:    fields.Luck,
+		Evasion: fields.Evasion,
 	})
 }
